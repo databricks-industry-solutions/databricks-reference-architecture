@@ -959,7 +959,7 @@ agent_usecases:
           - Genie One
         stories:
           - title: Volvo Group increases spare-parts inventory visibility with Databricks
-            url: https://www.databricks.com/customers/volvo/lakeflow-declarative-pipelines
+            url: https://www.databricks.com/customers/volvo/spark-declarative-pipelines
 medallion:
   Bronze:
     short: Raw ERP, WMS, EDI feeds
@@ -979,13 +979,13 @@ citation_index:
     url: https://www.infor.com/industries/distribution
   epicor:
     title: Epicor Prophet 21
-    url: https://www.epicor.com/en-us/erp-systems/prophet-21/
+    url: https://www.epicor.com/en-us/products/enterprise-resource-planning-erp/prophet-21/
   netsuite:
     title: Oracle NetSuite ERP
     url: https://www.netsuite.com/portal/products/erp.shtml
   manhattan:
     title: Manhattan Active Warehouse Management
-    url: https://www.manh.com/products/warehouse-management
+    url: https://www.manh.com/solutions/supply-chain-management-software/warehouse-management
   blueyonder:
     title: Blue Yonder Warehouse Management
     url: https://blueyonder.com/solutions/warehouse-management
@@ -1009,7 +1009,7 @@ citation_index:
     url: https://www.truecommerce.com/
   sap-commerce:
     title: SAP Commerce Cloud
-    url: https://www.sap.com/products/crm/e-commerce-platforms.html
+    url: https://www.sap.com/products/crm/commerce-cloud.html
   vendavo:
     title: Vendavo Pricing
     url: https://www.vendavo.com/

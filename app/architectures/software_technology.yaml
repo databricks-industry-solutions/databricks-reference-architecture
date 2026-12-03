@@ -845,7 +845,7 @@ agent_usecases:
           - title: Announcing GA of Databricks Assistant and AI-Generated Comments
             url: https://www.databricks.com/blog/announcing-general-availability-databricks-assistant-and-ai-generated-comments
           - title: Use Databricks Assistant (Databricks documentation)
-            url: https://docs.databricks.com/aws/en/notebooks/use-databricks-assistant
+            url: https://docs.databricks.com/aws/en/genie-code/features-capabilities
       - name: Customer 360
         short: Unified profile
         icon: custlake

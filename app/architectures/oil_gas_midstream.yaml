@@ -941,10 +941,10 @@ medallion:
 citation_index:
   aveva-pi:
     title: AVEVA PI System
-    url: https://www.aveva.com/en/products/pi-system/
+    url: https://www.aveva.com/en/products/aveva-pi-system/
   emerson-ovation:
     title: Emerson Ovation
-    url: https://www.emerson.com/en-us/automation/control-and-safety-systems/distributed-control-systems-dcs/ovation-distributed-control-system
+    url: https://www.emerson.com/en/automation-systems/distributed-control-systems-dcs/ovation-distributed-control-system
   cognite:
     title: Cognite Data Fusion
     url: https://www.cognite.com/
@@ -953,7 +953,7 @@ citation_index:
     url: https://www.dragos.com/
   quorum-pgas:
     title: Quorum PGAS
-    url: https://www.quorumsoftware.com/solutions/midstream/
+    url: https://www.quorumsoftware.com/solutions/north-america-midstream/
   ion-endur:
     title: ION Openlink Endur
     url: https://iongroup.com/commodities/

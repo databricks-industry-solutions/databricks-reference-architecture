@@ -3595,7 +3595,7 @@ const ARCH = {
          board carries the most recognised ones, each tagged with the industry
          that lives on it, so the section reads as an industry-awareness legend. */
       { box:"Data Formats", ic:"zbraces", simple:2, tiles:[
-        { n:"FHIR · Healthcare", fmt:"FHIR", ic:"zbraces", long:"HL7 Fast Healthcare Interoperability Resources, the modern REST/JSON standard for exchanging health data.", spec_url:"https://www.hl7.org/fhir/overview.html", spark_connector:"dbignite", spark_repo:"https://github.com/databrickslabs/dbignite", databricks_resource:"https://www.databricks.com/solutions/accelerators/fhir" },
+        { n:"FHIR · Healthcare", fmt:"FHIR", ic:"zbraces", long:"HL7 Fast Healthcare Interoperability Resources, the modern REST/JSON standard for exchanging health data.", spec_url:"https://www.hl7.org/fhir/overview.html", spark_connector:"dbignite", spark_repo:"https://github.com/databricks-industry-solutions/dbignite", databricks_resource:"https://www.databricks.com/solutions/accelerators/fhir" },
         { n:"ISO 20022 · Payments", fmt:"20022", ic:"zbraces", long:"Rich XML/JSON financial messaging standard, now the global rail for modern payments.", spec_url:"https://www.iso20022.org/", spark_connector:"spark-xml", spark_repo:"https://github.com/databricks/spark-xml", databricks_resource:"https://docs.databricks.com/aws/en/query/formats/xml" },
         { n:"FIX · Capital Markets", fmt:"FIX", ic:"zbraces", long:"Financial Information eXchange protocol for real-time order routing and trade execution.", spec_url:"https://www.fixtrading.org/standards/fix-protocol/", databricks_resource:"https://www.databricks.com/resources/architectures/financial-services-investment-management-reference-architecture" },
         { n:"DICOM · Medical Imaging", fmt:"DCM", ic:"zbraces", long:"Digital Imaging and Communications in Medicine for medical images and metadata.", spec_url:"https://www.dicomstandard.org/", spark_connector:"pixels", spark_repo:"https://github.com/databricks-industry-solutions/pixels", databricks_resource:"https://www.databricks.com/blog/2023/03/16/building-lakehouse-healthcare-and-life-sciences-processing-dicom-images.html" },
@@ -5163,7 +5163,7 @@ function renderTop(target){
 
 /* ---------- full build ---------- */
 const CUSTOM_LS = "dbxarch.dais2026.custom";
-const SCHEMA = 56;  /* bump whenever the shape OR the baked-in content of a persisted branch changes */
+const SCHEMA = 57;  /* bump whenever the shape OR the baked-in content of a persisted branch changes */
 /* Keys inside a provider dataset that hold tile arrays. Every surface that shows
    provider-specific content reads from this list, so adding a surface later means
    adding one key here rather than hunting for loops. */
