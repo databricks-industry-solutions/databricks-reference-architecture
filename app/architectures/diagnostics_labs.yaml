@@ -353,7 +353,7 @@ sources:
         summary: 'HL7 FHIR REST/resources standard for modern interoperable lab and health data.'
         spec_url: https://www.hl7.org/fhir/overview.html
         spark_connector: 'dbignite'
-        spark_repo: https://github.com/databrickslabs/dbignite
+        spark_repo: https://github.com/databricks-industry-solutions/dbignite
         databricks_resource: https://www.databricks.com/solutions/accelerators/fhir
         source_systems:
           - 'Epic'
@@ -1067,4 +1067,4 @@ citation_index:
     url: https://www.cms.gov/medicare/quality/clinical-laboratory-improvement-amendments
   cap:
     title: CAP Laboratory Accreditation
-    url: https://www.cap.org/laboratory-improvement/accreditation
+    url: https://www.cap.org/laboratory-quality-solutions/accreditation/

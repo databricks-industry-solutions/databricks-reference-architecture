@@ -1015,10 +1015,10 @@ citation_index:
     url: https://www.medidata.com/en/clinical-trial-products/clinical-data-management/
   veeva-ctms:
     title: Veeva Vault CTMS
-    url: https://www.veeva.com/products/vault-ctms/
+    url: https://www.veeva.com/products/veeva-ctms/
   oracle-clinical:
     title: Oracle Clinical One
-    url: https://www.oracle.com/life-sciences/clinical-trials/
+    url: https://www.oracle.com/life-sciences/clinical-trial-operations/
   werum-pasx:
     title: Körber Werum PAS-X MES
     url: https://www.koerber-pharma.com/en/solutions/software/werum-pas-x-mes-suite
@@ -1045,7 +1045,7 @@ citation_index:
     url: https://www.iqvia.com/solutions/commercialization
   veeva-crm:
     title: Veeva CRM
-    url: https://www.veeva.com/products/crm/
+    url: https://www.veeva.com/products/crm-suite/crm/
   sf-lsc:
     title: Salesforce Life Sciences Cloud
     url: https://www.salesforce.com/industries/life-sciences/
@@ -1063,7 +1063,7 @@ citation_index:
     url: https://www.benchling.com/
   genedata:
     title: Genedata Screener
-    url: https://www.genedata.com/products/screener/
+    url: https://www.genedata.com/platform/screener
   dotmatics:
     title: Dotmatics Luma
     url: https://www.dotmatics.com/

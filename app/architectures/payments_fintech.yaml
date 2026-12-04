@@ -802,7 +802,7 @@ agent_usecases:
           - Unity Catalog
         stories:
           - title: Block prevents fraud and payment risk in real time
-            url: https://www.databricks.com/customers/block/lakeflow-declarative-pipelines
+            url: https://www.databricks.com/customers/block/spark-declarative-pipelines
       - name: Modernized Acquiring
         short: Acquiring
         icon: partner
@@ -940,7 +940,7 @@ medallion:
 citation_index:
   temenos:
     title: Temenos Transact
-    url: https://www.temenos.com/products/transact/
+    url: https://www.temenos.com/products/payments/
   mambu:
     title: Mambu
     url: https://www.mambu.com/
