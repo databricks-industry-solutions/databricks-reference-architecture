@@ -3,7 +3,6 @@ description: Protocol design, site operations, patient recruitment, safety monit
 sources:
   - name: EDC & eSource
     icon: db
-    simplified: 2
     tiles:
       - name: Medidata Rave EDC
         icon: db
@@ -260,6 +259,7 @@ sources:
             interval: Queried on demand (federated)
   - name: Data Formats
     icon: zbraces
+    simplified: 4
     tiles:
       - name: 'CDISC SDTM'
         icon: zbraces
@@ -272,6 +272,12 @@ sources:
         fmt: 'ADaM'
         summary: 'CDISC Analysis Data Model for analysis-ready datasets supporting statistical results.'
         spec_url: https://www.cdisc.org/standards/foundational/adam
+      - name: 'CDISC USDM'
+        core: true
+        icon: zbraces
+        fmt: 'USDM'
+        summary: 'CDISC Unified Study Definitions Model for machine-readable study definitions.'
+        spec_url: https://www.cdisc.org/ddf
       - name: 'ODM-XML'
         icon: zbraces
         fmt: 'ODM'
@@ -859,6 +865,7 @@ agent_usecases:
         how_built: Raw EDC data is mapped to SDTM through Lakeflow pipelines on Delta Lake, with CDISC Standards and lineage held in Unity Catalog and AI Functions drafting mappings for review.
         components:
           - CDISC Standards
+          - CDISC USDM
           - Lakeflow
           - Delta Lake
           - Unity Catalog
