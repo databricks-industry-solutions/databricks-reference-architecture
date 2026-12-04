@@ -53,6 +53,44 @@ const openMenus = page => page.evaluate(() => [...document.querySelectorAll('.pa
 
   {
     const { ctx, page } = await open('?industry=banking');
+    check('Customize is visible on the reference board', await page.locator('#tab-add').isVisible());
+    await page.click('#tab-add');
+    await page.waitForSelector('.tab[data-tab^="custom"].active');
+    check('Customize clones the board directly into edit mode', await page.evaluate(() => document.body.classList.contains('edit-mode')));
+    await page.locator('#rail-src .atom').first().click();
+    await page.waitForSelector('#ed-name');
+    const originalName = await page.inputValue('#ed-name');
+    await page.fill('#ed-name', 'Customer Source X');
+    await page.click('#ed-save');
+    await page.waitForFunction(() => !document.getElementById('drawer').classList.contains('show'));
+    const renamed = await page.evaluate(() => ({
+      visible: [...document.querySelectorAll('#rail-src .atom')].some(el => el.textContent.includes('Customer Source X')),
+      saved: JSON.parse(localStorage.getItem('dbxarch.dais2026.tabs')).tabs.some(t => JSON.stringify(t.snap).includes('Customer Source X')),
+    }));
+    check('a box rename renders and persists in the customized copy', renamed.visible && renamed.saved, JSON.stringify(renamed));
+    await page.locator('#rail-src .atom').filter({ hasText: 'Customer Source X' }).first().click();
+    await page.click('#ed-del');
+    await page.waitForFunction(() => !document.getElementById('drawer').classList.contains('show'));
+    check('a customized box can be deleted', await page.evaluate(() => ![...document.querySelectorAll('#rail-src .atom')].some(el => el.textContent.includes('Customer Source X'))));
+    await page.click('.tab[data-tab="reference"]');
+    const reference = await page.evaluate(name => ({
+      editing: document.body.classList.contains('edit-mode'),
+      original: JSON.stringify(refSnap).includes(name),
+      renamed: JSON.stringify(refSnap).includes('Customer Source X'),
+    }), originalName);
+    check('Reference stays untouched and read-only while the clone stays editable', !reference.editing && reference.original && !reference.renamed, JSON.stringify(reference));
+    await page.click('.tab[data-tab^="custom"]');
+    check('switching back to the clone restores edit mode', await page.evaluate(() => document.body.classList.contains('edit-mode')));
+    await page.goto(base, { waitUntil: 'networkidle' });
+    await boardReady(page);
+    check('the customized tab and its edit state survive a reload', await page.evaluate(() => document.body.classList.contains('edit-mode') && !!document.querySelector('.tab[data-tab^="custom"].active')));
+    await page.click('.tab[data-tab^="custom"] .tab-x');
+    check('closing the customized copy returns to Reference and restores Customize', await page.evaluate(() => !document.body.classList.contains('edit-mode') && !!document.querySelector('.tab[data-tab="reference"].active') && document.getElementById('tab-add').getBoundingClientRect().width > 0));
+    await ctx.close();
+  }
+
+  {
+    const { ctx, page } = await open('?industry=banking');
     await page.click('#opt-btn');
     await page.click('#side-btn');
     const docked = await page.evaluate(() => ({ docked: document.body.classList.contains('docked'), open: document.getElementById('opt-wrap').classList.contains('open') }));

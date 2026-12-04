@@ -693,9 +693,6 @@
   /* The + is the only way to discover the builder, so it is drawn as an open
      invitation rather than a glyph: a dashed brand outline that fills in and
      lifts under the cursor, offset clear of the active tab's shoulder. */
-  /* Edit / clone-to-tab affordance hidden for now (overrides the inline display
-     that updateEditVisibility() sets, so the button never appears). */
-  #tab-add { display:none !important; }
   .tab-add { display:flex; align-items:center; justify-content:center; gap:5px;
     border:1.5px dashed var(--brand-bd); background:var(--brand-wash); font:inherit;
     font-size:12.5px; font-weight:700; color:var(--brand-ink); height:27px; padding:0 10px;
@@ -2651,7 +2648,7 @@ function boardQuery(){
   <div class="tabdock" id="tabdock">
     <nav class="tabs" id="tabs">
       <button class="tab active" data-tab="reference">Reference<span class="tab-long"> Architecture</span></button>
-      <button class="tab-add" id="tab-add" title="Clone the current architecture into its own editable tab"><span class="plus">✎</span><span class="plus-lbl">Edit</span></button>
+      <button class="tab-add" id="tab-add" title="Customize a copy of this architecture; close the copy's tab to discard it"><span class="plus">✎</span><span class="plus-lbl">Customize</span></button>
     </nav>
   </div>
 
@@ -6402,6 +6399,7 @@ function selectTab(tab){
   fitBoard();
   revealTab(tab);
   paintTabIcons();
+  setEditMode(!!(custom && custom.edit));
   persistTabs();
 }
 
@@ -6483,6 +6481,7 @@ function cloneCurrent(){
   const snap = JSON.parse(JSON.stringify(src || boardSnapshot()));
   const id = "custom" + (++tabSeq);
   const tab = makeTab(id, "clone of " + currentBoardName(), "", snap);
+  customTabs.get(id).edit = true;
   selectTab(tab);
   updateEditVisibility();
   persistTabs();
@@ -6559,6 +6558,7 @@ let restoredActive = null;
     if(!t || typeof t.id !== "string" || !/^custom\d+$/.test(t.id)) return;
     makeTab(t.id, String(t.name || "Custom Architecture"), String(t.text || ""),
       (t.snap && typeof t.snap === "object") ? t.snap : null);
+    customTabs.get(t.id).edit = !!t.edit;
     /* keep the counter ahead of every restored id so + cannot collide */
     tabSeq = Math.max(tabSeq, parseInt(t.id.slice(6), 10) || 0);
   });
@@ -12149,6 +12149,7 @@ function openEdit(id){
     const nm = document.getElementById("ed-name").value.trim();
     if(!nm){ document.getElementById("ed-name").focus(); return; }
     t.n = nm;
+    if(t.cat !== undefined) t.cat = nm;
     const sv = document.getElementById("ed-sub").value.trim();
     if(t.desc !== undefined) t.desc = sv; else t.s = sv;
     if(t.label !== undefined) t.label = nm;
@@ -12185,7 +12186,9 @@ function openEdit(id){
    setEditMode is the engine's own entry point rather than logic living in a
    button handler, so the caller that turns it on can be anything. */
 function setEditMode(on){
-  editMode = !!on;
+  on = !!on;
+  if(editMode === on) return;
+  editMode = on;
   document.body.classList.toggle("edit-mode", editMode);
   build();
   fitBoard();
