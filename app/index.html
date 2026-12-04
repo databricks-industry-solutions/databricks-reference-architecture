@@ -3326,6 +3326,10 @@ function fmtBadge(code, cls){
 }
 function titleIcon(t, cls){
   if(t && t.fmt) return fmtBadge(t.fmt, cls);
+  if(t && t.n === "Serverless Compute"){
+    const brand = document.querySelector(".ph-mark");
+    if(brand) return `<svg class="mark ${cls||''}" viewBox="0 0 516 537.3" fill="currentColor" aria-hidden="true">${brand.innerHTML}</svg>`;
+  }
   const m = t && (t.mark || t.n);
   return markSvg(m, cls) || logoSvg(t, cls) || svg((t && t.ic) || "dot", cls);
 }
@@ -3924,7 +3928,7 @@ const ARCH = {
         ],
         services:[
           { n:"ADLS Gen2", role:"storage", s:"Object storage", ic:"storage", long:"Azure Data Lake Storage Gen2 holds the open-format lake. Databricks reads and writes in place; you keep the data." },
-          { n:"Serverless Compute", sn:"Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over Private Link with no public egress, while your tables stay in your own subscription under Unity Catalog." },
+          { n:"Serverless Compute", sn:"Classic / Serverless Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over Private Link with no public egress, while your tables stay in your own subscription under Unity Catalog." },
           { n:"Classic Compute", role:"network", s:"Compute Plane in your Account", ic:"network", long:"Classic compute runs in your own VNet, so clusters sit inside your network while your data stays in your storage under Unity Catalog." },
           { n:"Azure Monitor", role:"observability", s:"Observability", ic:"observ", long:"Platform logs, metrics and diagnostics forwarded to Azure Monitor and Log Analytics." },
           { n:"SQL DB / Cosmos DB", role:"opdb", s:"Operational stores", ic:"opdb", long:"Existing operational databases that Databricks serves scores and features into, alongside Lakebase." },
@@ -3961,7 +3965,7 @@ const ARCH = {
         ],
         services:[
           { n:"Amazon S3", role:"storage", s:"Object storage", ic:"storage", long:"S3 buckets in your account hold the open-format lake." },
-          { n:"Serverless Compute", sn:"Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over PrivateLink with no public egress, while your tables stay in your own account under Unity Catalog." },
+          { n:"Serverless Compute", sn:"Classic / Serverless Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over PrivateLink with no public egress, while your tables stay in your own account under Unity Catalog." },
           { n:"Classic Compute", role:"network", s:"Compute Plane in your Account", ic:"network", long:"Classic compute runs in your own VPC, so clusters sit inside your network while your data stays in your account under Unity Catalog." },
           { n:"CloudWatch", role:"observability", s:"Observability", ic:"observ", long:"Audit logs, metrics and diagnostics delivery." },
           { n:"RDS / DynamoDB", role:"opdb", s:"Operational stores", ic:"opdb", long:"Existing operational databases that Databricks serves scores and features into, alongside Lakebase." },
@@ -3996,7 +4000,7 @@ const ARCH = {
         ],
         services:[
           { n:"Cloud Storage", role:"storage", s:"Object storage", ic:"storage", long:"GCS buckets hold the open-format lake." },
-          { n:"Serverless Compute", sn:"Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over Private Service Connect with no public egress, while your tables stay in your own project under Unity Catalog." },
+          { n:"Serverless Compute", sn:"Classic / Serverless Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over Private Service Connect with no public egress, while your tables stay in your own project under Unity Catalog." },
           { n:"Classic Compute", role:"network", s:"Compute Plane in your Account", ic:"network", long:"Classic compute runs in your own VPC, so clusters sit inside your network while your data stays in your project under Unity Catalog." },
           { n:"Cloud Logging", role:"observability", s:"Observability", ic:"observ", long:"Audit logs and metrics into Cloud Logging and Monitoring." },
           { n:"Cloud SQL / Bigtable", role:"opdb", s:"Operational stores", ic:"opdb", long:"Existing operational databases that Databricks serves scores and features into, alongside Lakebase." },
