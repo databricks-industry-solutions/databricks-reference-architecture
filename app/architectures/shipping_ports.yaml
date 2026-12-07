@@ -262,7 +262,7 @@ sources:
         icon: zbraces
         fmt: 'eBL'
         summary: 'Digital Container Shipping Association electronic Bill of Lading standard.'
-        spec_url: https://dcsa.org/standards/ebill-of-lading
+        spec_url: https://dcsa.org/standards/bill-of-lading
       - name: 'DCSA Track & Trace'
         icon: zbraces
         fmt: 'T&T'
@@ -272,7 +272,7 @@ sources:
         icon: zbraces
         fmt: 'BOL'
         summary: 'DCSA standardised electronic bill of lading data model.'
-        spec_url: https://dcsa.org/standards/ebill-of-lading
+        spec_url: https://dcsa.org/standards/bill-of-lading
 cloud_integrations:
   - name: Cloud ETL
     icon: etl

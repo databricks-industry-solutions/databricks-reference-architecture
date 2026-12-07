@@ -991,7 +991,7 @@ citation_index:
     url: https://sensus.com/solutions/advanced-metering-infrastructure/
   osisoft-pi:
     title: AVEVA PI System
-    url: https://www.aveva.com/en/products/pi-system/
+    url: https://www.aveva.com/en/products/aveva-pi-system/
   ge-adms:
     title: GE Vernova grid software
     url: https://www.gevernova.com/software
@@ -1003,7 +1003,7 @@ citation_index:
     url: https://www.sap.com/industries/utilities.html
   oracle-ccb:
     title: Oracle Utilities Customer Care and Billing
-    url: https://www.oracle.com/industries/utilities/
+    url: https://www.oracle.com/utilities/
   kubra:
     title: Kubra customer engagement
     url: https://www.kubra.com/

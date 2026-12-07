@@ -831,7 +831,7 @@ agent_usecases:
           - OEM Telematics Gateway
         stories:
           - title: Volvo Group increases inventory visibility with Databricks
-            url: https://www.databricks.com/customers/volvo/lakeflow-declarative-pipelines
+            url: https://www.databricks.com/customers/volvo/spark-declarative-pipelines
           - title: Part-level demand forecasting Solution Accelerator
             url: https://github.com/databricks-industry-solutions/parts-demand-forecasting
       - name: Prescriptive Maintenance
@@ -964,7 +964,7 @@ citation_index:
     url: https://plm.sw.siemens.com/en-US/teamcenter/
   3dexperience:
     title: Dassault 3DEXPERIENCE
-    url: https://www.3ds.com/3dexperience
+    url: https://www.3ds.com/products/3dexperience
   windchill:
     title: PTC Windchill
     url: https://www.ptc.com/en/products/windchill

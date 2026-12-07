@@ -332,7 +332,7 @@ sources:
         summary: 'HL7 Fast Healthcare Interoperability Resources, the modern REST standard for health data.'
         spec_url: https://www.hl7.org/fhir/overview.html
         spark_connector: 'dbignite'
-        spark_repo: https://github.com/databrickslabs/dbignite
+        spark_repo: https://github.com/databricks-industry-solutions/dbignite
         databricks_resource: https://www.databricks.com/solutions/accelerators/fhir
         source_systems:
           - 'Epic'

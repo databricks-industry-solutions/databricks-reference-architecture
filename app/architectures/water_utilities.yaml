@@ -268,7 +268,7 @@ sources:
         icon: zbraces
         fmt: 'WML'
         summary: 'OGC WaterML standard for exchanging hydrological time-series observations.'
-        spec_url: https://www.ogc.org/standard/waterml/
+        spec_url: https://www.ogc.org/standards/waterml/
         spark_connector: 'spark-xml'
         spark_repo: https://github.com/databricks/spark-xml
         databricks_resource: https://docs.databricks.com/aws/en/query/formats/xml
@@ -941,7 +941,7 @@ medallion:
 citation_index:
   oracle-c2m:
     title: Oracle Utilities C2M
-    url: https://www.oracle.com/industries/utilities/
+    url: https://www.oracle.com/utilities/
   sap-isu:
     title: SAP for Utilities
     url: https://www.sap.com/industries/utilities.html
@@ -950,7 +950,7 @@ citation_index:
     url: https://vertexone.net/
   aveva-pi:
     title: AVEVA PI System
-    url: https://www.aveva.com/en/products/pi-system/
+    url: https://www.aveva.com/en/products/aveva-pi-system/
   ignition:
     title: Ignition SCADA
     url: https://inductiveautomation.com/
