@@ -21,7 +21,7 @@ def fixture(changes=None, untracked=None, check=None):
         "app/index.html": "<title>Databricks Data + AI Platform</title>",
         "app/ai/ai.js": "return `tailor a Databricks %s reference architecture`; // %s and use case" % (RN, AI_SELL.capitalize()),
         "app/mcp/server.py": '"""list and search Databricks %s reference architectures"""' % RN,
-        "tools/build_installer.py": 'DEFAULT_REPO = "amralieg/%s"' % AR,
+        "tools/build_installer.py": 'DEFAULT_REPO = "databricks-industry-solutions/databricks-reference-architecture"',
         "CLAUDE.md": "The old amralieg/%s repo is ARCHIVED." % AR,
         "app/resources/links.json": json.dumps({"Lakehouse": {"videos": [{"id": "v1", "t": "What is the %s" % RN, "a": RN}]}}),
     }
@@ -94,9 +94,9 @@ fails = fixture({"app/ai/ai.js": "return `tailor a Databricks Data + AI Platform
 check("an owner-pending file that is fixed makes the exemption stale",
       has(fails, "owner-pending exemption for app/ai/ai.js is stale"), fails)
 
-fails = fixture({"tools/build_installer.py": 'DEFAULT_REPO = "databricks-industry-solutions/databricks-reference-architecture"'})
-check("the installer exemption goes stale once it names the canonical repo",
-      has(fails, "owner-pending exemption for tools/build_installer.py is stale"), fails)
+fails = fixture({"tools/build_installer.py": 'DEFAULT_REPO = "amralieg/%s"' % AR})
+check("the installer may not default to the archived repo again",
+      has(fails, "archived repo or site '%s' in tools/build_installer.py" % AR), fails)
 
 fails = fixture({"app/mcp/server.py": None})
 check("an owner-pending file that no longer exists fails", has(fails, "names 'app/mcp/server.py', which is not a tracked file"), fails)
