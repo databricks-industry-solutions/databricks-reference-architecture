@@ -945,7 +945,7 @@ citation_index:
     url: https://www.veeva.com/products/vault-cdms/
   oracle-clinical:
     title: Oracle Clinical One
-    url: https://www.oracle.com/life-sciences/clinical-trials/
+    url: https://www.oracle.com/life-sciences/clinical-trial-operations/
   veeva-ctms:
     title: Veeva CTMS
     url: https://www.veeva.com/products/ctms/
@@ -960,7 +960,7 @@ citation_index:
     url: https://www.oracle.com/life-sciences/pharmacovigilance/
   veeva-safety:
     title: Veeva Vault Safety
-    url: https://www.veeva.com/products/vault-safety/
+    url: https://www.veeva.com/products/veeva-safety/
   who-dd:
     title: WHO Drug Dictionary
     url: https://www.who-umc.org/
@@ -975,7 +975,7 @@ citation_index:
     url: https://clario.com/solutions/ecoa/
   veeva-rim:
     title: Veeva RIM
-    url: https://www.veeva.com/products/regulatory/
+    url: https://www.veeva.com/products/veeva-rim/
   cdisc:
     title: CDISC
     url: https://www.cdisc.org/

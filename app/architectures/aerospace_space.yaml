@@ -1032,7 +1032,7 @@ citation_index:
     url: https://www.aveva.com/en/products/aveva-pi-system/
   cobra:
     title: Deltek Cobra earned value management
-    url: https://www.deltek.com/en/products/project-and-portfolio-management/cobra
+    url: https://www.deltek.com/products/delivery-assurance/ppm/cobra/
   primavera:
     title: Oracle Primavera P6
     url: https://www.oracle.com/construction-engineering/primavera-p6/
@@ -1041,7 +1041,7 @@ citation_index:
     url: https://www.deltek.com/en/products/erp/costpoint
   kratos:
     title: Kratos OpenSpace ground platform
-    url: https://www.kratosspace.com/virtual-ground/platform
+    url: https://www.kratosspace.com/virtual-ground/openspace-platform
   ccsds:
     title: CCSDS space data standards
     url: https://public.ccsds.org/default.aspx

@@ -1000,7 +1000,7 @@ citation_index:
     url: https://www.elastic.co/security
   sentinel:
     title: Microsoft Sentinel
-    url: https://www.microsoft.com/en-us/security/business/siem-and-xdr/microsoft-sentinel
+    url: https://www.microsoft.com/en-us/security/business/siem-and-xdr/microsoft-sentinel-siem
   chronicle:
     title: Google Security Operations (Chronicle)
     url: https://cloud.google.com/security/products/security-operations

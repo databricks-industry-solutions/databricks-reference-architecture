@@ -857,7 +857,7 @@ agent_usecases:
           - title: Discovery Bank's next-best-action lifts engagement 40%
             url: https://www.databricks.com/customers/discovery-bank
           - title: Banco Bradesco doubles conversion with next best action
-            url: https://www.databricks.com/customers/banco-bradesco/lakeflow-declarative-pipelines
+            url: https://www.databricks.com/customers/banco-bradesco/spark-declarative-pipelines
       - name: CECL & CCAR Stress Testing
         short: Capital
         icon: gauge
@@ -943,7 +943,7 @@ medallion:
 citation_index:
   temenos:
     title: Temenos Transact
-    url: https://www.temenos.com/products/transact/
+    url: https://www.temenos.com/products/payments/
   fis-profile:
     title: FIS Profile
     url: https://www.fisglobal.com/products/core-banking
@@ -976,7 +976,7 @@ citation_index:
     url: https://www.fisglobal.com/products/treasury-and-risk
   axiomsl:
     title: Nasdaq AxiomSL
-    url: https://www.nasdaq.com/solutions/fintech/nasdaq-axiomsl/regulatory-reporting
+    url: https://www.nasdaq.com/products/fintech/axiomsl/regulatory-reporting
   plaid:
     title: Plaid
     url: https://plaid.com/

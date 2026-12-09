@@ -357,7 +357,7 @@ sources:
         summary: 'HL7 FHIR Device resources for representing devices in modern health APIs.'
         spec_url: https://www.hl7.org/fhir/device.html
         spark_connector: 'dbignite'
-        spark_repo: https://github.com/databrickslabs/dbignite
+        spark_repo: https://github.com/databricks-industry-solutions/dbignite
         databricks_resource: https://www.databricks.com/solutions/accelerators/fhir
         source_systems:
           - 'Philips HealthSuite'
@@ -996,7 +996,7 @@ citation_index:
     url: https://www.mastercontrol.com/
   veeva:
     title: Veeva Vault Quality
-    url: https://www.veeva.com/products/vault-quality/
+    url: https://www.veeva.com/products/quality-cloud/
   trackwise:
     title: TrackWise Digital QMS
     url: https://www.trackwise.com/
@@ -1032,7 +1032,7 @@ citation_index:
     url: https://www.fda.gov/medical-devices/unique-device-identification-system-udi-system/global-unique-device-identification-database-gudid
   maude:
     title: FDA MAUDE adverse events
-    url: https://www.fda.gov/medical-devices/mandatory-reporting-requirements-manufacturers-importers-and-device-user-facilities/manufacturer-and-user-facility-device-experience-database-maude
+    url: https://www.fda.gov/medical-devices/mandatory-reporting-requirements-manufacturers-importers-and-device-user-facilities/about-manufacturer-and-user-facility-device-experience-maude-database
   fhir:
     title: HL7 FHIR
     url: https://www.hl7.org/fhir/

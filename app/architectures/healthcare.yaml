@@ -251,7 +251,7 @@ sources:
         summary: 'HL7 Fast Healthcare Interoperability Resources, the modern REST/JSON health standard.'
         spec_url: https://www.hl7.org/fhir/overview.html
         spark_connector: 'dbignite'
-        spark_repo: https://github.com/databrickslabs/dbignite
+        spark_repo: https://github.com/databricks-industry-solutions/dbignite
         databricks_resource: https://www.databricks.com/solutions/accelerators/fhir
         source_systems:
           - 'Epic'
@@ -943,7 +943,7 @@ citation_index:
     url: https://www.teletracking.com/
   kronos:
     title: UKG workforce management
-    url: https://www.ukg.com/workforce-management
+    url: https://www.ukg.com/products/workforce-management
   press-ganey:
     title: Press Ganey patient experience
     url: https://www.pressganey.com/

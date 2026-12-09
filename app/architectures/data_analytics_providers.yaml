@@ -969,13 +969,13 @@ medallion:
 citation_index:
   dowjones:
     title: Dow Jones Newswires
-    url: https://www.dowjones.com/professional/newswires/
+    url: https://www.dowjones.com/business-intelligence/newswires/
   ravenpack:
     title: RavenPack
     url: https://www.ravenpack.com/
   msci-esg:
     title: MSCI ESG Research
-    url: https://www.msci.com/sustainable-investing/esg-ratings
+    url: https://www.msci.com/data-and-analytics/sustainability-solutions/esg-ratings
   nasdaqdatalink:
     title: Nasdaq Data Link
     url: https://data.nasdaq.com/

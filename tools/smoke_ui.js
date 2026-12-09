@@ -134,6 +134,69 @@ const openMenus = page => page.evaluate(() => [...document.querySelectorAll('.pa
     await ctx.close();
   }
 
+  const fitSizes = [[1600, 1000], [1280, 620], [1100, 700], [1099, 700], [960, 1000], [640, 800], [390, 800], [1920, 400]];
+  const fitState = () => {
+    const b = document.getElementById('board').getBoundingClientRect();
+    const f = document.getElementById('fit').getBoundingClientRect();
+    const src = [...document.querySelectorAll('.col.src .atom')];
+    const platform = [...document.querySelectorAll('#platform .atom, .pocket.ing .atom')];
+    let overlaps = 0;
+    for (const a of src) for (const c of platform) {
+      const x = a.getBoundingClientRect(), y = c.getBoundingClientRect();
+      if (Math.min(x.right, y.right) - Math.max(x.left, y.left) > 2 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 2) overlaps++;
+    }
+    const controls = [...document.querySelectorAll('header.top .hbtn, header.top .seg, header.top .tab, header.top .logo, header.top .gh-link')]
+      .filter(e => e.getBoundingClientRect().width);
+    return {
+      fit: document.body.dataset.fit, w: Math.round(b.width), h: Math.round(b.height), overlaps,
+      locked: document.body.classList.contains('fitting') && document.querySelector('.col.src').getBoundingClientRect().right < document.getElementById('platform').getBoundingClientRect().left && getComputedStyle(document.querySelector('header.top')).flexWrap === 'nowrap',
+      hscroll: document.documentElement.scrollWidth - innerWidth,
+      cutR: b.right - Math.min(innerWidth, f.right),
+      cutB: document.body.classList.contains('fitting') ? b.bottom - f.bottom : 0,
+      headerOver: Math.max(...controls.map(e => e.getBoundingClientRect().right)) - innerWidth,
+    };
+  };
+  for (const view of ['Simplified', 'Detailed']) {
+    const q = view === 'Detailed' ? '?view=detailed' : '';
+    const fresh = [];
+    for (const [width, height] of fitSizes) {
+      const { ctx, page } = await open(q, { viewport: { width, height } });
+      const m = await page.evaluate(fitState);
+      fresh.push(m);
+      check(`${view} at ${width}x${height} keeps the desktop layout and scales the board and toolbar inside the window without overlap`,
+        m.locked && m.hscroll <= 1 && m.cutR <= 1 && m.cutB <= 1 && m.headerOver <= 1 && m.overlaps === 0, JSON.stringify(m));
+      await ctx.close();
+    }
+    const { ctx, page } = await open(q);
+    const resized = [];
+    for (let i = 0; i < fitSizes.length; i++) {
+      const [width, height] = fitSizes[i];
+      await page.setViewportSize({ width, height });
+      await sleep(250);
+      const m = await page.evaluate(fitState), f = fresh[i];
+      resized.push(m.fit === f.fit && Math.abs(m.w - f.w) <= 1 && Math.abs(m.h - f.h) <= 1);
+    }
+    check(`${view} live resizing reaches the same scale and board size as a fresh load`, resized.every(Boolean), JSON.stringify(resized));
+    await ctx.close();
+  }
+
+  {
+    const { ctx, page } = await open('', { viewport: { width: 390, height: 844 }, screen: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+    const mobile = await page.evaluate(() => ({
+      meta: document.querySelector('meta[name="viewport"]').content, width: innerWidth,
+      narrow: matchMedia('(max-width:1099px)').matches, fitting: document.body.classList.contains('fitting'),
+      srcRight: document.querySelector('.col.src').getBoundingClientRect().right,
+      platformLeft: document.getElementById('platform').getBoundingClientRect().left,
+      hscroll: document.documentElement.scrollWidth - innerWidth,
+    }));
+    check('a phone uses the desktop board layout rather than the stacked mobile layout',
+      mobile.meta === 'width=1100' && mobile.width >= 1100 && !mobile.narrow && mobile.fitting && mobile.srcRight < mobile.platformLeft && mobile.hscroll <= 1, JSON.stringify(mobile));
+    await page.setViewportSize({ width: 844, height: 390 });
+    await sleep(250);
+    check('rotating the phone keeps the desktop board layout', await page.evaluate(() => innerWidth >= 1100 && !matchMedia('(max-width:1099px)').matches && document.body.classList.contains('fitting')));
+    await ctx.close();
+  }
+
   {
     const { ctx, page } = await open('?industry=banking&hl=story&theme=dark');
     const look = await page.evaluate(() => {
