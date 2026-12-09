@@ -41,8 +41,7 @@ ARCHIVED_REPO_OK = {"CLAUDE.md"}
 SELLER_PHRASES = ("customer meeting", "customer-ready", "in front of a customer", "in front of the customer",
                   "for a specific customer", "describe a customer", "describe the customer", "customer deploys",
                   "a customer can deploy", "you only pitch", "nobody pitches")
-APP_OWNER_PENDING = {"app/ai/ai.js": (RETIRED_NAME, "describe a customer"), "app/mcp/server.py": (RETIRED_NAME,),
-                     "tools/build_installer.py": (ARCHIVED_REPO,)}
+APP_OWNER_PENDING = {"app/ai/ai.js": (RETIRED_NAME, "describe a customer"), "app/mcp/server.py": (RETIRED_NAME,)}
 CERT_FILE = os.path.join(ROOT, "app", "resources", "certifications.json")
 CERT_KINDS = {"Certification", "Accreditation", "Badge"}
 CERT_LEVELS = {"Associate", "Professional"}
