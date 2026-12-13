@@ -112,9 +112,11 @@ check("a page outside a connector category is not a connector, whatever its titl
 check("the breadcrumb home link has an empty label", landing.crumbs[0] == ("", "/aws/en/"), landing.crumbs[:1])
 INDEX = ('<nav><a href="/aws/en/ingestion/lakeflow-connect/sidebar-only">Sidebar</a></nav><h1>SaaS connectors</h1>'
          '<a href=/aws/en/ingestion/lakeflow-connect/gitlab>GitLab</a> <a href="/aws/en/ingestion/lakeflow-connect/jira-source-setup">'
-         '<span>Jira</span></a> <a href="/aws/en/ingestion/lakeflow-connect/gitlab#limits">limits</a> <a href="/aws/en/other/page">x</a>')
-check("index links keep connector pages after the title and drop anchors, other sections and the sidebar",
-      ss.index_links(INDEX) == [("ingestion/lakeflow-connect/gitlab", "GitLab"), ("ingestion/lakeflow-connect/jira-source-setup", "Jira")], ss.index_links(INDEX))
+         '<span>Jira</span></a> <a href="/aws/en/ingestion/lakeflow-connect/gitlab#limits">limits</a> <a href="/aws/en/other/page">x</a>'
+         ' <a href="/aws/en/ingestion/lakeflow-connect/microsoft-ads">Microsoft Advertising (Beta)</a>')
+check("index links keep connector pages after the title and drop anchors, other sections, the sidebar and a stage after the name",
+      ss.index_links(INDEX) == [("ingestion/lakeflow-connect/gitlab", "GitLab"), ("ingestion/lakeflow-connect/jira-source-setup", "Jira"),
+                                ("ingestion/lakeflow-connect/microsoft-ads", "Microsoft Advertising")], ss.index_links(INDEX))
 
 
 def site(pages):
