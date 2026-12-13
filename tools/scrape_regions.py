@@ -98,7 +98,7 @@ PART_OF = {
     "Foundation Model APIs (provisioned throughput)": "a Foundation Model APIs mode; the box follows pay-per-token",
     "Foundation Model Fine-tuning": "no box on the board",
     "Knowledge Assistant": "an Agent Bricks agent type",
-    "Lakebase Autoscaling": "a Lakebase option; the box follows its product page",
+    "Lakebase": "the Lakebase box follows its product page",
     "MLflow traces in Unity Catalog": "an MLflow capability",
     "Managed disaster recovery": "no box on the board",
     "Model Training - forecasting": "no box on the board",
@@ -112,6 +112,7 @@ PART_OF = {
 }
 
 REVIEWED = {
+    "Apache Iceberg": "only creating managed Iceberg tables needs a region that supports predictive optimization; the page publishes no region limit for Apache Iceberg itself",
     "Genie Code": "only agent mode needs a supported Geo; without partner-powered AI features it runs everywhere on a Databricks-hosted model",
     "SQL Warehouses": "serverless warehouses follow Serverless Compute; classic and pro warehouses run in every supported region",
 }
@@ -134,6 +135,11 @@ PRODUCT_PAGES = {
         "aws": "https://docs.databricks.com/aws/en/dev-tools/databricks-apps/genie-app-builder",
         "azure": "https://learn.microsoft.com/en-us/azure/databricks/dev-tools/databricks-apps/genie-app-builder",
         "gcp": "https://docs.databricks.com/aws/en/dev-tools/databricks-apps/genie-app-builder",
+    },
+    "Genie Search": {
+        "aws": "https://docs.databricks.com/aws/en/genie/genie-ontology/search-index",
+        "azure": "https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/search-index",
+        "gcp": "https://docs.databricks.com/aws/en/genie/genie-ontology/search-index",
     },
 }
 PAGE_SUFFIX = " (product page)"
@@ -165,7 +171,6 @@ MARK_EFFECT = {
 LINK_TEXT = {
     "CMK": ["Customer-managed keys"],
     "PrivateLink (classic compute plane)": ["AWS PrivateLink"],
-    "Lakebase Autoscaling": ["Lakebase Postgres Autoscaling"],
     "Managed connectors in Lakeflow Connect": ["Managed connectors in Lakeflow Connect", "Lakeflow Connect connector concepts"],
     "Foundation Model APIs (pay-per-token)": ["Foundation Model API pay-per-token"],
     "Foundation Model APIs (provisioned throughput)": ["Foundation Model API provisioned throughput"],
@@ -338,6 +343,7 @@ class AvailabilityParser(HTMLParser):
         super().__init__()
         self.codes, self._head, self._htext, self._capture, self._code, self._ctext, self._skip = [], None, [], False, False, [], 0
         self.anchor, self._hid, self._blocks, self._lead = "", None, [], None
+        self.items, self.text, self._li = [], [], None
 
     def handle_starttag(self, tag, attrs):
         if tag in ("script", "style"):
@@ -349,12 +355,17 @@ class AvailabilityParser(HTMLParser):
             self._code, self._ctext = True, []
         elif tag in ("li", "p"):
             self._blocks.append(tag)
+            if tag == "li" and self._capture:
+                self._li = []
 
     def handle_endtag(self, tag):
         if tag in ("script", "style") and self._skip:
             self._skip -= 1
         elif tag in ("li", "p") and self._blocks:
             self._blocks.pop()
+            if tag == "li" and self._li is not None:
+                self.items.append(squash("".join(self._li)))
+                self._li = None
             if self._lead is not None and len(self._blocks) < self._lead:
                 self._capture, self._lead = False, None
         elif tag == self._head:
@@ -379,13 +390,28 @@ class AvailabilityParser(HTMLParser):
             self._capture, self._lead = True, (items[-1] + 1 if items else None)
             if not self.anchor and self._hid:
                 self.anchor = self._hid
+        if self._capture and not self._head:
+            self.text.append(data)
+            if self._li is not None:
+                self._li.append(data)
 
 
-def parse_product_page(html, supported):
+GEO_GONE = re.compile(r"(?:n['’]t|\bnot) available in ([^.]*)", re.I)
+
+
+def geo_key(name):
+    return squash((name or "").replace("&", "and")).casefold()
+
+
+def parse_product_page(html, supported, geo=None):
     p = AvailabilityParser()
     p.feed(html)
     listed = {clean_code(c) for c in p.codes}
-    return {code: code in listed for code in supported}
+    if listed or geo is None:
+        return {code: code in listed for code in supported}
+    geos = {geo_key(i) for i in p.items} - {""}
+    gov = any("gov" in gone.casefold() for gone in GEO_GONE.findall(squash(" ".join(p.text))))
+    return {code: geo_key(geo.get(code)) in geos and not (gov and "gov" in code) for code in supported}
 
 
 def fetch(url):
@@ -898,7 +924,8 @@ def build():
             if url not in pages:
                 pages[url] = fetch(url)
             codes = [r["code"] for r in clouds[cloud]["regions"]]
-            col = parse_product_page(pages[url], codes)
+            geo = {c: (g or {}).get("geo") for c, g in clouds[cloud]["geo"].items()} if url.startswith(DOCS[cloud]) else None
+            col = parse_product_page(pages[url], codes, geo)
             clouds[cloud]["features"][label] = col
             clouds[cloud].setdefault("feature_sources", {})[label] = url
             if url.startswith(DOCS[cloud]):

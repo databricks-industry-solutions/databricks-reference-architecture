@@ -209,7 +209,6 @@ sources:
             interval: Continuous work orders + daily batch
   - name: Lab & Quality
     icon: gavel
-    simplified: 2
     tiles:
       - name: Hach WIMS
         icon: gavel

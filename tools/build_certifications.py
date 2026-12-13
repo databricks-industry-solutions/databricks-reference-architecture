@@ -11,7 +11,6 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
 
 CREDS = {
     "lakehouse-fundamentals": {"path": "/resources/learn/training/lakehouse-fundamentals", "kind": "Badge", "name": "card"},
-    "analytics-fundamentals": {"path": "/resources/learn/training/analytics-fundamentals-accreditation", "kind": "Badge"},
     "generative-ai-fundamentals": {"path": "/resources/learn/training/generative-ai-fundamentals", "kind": "Badge", "name": "card"},
     "ai-agent-fundamentals": {"path": "/resources/training/level-your-ai-agent-skills", "kind": "Badge", "name": "card"},
     "data-analyst-associate": {"path": CERT_PATH + "data-analyst-associate", "kind": "Certification", "level": "Associate"},
@@ -89,11 +88,11 @@ PRODUCTS = {
 
 PERSONAS = {
     "Executives": ["lakehouse-fundamentals", "generative-ai-fundamentals", "ai-agent-fundamentals"],
-    "Business Teams": ["lakehouse-fundamentals", "analytics-fundamentals", "generative-ai-fundamentals", "ai-agent-fundamentals"],
+    "Business Teams": ["lakehouse-fundamentals", "generative-ai-fundamentals", "ai-agent-fundamentals"],
     "Risk & Compliance": ["lakehouse-fundamentals", "generative-ai-fundamentals", "ai-agent-fundamentals"],
     "Data Engineers": ["data-engineer-associate", "apache-spark-developer-associate", "data-engineer-professional"],
     "Data Scientists": ["machine-learning-associate", "genai-engineer-associate", "machine-learning-professional"],
-    "Data Analysts": ["analytics-fundamentals", "data-analyst-associate"],
+    "Data Analysts": ["data-analyst-associate"],
     "Analytics Engineers": ["data-analyst-associate", "data-engineer-associate"],
     "App Developers": ["genai-engineer-associate", "context-engineer-associate"],
     "Platform Governance & Admin": ["platform-administrator-accreditation", "platform-architect-aws",

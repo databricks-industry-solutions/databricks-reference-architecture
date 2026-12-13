@@ -7,6 +7,7 @@
   "Document Intelligence": "ai_parse_document",
   "Foundation Model APIs": "Foundation Model APIs (pay-per-token)",
   "Genie App Builder": "Genie App Builder (product page)",
+  "Genie Search": "Genie Search (product page)",
   "Lakebase": "Lakebase (product page)",
   "Lakeflow Connect": "Managed connectors in Lakeflow Connect",
   "Lakehouse//RT": "Lakehouse Real-Time",
@@ -70,7 +71,7 @@
      },
      "†": {
       "c": false,
-      "t": "Asia Geo traffic can be sent for processing within regions in Japan, South Korea or Singapore. If your workspace is in a Japan region, then that traffic is processed within that region."
+      "t": "Asia Geo traffic can be sent for processing within regions in Japan, South Korea or Singapore. If your workspace is in a Japan region, then that traffic is processed within that region. † For Data classification, traffic from workspaces in Japan is processed in Japan when you disable cross-Geo processing. For other countries in the Asia Geo, this feature requires cross-Geo processing."
      },
      "‡": {
       "c": false,
@@ -435,7 +436,7 @@
       "doc": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-classification",
       "geo": {
        "Americas": "Available (US model)",
-       "Asia": "Available*",
+       "Asia": "Available††",
        "Australia & New Zealand": "Available",
        "Europe": "Available",
        "India": "Available*",
@@ -541,6 +542,7 @@
    ],
    "feature_sources": {
     "Genie App Builder (product page)": "https://docs.databricks.com/aws/en/dev-tools/databricks-apps/genie-app-builder",
+    "Genie Search (product page)": "https://docs.databricks.com/aws/en/genie/genie-ontology/search-index",
     "Lakebase (product page)": "https://docs.databricks.com/aws/en/oltp/projects/manage-projects"
    },
    "features": {
@@ -559,7 +561,7 @@
      "sa-east-1": true,
      "us-east-1": true,
      "us-east-2": true,
-     "us-gov-west-1": false,
+     "us-gov-west-1": true,
      "us-west-1": false,
      "us-west-2": true
     },
@@ -829,7 +831,7 @@
      "us-west-1": true,
      "us-west-2": true
     },
-    "Inbound PrivateLink for performance-intensive services": {
+    "Genie Search (product page)": {
      "ap-northeast-1": true,
      "ap-northeast-2": true,
      "ap-south-1": true,
@@ -845,6 +847,25 @@
      "us-east-1": true,
      "us-east-2": true,
      "us-gov-west-1": false,
+     "us-west-1": true,
+     "us-west-2": true
+    },
+    "Inbound PrivateLink for performance-intensive services": {
+     "ap-northeast-1": true,
+     "ap-northeast-2": true,
+     "ap-south-1": true,
+     "ap-southeast-1": true,
+     "ap-southeast-2": true,
+     "ap-southeast-3": true,
+     "ca-central-1": true,
+     "eu-central-1": true,
+     "eu-west-1": true,
+     "eu-west-2": true,
+     "eu-west-3": true,
+     "sa-east-1": true,
+     "us-east-1": true,
+     "us-east-2": true,
+     "us-gov-west-1": true,
      "us-west-1": true,
      "us-west-2": true
     },
@@ -867,18 +888,18 @@
      "us-west-1": false,
      "us-west-2": true
     },
-    "Lakebase (product page)": {
+    "Lakebase": {
      "ap-northeast-1": true,
-     "ap-northeast-2": false,
+     "ap-northeast-2": true,
      "ap-south-1": true,
      "ap-southeast-1": true,
      "ap-southeast-2": true,
-     "ap-southeast-3": false,
+     "ap-southeast-3": true,
      "ca-central-1": true,
      "eu-central-1": true,
      "eu-west-1": true,
      "eu-west-2": true,
-     "eu-west-3": false,
+     "eu-west-3": true,
      "sa-east-1": true,
      "us-east-1": true,
      "us-east-2": true,
@@ -886,18 +907,18 @@
      "us-west-1": false,
      "us-west-2": true
     },
-    "Lakebase Autoscaling": {
+    "Lakebase (product page)": {
      "ap-northeast-1": true,
-     "ap-northeast-2": false,
+     "ap-northeast-2": true,
      "ap-south-1": true,
      "ap-southeast-1": true,
      "ap-southeast-2": true,
-     "ap-southeast-3": false,
+     "ap-southeast-3": true,
      "ca-central-1": true,
      "eu-central-1": true,
      "eu-west-1": true,
      "eu-west-2": true,
-     "eu-west-3": false,
+     "eu-west-3": true,
      "sa-east-1": true,
      "us-east-1": true,
      "us-east-2": true,
@@ -1152,7 +1173,7 @@
      "ap-south-1": true,
      "ap-southeast-1": true,
      "ap-southeast-2": true,
-     "ap-southeast-3": false,
+     "ap-southeast-3": true,
      "ca-central-1": true,
      "eu-central-1": true,
      "eu-west-1": true,
@@ -1171,11 +1192,30 @@
      "ap-south-1": true,
      "ap-southeast-1": true,
      "ap-southeast-2": true,
-     "ap-southeast-3": false,
+     "ap-southeast-3": true,
      "ca-central-1": true,
      "eu-central-1": true,
      "eu-west-1": true,
      "eu-west-2": true,
+     "eu-west-3": false,
+     "sa-east-1": true,
+     "us-east-1": true,
+     "us-east-2": true,
+     "us-gov-west-1": false,
+     "us-west-1": false,
+     "us-west-2": true
+    },
+    "ai_decide (images)": {
+     "ap-northeast-1": true,
+     "ap-northeast-2": true,
+     "ap-south-1": true,
+     "ap-southeast-1": true,
+     "ap-southeast-2": true,
+     "ap-southeast-3": true,
+     "ca-central-1": true,
+     "eu-central-1": false,
+     "eu-west-1": false,
+     "eu-west-2": false,
      "eu-west-3": false,
      "sa-east-1": true,
      "us-east-1": true,
@@ -1239,6 +1279,25 @@
      "us-east-2": true,
      "us-gov-west-1": true,
      "us-west-1": true,
+     "us-west-2": true
+    },
+    "ai_mask v2": {
+     "ap-northeast-1": true,
+     "ap-northeast-2": true,
+     "ap-south-1": true,
+     "ap-southeast-1": true,
+     "ap-southeast-2": true,
+     "ap-southeast-3": true,
+     "ca-central-1": true,
+     "eu-central-1": true,
+     "eu-west-1": true,
+     "eu-west-2": true,
+     "eu-west-3": true,
+     "sa-east-1": true,
+     "us-east-1": true,
+     "us-east-2": true,
+     "us-gov-west-1": false,
+     "us-west-1": false,
      "us-west-2": true
     },
     "ai_parse_document v2": {
@@ -1487,7 +1546,16 @@
     },
     "ai_decide": {
      "ap-northeast-2": "‡",
-     "ap-southeast-1": "‡"
+     "ap-southeast-1": "‡",
+     "ap-southeast-3": "⥂"
+    },
+    "ai_decide (images)": {
+     "ap-northeast-1": "⥂",
+     "ap-northeast-2": "⥂",
+     "ap-south-1": "⥂",
+     "ap-southeast-1": "⥂",
+     "ap-southeast-2": "⥂",
+     "ap-southeast-3": "⥂"
     },
     "ai_enrich": {
      "ap-northeast-2": "‡",
@@ -1496,6 +1564,13 @@
     "ai_extract and ai_classify v2": {
      "ap-northeast-2": "‡",
      "ap-southeast-1": "‡"
+    },
+    "ai_mask v2": {
+     "ap-northeast-2": "⥂",
+     "ap-south-1": "⥂",
+     "ap-southeast-1": "‡",
+     "ap-southeast-2": "⥂",
+     "ap-southeast-3": "‡"
     },
     "ai_parse_document v2": {
      "ap-northeast-2": "‡",
@@ -1628,6 +1703,13 @@
      "src": "https://docs.databricks.com/aws/en/dev-tools/databricks-apps/genie-app-builder#requirements",
      "st": "Beta"
     },
+    "Genie Search (product page)": {
+     "cat": "Product page",
+     "doc": "https://docs.databricks.com/aws/en/genie/genie-ontology/search-index",
+     "sec": "supported-regions",
+     "src": "https://docs.databricks.com/aws/en/genie/genie-ontology/search-index#supported-regions",
+     "st": "GA"
+    },
     "Inbound PrivateLink for performance-intensive services": {
      "cat": "Security features",
      "doc": "https://docs.databricks.com/aws/en/security/network/front-end/service-direct-privatelink",
@@ -1642,18 +1724,18 @@
      "src": "https://docs.databricks.com/aws/en/resources/feature-region-support#agent-features-availability",
      "st": "GA"
     },
+    "Lakebase": {
+     "cat": "Serverless",
+     "doc": "https://docs.databricks.com/aws/en/oltp/projects/manage-projects#availability",
+     "sec": "serverless-availability",
+     "src": "https://docs.databricks.com/aws/en/resources/feature-region-support#serverless-availability",
+     "st": "GA"
+    },
     "Lakebase (product page)": {
      "cat": "Product page",
      "doc": "https://docs.databricks.com/aws/en/oltp/projects/manage-projects",
      "sec": "region-availability",
      "src": "https://docs.databricks.com/aws/en/oltp/projects/manage-projects#region-availability",
-     "st": "GA"
-    },
-    "Lakebase Autoscaling": {
-     "cat": "Serverless",
-     "doc": "https://docs.databricks.com/aws/en/oltp/projects/manage-projects#availability",
-     "sec": "serverless-availability",
-     "src": "https://docs.databricks.com/aws/en/resources/feature-region-support#serverless-availability",
      "st": "GA"
     },
     "Lakehouse Real-Time (Beta)": {
@@ -1759,7 +1841,14 @@
      "doc": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_decide",
      "sec": "ai-function-availability",
      "src": "https://docs.databricks.com/aws/en/resources/feature-region-support#ai-function-availability",
-     "st": "Beta"
+     "st": "GA"
+    },
+    "ai_decide (images)": {
+     "cat": "AI function",
+     "doc": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_decide",
+     "sec": "ai-function-availability",
+     "src": "https://docs.databricks.com/aws/en/resources/feature-region-support#ai-function-availability",
+     "st": "GA"
     },
     "ai_enrich": {
      "cat": "AI function",
@@ -1778,6 +1867,13 @@
     "ai_forecast and ai_detect_anomalies": {
      "cat": "AI function",
      "doc": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_forecast",
+     "sec": "ai-function-availability",
+     "src": "https://docs.databricks.com/aws/en/resources/feature-region-support#ai-function-availability",
+     "st": "GA"
+    },
+    "ai_mask v2": {
+     "cat": "AI function",
+     "doc": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_mask",
      "sec": "ai-function-availability",
      "src": "https://docs.databricks.com/aws/en/resources/feature-region-support#ai-function-availability",
      "st": "Public Preview"
@@ -1840,7 +1936,7 @@
        "†"
       ],
       "n": "Genie Code agentic capabilities",
-      "off": "Feature is not available",
+      "off": "Databricks for non-CSP workspaces. Not available for CSP workspaces.",
       "on": "Azure OpenAI service, OpenAI on Databricks, and Anthropic on Databricks",
       "st": "GA"
      },
@@ -1851,13 +1947,6 @@
       "n": "Genie Code non-agentic capabilities",
       "off": "Databricks for non-CSP workspaces. For CSP workspaces, availability depends on the compliance standard.",
       "on": "Azure OpenAI service and OpenAI on Databricks",
-      "st": "GA"
-     },
-     {
-      "marks": [],
-      "n": "AI/BI dashboard AI-assisted visualizations and companion Genie Agents",
-      "off": "Feature is not available",
-      "on": "Azure OpenAI service",
       "st": "GA"
      },
      {
@@ -2530,10 +2619,10 @@
        "Canada": "Available*",
        "EU Data boundary": "Available",
        "India": "Available*",
-       "Japan": "Available*",
-       "Mexico": "Not Available",
-       "Qatar": "Not Available",
-       "South Africa": "Not Available",
+       "Japan": "Available",
+       "Mexico": "Not available",
+       "Qatar": "Not available",
+       "South Africa": "Not available",
        "South Korea": "Available*",
        "UAE": "Available*",
        "United Kingdom": "Available*",
@@ -2542,6 +2631,28 @@
       "n": "Data classification",
       "prov": "Databricks",
       "st": "GA"
+     },
+     {
+      "doc": "https://learn.microsoft.com/azure/databricks/compute/sql-warehouse/real-time",
+      "geo": {
+       "Asia Pacific": "Available",
+       "Australia": "Available",
+       "Brazil": "Available",
+       "Canada": "Available",
+       "EU Data boundary": "Available",
+       "India": "Available",
+       "Japan": "Available",
+       "Mexico": "Available",
+       "Qatar": "Not available",
+       "South Africa": "Available",
+       "South Korea": "Available",
+       "UAE": "Available",
+       "United Kingdom": "Available",
+       "United States": "Available"
+      },
+      "n": "Lakehouse Real-Time",
+      "prov": "Databricks",
+      "st": "Beta"
      }
     ],
     "sec": "availability-of-designated-services-in-each-geo",
@@ -2555,15 +2666,6 @@
      "kind": "designated",
      "n": "AI Functions: ai_prep_search, ai_classify v2, ai_extract v2",
      "src_doc": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_prep_search",
-     "st": "Beta"
-    },
-    {
-     "cat": "Designated Services",
-     "doc": "https://learn.microsoft.com/azure/databricks/compute/sql-warehouse/real-time",
-     "from": "aws",
-     "kind": "designated",
-     "n": "Lakehouse Real-Time",
-     "src_doc": "https://docs.databricks.com/aws/en/compute/sql-warehouse/real-time",
      "st": "Beta"
     },
     {
@@ -2605,6 +2707,7 @@
    ],
    "feature_sources": {
     "Genie App Builder (product page)": "https://learn.microsoft.com/en-us/azure/databricks/dev-tools/databricks-apps/genie-app-builder",
+    "Genie Search (product page)": "https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/search-index",
     "Lakebase (product page)": "https://learn.microsoft.com/en-us/azure/databricks/oltp/projects/manage-projects"
    },
    "features": {
@@ -3278,6 +3381,53 @@
      "westus2": true,
      "westus3": false
     },
+    "Genie Search (product page)": {
+     "australiacentral": true,
+     "australiacentral2": true,
+     "australiaeast": true,
+     "australiasoutheast": true,
+     "brazilsouth": false,
+     "canadacentral": true,
+     "canadaeast": true,
+     "centralindia": false,
+     "centralus": true,
+     "chinaeast2": false,
+     "chinaeast3": false,
+     "chinanorth2": false,
+     "chinanorth3": false,
+     "eastasia": true,
+     "eastus": true,
+     "eastus2": true,
+     "francecentral": true,
+     "germanywestcentral": true,
+     "japaneast": true,
+     "japanwest": true,
+     "jioindiawest": false,
+     "koreacentral": false,
+     "mexicocentral": false,
+     "northcentralus": true,
+     "northeurope": true,
+     "norwayeast": true,
+     "qatarcentral": false,
+     "southafricanorth": false,
+     "southcentralus": true,
+     "southeastasia": true,
+     "southindia": false,
+     "swedencentral": true,
+     "switzerlandnorth": true,
+     "switzerlandwest": true,
+     "uaenorth": false,
+     "uksouth": true,
+     "ukwest": true,
+     "usgovaz": false,
+     "usgovva": false,
+     "westcentralus": true,
+     "westeurope": true,
+     "westindia": false,
+     "westus": true,
+     "westus2": true,
+     "westus3": true
+    },
     "Inbound PrivateLink for performance-intensive services": {
      "australiacentral": true,
      "australiacentral2": false,
@@ -3367,14 +3517,14 @@
      "westus2": true,
      "westus3": true
     },
-    "Lakebase (product page)": {
+    "Lakebase": {
      "australiacentral": false,
      "australiacentral2": false,
      "australiaeast": true,
-     "australiasoutheast": false,
+     "australiasoutheast": true,
      "brazilsouth": true,
      "canadacentral": true,
-     "canadaeast": false,
+     "canadaeast": true,
      "centralindia": true,
      "centralus": true,
      "chinaeast2": false,
@@ -3388,7 +3538,7 @@
      "germanywestcentral": true,
      "japaneast": true,
      "japanwest": false,
-     "jioindiawest": false,
+     "jioindiawest": true,
      "koreacentral": true,
      "mexicocentral": false,
      "northcentralus": true,
@@ -3400,7 +3550,52 @@
      "southeastasia": true,
      "southindia": false,
      "swedencentral": true,
-     "switzerlandnorth": false,
+     "switzerlandnorth": true,
+     "switzerlandwest": false,
+     "uaenorth": true,
+     "uksouth": true,
+     "ukwest": false,
+     "westcentralus": true,
+     "westeurope": true,
+     "westindia": false,
+     "westus": true,
+     "westus2": true,
+     "westus3": true
+    },
+    "Lakebase (product page)": {
+     "australiacentral": false,
+     "australiacentral2": false,
+     "australiaeast": true,
+     "australiasoutheast": true,
+     "brazilsouth": true,
+     "canadacentral": true,
+     "canadaeast": true,
+     "centralindia": true,
+     "centralus": true,
+     "chinaeast2": false,
+     "chinaeast3": false,
+     "chinanorth2": false,
+     "chinanorth3": false,
+     "eastasia": true,
+     "eastus": true,
+     "eastus2": true,
+     "francecentral": true,
+     "germanywestcentral": true,
+     "japaneast": true,
+     "japanwest": false,
+     "jioindiawest": true,
+     "koreacentral": true,
+     "mexicocentral": false,
+     "northcentralus": true,
+     "northeurope": true,
+     "norwayeast": false,
+     "qatarcentral": false,
+     "southafricanorth": true,
+     "southcentralus": true,
+     "southeastasia": true,
+     "southindia": false,
+     "swedencentral": true,
+     "switzerlandnorth": true,
      "switzerlandwest": false,
      "uaenorth": true,
      "uksouth": true,
@@ -3412,52 +3607,7 @@
      "westindia": false,
      "westus": true,
      "westus2": true,
-     "westus3": false
-    },
-    "Lakebase Autoscaling": {
-     "australiacentral": false,
-     "australiacentral2": false,
-     "australiaeast": true,
-     "australiasoutheast": false,
-     "brazilsouth": true,
-     "canadacentral": true,
-     "canadaeast": false,
-     "centralindia": true,
-     "centralus": true,
-     "chinaeast2": false,
-     "chinaeast3": false,
-     "chinanorth2": false,
-     "chinanorth3": false,
-     "eastasia": false,
-     "eastus": true,
-     "eastus2": true,
-     "francecentral": false,
-     "germanywestcentral": false,
-     "japaneast": false,
-     "japanwest": false,
-     "jioindiawest": false,
-     "koreacentral": false,
-     "mexicocentral": false,
-     "northcentralus": false,
-     "northeurope": true,
-     "norwayeast": false,
-     "qatarcentral": false,
-     "southafricanorth": false,
-     "southcentralus": true,
-     "southeastasia": true,
-     "southindia": false,
-     "swedencentral": false,
-     "switzerlandnorth": false,
-     "switzerlandwest": false,
-     "uaenorth": false,
-     "uksouth": true,
-     "ukwest": false,
-     "westcentralus": false,
-     "westeurope": true,
-     "westindia": false,
-     "westus": true,
-     "westus2": true,
-     "westus3": false
+     "westus3": true
     },
     "Lakehouse Real-Time (Beta)": {
      "australiacentral": false,
@@ -3595,13 +3745,11 @@
     },
     "Managed disaster recovery": {
      "australiaeast": true,
-     "australiasoutheast": true,
      "brazilsouth": true,
      "canadacentral": true,
      "canadaeast": true,
      "centralindia": true,
      "centralus": true,
-     "eastasia": true,
      "eastus": true,
      "eastus2": true,
      "francecentral": true,
@@ -3609,7 +3757,6 @@
      "japaneast": true,
      "northcentralus": true,
      "northeurope": true,
-     "southcentralus": true,
      "southeastasia": true,
      "swedencentral": true,
      "switzerlandnorth": true,
@@ -3617,8 +3764,7 @@
      "uksouth": true,
      "ukwest": true,
      "westeurope": true,
-     "westus": true,
-     "westus2": true
+     "westus": true
     },
     "Model Training - forecasting": {
      "australiacentral": false,
@@ -3686,6 +3832,7 @@
      "germanywestcentral": true,
      "japaneast": true,
      "japanwest": false,
+     "jioindiawest": false,
      "koreacentral": true,
      "mexicocentral": false,
      "northcentralus": true,
@@ -3803,10 +3950,10 @@
      "australiacentral": false,
      "australiacentral2": false,
      "australiaeast": true,
-     "australiasoutheast": false,
+     "australiasoutheast": true,
      "brazilsouth": true,
      "canadacentral": true,
-     "canadaeast": false,
+     "canadaeast": true,
      "centralindia": true,
      "centralus": true,
      "chinaeast2": false,
@@ -3820,14 +3967,14 @@
      "germanywestcentral": true,
      "japaneast": true,
      "japanwest": false,
-     "jioindiawest": false,
+     "jioindiawest": true,
      "koreacentral": true,
-     "mexicocentral": false,
+     "mexicocentral": true,
      "northcentralus": true,
      "northeurope": true,
      "norwayeast": false,
      "qatarcentral": false,
-     "southafricanorth": false,
+     "southafricanorth": true,
      "southcentralus": true,
      "southeastasia": true,
      "southindia": false,
@@ -4163,7 +4310,7 @@
      "australiasoutheast": false,
      "brazilsouth": true,
      "canadacentral": true,
-     "canadaeast": false,
+     "canadaeast": true,
      "centralindia": true,
      "centralus": true,
      "chinaeast2": false,
@@ -4177,8 +4324,9 @@
      "germanywestcentral": true,
      "japaneast": true,
      "japanwest": false,
+     "jioindiawest": false,
      "koreacentral": true,
-     "mexicocentral": false,
+     "mexicocentral": true,
      "northcentralus": true,
      "northeurope": true,
      "norwayeast": false,
@@ -4193,8 +4341,53 @@
      "uaenorth": true,
      "uksouth": true,
      "ukwest": false,
-     "westcentralus": false,
+     "westcentralus": true,
      "westeurope": true,
+     "westindia": false,
+     "westus": true,
+     "westus2": true,
+     "westus3": true
+    },
+    "ai_decide (images)": {
+     "australiacentral": false,
+     "australiacentral2": false,
+     "australiaeast": true,
+     "australiasoutheast": false,
+     "brazilsouth": true,
+     "canadacentral": true,
+     "canadaeast": true,
+     "centralindia": true,
+     "centralus": true,
+     "chinaeast2": false,
+     "chinaeast3": false,
+     "chinanorth2": false,
+     "chinanorth3": false,
+     "eastasia": true,
+     "eastus": true,
+     "eastus2": true,
+     "francecentral": false,
+     "germanywestcentral": false,
+     "japaneast": true,
+     "japanwest": false,
+     "jioindiawest": false,
+     "koreacentral": true,
+     "mexicocentral": true,
+     "northcentralus": true,
+     "northeurope": false,
+     "norwayeast": false,
+     "qatarcentral": false,
+     "southafricanorth": false,
+     "southcentralus": true,
+     "southeastasia": false,
+     "southindia": false,
+     "swedencentral": false,
+     "switzerlandnorth": false,
+     "switzerlandwest": false,
+     "uaenorth": false,
+     "uksouth": false,
+     "ukwest": false,
+     "westcentralus": true,
+     "westeurope": false,
      "westindia": false,
      "westus": true,
      "westus2": true,
@@ -4221,6 +4414,7 @@
      "germanywestcentral": true,
      "japaneast": true,
      "japanwest": false,
+     "jioindiawest": false,
      "koreacentral": true,
      "mexicocentral": false,
      "northcentralus": true,
@@ -4265,6 +4459,7 @@
      "germanywestcentral": true,
      "japaneast": true,
      "japanwest": false,
+     "jioindiawest": false,
      "koreacentral": true,
      "mexicocentral": false,
      "northcentralus": true,
@@ -4309,6 +4504,7 @@
      "germanywestcentral": true,
      "japaneast": true,
      "japanwest": false,
+     "jioindiawest": false,
      "koreacentral": true,
      "mexicocentral": false,
      "northcentralus": true,
@@ -4327,6 +4523,51 @@
      "ukwest": false,
      "westcentralus": true,
      "westeurope": true,
+     "westindia": false,
+     "westus": true,
+     "westus2": true,
+     "westus3": true
+    },
+    "ai_mask v2": {
+     "australiacentral": false,
+     "australiacentral2": false,
+     "australiaeast": true,
+     "australiasoutheast": true,
+     "brazilsouth": true,
+     "canadacentral": true,
+     "canadaeast": true,
+     "centralindia": true,
+     "centralus": true,
+     "chinaeast2": false,
+     "chinaeast3": false,
+     "chinanorth2": false,
+     "chinanorth3": false,
+     "eastasia": true,
+     "eastus": true,
+     "eastus2": true,
+     "francecentral": false,
+     "germanywestcentral": false,
+     "japaneast": true,
+     "japanwest": false,
+     "jioindiawest": true,
+     "koreacentral": true,
+     "mexicocentral": true,
+     "northcentralus": true,
+     "northeurope": false,
+     "norwayeast": false,
+     "qatarcentral": false,
+     "southafricanorth": false,
+     "southcentralus": true,
+     "southeastasia": true,
+     "southindia": false,
+     "swedencentral": false,
+     "switzerlandnorth": false,
+     "switzerlandwest": false,
+     "uaenorth": false,
+     "uksouth": false,
+     "ukwest": false,
+     "westcentralus": true,
+     "westeurope": false,
      "westindia": false,
      "westus": true,
      "westus2": true,
@@ -4353,6 +4594,7 @@
      "germanywestcentral": true,
      "japaneast": true,
      "japanwest": false,
+     "jioindiawest": false,
      "koreacentral": true,
      "mexicocentral": false,
      "northcentralus": true,
@@ -4397,6 +4639,7 @@
      "germanywestcentral": true,
      "japaneast": true,
      "japanwest": false,
+     "jioindiawest": false,
      "koreacentral": true,
      "mexicocentral": false,
      "northcentralus": true,
@@ -4441,6 +4684,7 @@
      "germanywestcentral": true,
      "japaneast": true,
      "japanwest": false,
+     "jioindiawest": false,
      "koreacentral": true,
      "mexicocentral": false,
      "northcentralus": true,
@@ -4485,6 +4729,7 @@
      "germanywestcentral": false,
      "japaneast": true,
      "japanwest": true,
+     "jioindiawest": false,
      "koreacentral": true,
      "mexicocentral": true,
      "northcentralus": true,
@@ -4824,11 +5069,24 @@
     "ai_decide": {
      "brazilsouth": "⥂",
      "canadacentral": "⥂",
+     "canadaeast": "⥂",
      "centralindia": "⥂",
      "eastasia": "⥂",
      "koreacentral": "⥂",
+     "mexicocentral": "⥂",
      "southeastasia": "⥂",
      "uaenorth": "⥂"
+    },
+    "ai_decide (images)": {
+     "australiaeast": "⥂",
+     "brazilsouth": "⥂",
+     "canadacentral": "⥂",
+     "canadaeast": "⥂",
+     "centralindia": "⥂",
+     "eastasia": "⥂",
+     "japaneast": "⥂",
+     "koreacentral": "⥂",
+     "mexicocentral": "⥂"
     },
     "ai_enrich": {
      "brazilsouth": "⥂",
@@ -4848,6 +5106,20 @@
      "koreacentral": "⥂",
      "southeastasia": "⥂",
      "uaenorth": "⥂"
+    },
+    "ai_mask v2": {
+     "australiaeast": "⥂",
+     "australiasoutheast": "⥂",
+     "brazilsouth": "⥂",
+     "canadacentral": "⥂",
+     "canadaeast": "⥂",
+     "centralindia": "⥂",
+     "eastasia": "⥂",
+     "japaneast": "⥂",
+     "jioindiawest": "⥂",
+     "koreacentral": "⥂",
+     "mexicocentral": "⥂",
+     "southeastasia": "⥂"
     },
     "ai_parse_document v2": {
      "brazilsouth": "⥂",
@@ -5006,6 +5278,13 @@
      "src": "https://learn.microsoft.com/azure/databricks/dev-tools/databricks-apps/genie-app-builder#requirements",
      "st": "Beta"
     },
+    "Genie Search (product page)": {
+     "cat": "Product page",
+     "doc": "https://learn.microsoft.com/azure/databricks/genie/genie-ontology/search-index",
+     "sec": "supported-regions",
+     "src": "https://learn.microsoft.com/azure/databricks/genie/genie-ontology/search-index#supported-regions",
+     "st": "GA"
+    },
     "Inbound PrivateLink for performance-intensive services": {
      "cat": "Security features",
      "doc": "https://learn.microsoft.com/azure/databricks/security/network/front-end/service-direct-privatelink",
@@ -5020,18 +5299,18 @@
      "src": "https://learn.microsoft.com/azure/databricks/resources/feature-region-support#agent-features-availability",
      "st": "GA"
     },
+    "Lakebase": {
+     "cat": "Serverless",
+     "doc": "https://learn.microsoft.com/azure/databricks/oltp/projects/manage-projects#availability",
+     "sec": "serverless-availability",
+     "src": "https://learn.microsoft.com/azure/databricks/resources/feature-region-support#serverless-availability",
+     "st": "GA"
+    },
     "Lakebase (product page)": {
      "cat": "Product page",
      "doc": "https://learn.microsoft.com/azure/databricks/oltp/projects/manage-projects",
      "sec": "availability",
      "src": "https://learn.microsoft.com/azure/databricks/oltp/projects/manage-projects#availability",
-     "st": "GA"
-    },
-    "Lakebase Autoscaling": {
-     "cat": "Serverless",
-     "doc": "https://learn.microsoft.com/azure/databricks/oltp/projects/manage-projects#availability",
-     "sec": "serverless-availability",
-     "src": "https://learn.microsoft.com/azure/databricks/resources/feature-region-support#serverless-availability",
      "st": "GA"
     },
     "Lakehouse Real-Time (Beta)": {
@@ -5151,7 +5430,14 @@
      "doc": "https://learn.microsoft.com/azure/databricks/sql/language-manual/functions/ai_decide",
      "sec": "ai-function-availability",
      "src": "https://learn.microsoft.com/azure/databricks/resources/feature-region-support#ai-function-availability",
-     "st": "Beta"
+     "st": "GA"
+    },
+    "ai_decide (images)": {
+     "cat": "AI function",
+     "doc": "https://learn.microsoft.com/azure/databricks/sql/language-manual/functions/ai_decide",
+     "sec": "ai-function-availability",
+     "src": "https://learn.microsoft.com/azure/databricks/resources/feature-region-support#ai-function-availability",
+     "st": "GA"
     },
     "ai_enrich": {
      "cat": "AI function",
@@ -5170,6 +5456,13 @@
     "ai_forecast and ai_detect_anomalies": {
      "cat": "AI function",
      "doc": "https://learn.microsoft.com/azure/databricks/sql/language-manual/functions/ai_forecast",
+     "sec": "ai-function-availability",
+     "src": "https://learn.microsoft.com/azure/databricks/resources/feature-region-support#ai-function-availability",
+     "st": "GA"
+    },
+    "ai_mask v2": {
+     "cat": "AI function",
+     "doc": "https://learn.microsoft.com/azure/databricks/sql/language-manual/functions/ai_mask",
      "sec": "ai-function-availability",
      "src": "https://learn.microsoft.com/azure/databricks/resources/feature-region-support#ai-function-availability",
      "st": "Public Preview"
@@ -5204,92 +5497,67 @@
     }
    },
    "partner": {
-    "geo": "When the partner-powered AI features setting is disabled, AI assistive features use Databricks-hosted models where available for workspaces in the US and EU data boundary. For workspaces in other geographies, Databricks-hosted models require cross geography processing.",
+    "geo": "When the partner-powered AI features setting is disabled, AI assistive features use Azure Databricks-hosted models where available for workspaces in the US and EU data boundary. For workspaces in other geographies, Azure Databricks-hosted models require cross geography processing.",
     "legend": {
      "*": {
       "c": false,
       "t": "These features are not AI assistive features, but require the partner-powered AI features setting."
-     },
-     "†": {
-      "c": false,
-      "t": "Anthropic on Databricks uses endpoints hosted by Databricks within the Databricks security perimeter."
-     },
-     "‡": {
-      "c": false,
-      "t": "When partner-powered AI features are disabled, the Databricks-hosted models that power Genie Code are available in CSP workspaces with the HIPAA compliance standard. Other compliance standards are not supported."
      }
     },
     "rows": [
      {
       "marks": [],
       "n": "Genie Code Autocomplete",
-      "off": "Databricks",
-      "on": "Databricks",
-      "st": "GA"
-     },
-     {
-      "marks": [
-       "†"
-      ],
-      "n": "Genie Code agentic capabilities",
-      "off": "Feature is not available",
-      "on": "Azure OpenAI service and Anthropic on Databricks",
-      "st": "GA"
-     },
-     {
-      "marks": [
-       "‡"
-      ],
-      "n": "Genie Code non-agentic capabilities",
-      "off": "Databricks for non-CSP workspaces. For CSP workspaces, availability depends on the compliance standard.",
-      "on": "Azure OpenAI service",
+      "off": "Azure Databricks",
+      "on": "Azure Databricks",
       "st": "GA"
      },
      {
       "marks": [],
-      "n": "AI/BI dashboard AI-assisted visualizations and companion Genie Agents",
+      "n": "Genie Code agentic capabilities",
       "off": "Feature is not available",
-      "on": "Azure OpenAI service",
+      "on": "Azure OpenAI service or Databricks, Inc.-hosted Models",
+      "st": "GA"
+     },
+     {
+      "marks": [],
+      "n": "Genie Code non-agentic capabilities",
+      "off": "Azure Databricks for non-CSP workspaces. CSP workspaces: only available with the HIPAA compliance standard.",
+      "on": "Azure OpenAI service or Databricks, Inc.-hosted Models",
       "st": "GA"
      },
      {
       "marks": [],
       "n": "Genie Agents Chat mode",
       "off": "Feature is not available",
-      "on": "Azure OpenAI service",
+      "on": "Azure OpenAI service or Databricks, Inc.-hosted Models",
       "st": "GA"
      },
      {
-      "marks": [
-       "†"
-      ],
+      "marks": [],
       "n": "Genie Agents Agent mode",
       "off": "Feature is not available",
-      "on": "Anthropic on Databricks",
+      "on": "Databricks, Inc.-hosted Models",
       "st": "GA"
      },
      {
-      "marks": [
-       "†"
-      ],
+      "marks": [],
       "n": "Genie One",
       "off": "Chat in Genie One is not available. Users can still access Genie One and interact with data assets.",
-      "on": "Anthropic on Databricks",
+      "on": "Azure OpenAI service or Databricks, Inc.-hosted Models",
       "st": "GA"
      },
      {
-      "marks": [
-       "†"
-      ],
+      "marks": [],
       "n": "Genie App Builder",
       "off": "Feature is not available",
-      "on": "Azure OpenAI service and Anthropic on Databricks",
+      "on": "Azure OpenAI service or Databricks, Inc.-hosted Models",
       "st": "GA"
      },
      {
       "marks": [],
       "n": "AI-generated comments",
-      "off": "Databricks",
+      "off": "Azure Databricks",
       "on": "Azure OpenAI service",
       "st": "GA"
      },
@@ -5558,7 +5826,7 @@
      },
      "†": {
       "c": false,
-      "t": "Asia Geo traffic can be sent for processing within regions in Japan, South Korea or Singapore. If your workspace is in a Japan region, then that traffic is processed within that region."
+      "t": "Asia Geo traffic can be sent for processing within regions in Japan, South Korea or Singapore. If your workspace is in a Japan region, then that traffic is processed within that region. † For Data classification, traffic from workspaces in Japan is processed in Japan when you disable cross-Geo processing. For other countries in the Asia Geo, this feature requires cross-Geo processing."
      },
      "‡": {
       "c": false,
@@ -5878,7 +6146,7 @@
       "doc": "https://docs.databricks.com/gcp/en/data-governance/unity-catalog/data-classification",
       "geo": {
        "Americas": "Available (US model)",
-       "Asia": "Available*",
+       "Asia": "Available††",
        "Australia & New Zealand": "Available",
        "Europe": "Available",
        "India": "Available*",
@@ -6018,21 +6286,21 @@
      "st": ""
     },
     {
+     "cat": "Product page",
+     "doc": "",
+     "from": "aws",
+     "kind": "feature",
+     "n": "Genie Search (product page)",
+     "src_doc": "https://docs.databricks.com/aws/en/genie/genie-ontology/search-index",
+     "st": ""
+    },
+    {
      "cat": "Security features",
      "doc": "https://docs.databricks.com/gcp/en/security/network/front-end/service-direct-privatelink",
      "from": "aws",
      "kind": "feature",
      "n": "Inbound PrivateLink for performance-intensive services",
      "src_doc": "https://docs.databricks.com/aws/en/security/network/front-end/service-direct-privatelink",
-     "st": "GA"
-    },
-    {
-     "cat": "Serverless",
-     "doc": "https://docs.databricks.com/gcp/en/oltp/projects/manage-projects#availability",
-     "from": "aws",
-     "kind": "feature",
-     "n": "Lakebase Autoscaling",
-     "src_doc": "https://docs.databricks.com/aws/en/oltp/projects/manage-projects#availability",
      "st": "GA"
     },
     {
@@ -6106,10 +6374,29 @@
      "n": "System tables",
      "src_doc": "https://learn.microsoft.com/azure/databricks/admin/system-tables/",
      "st": "GA"
+    },
+    {
+     "cat": "AI function",
+     "doc": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/ai_decide",
+     "from": "aws",
+     "kind": "feature",
+     "n": "ai_decide (images)",
+     "src_doc": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_decide",
+     "st": "GA"
+    },
+    {
+     "cat": "AI function",
+     "doc": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/ai_mask",
+     "from": "aws",
+     "kind": "feature",
+     "n": "ai_mask v2",
+     "src_doc": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_mask",
+     "st": "Public Preview"
     }
    ],
    "feature_sources": {
     "Genie App Builder (product page)": "https://docs.databricks.com/aws/en/dev-tools/databricks-apps/genie-app-builder",
+    "Genie Search (product page)": "https://docs.databricks.com/aws/en/genie/genie-ontology/search-index",
     "Lakebase (product page)": "https://docs.databricks.com/gcp/en/oltp/projects/manage-projects"
    },
    "features": {
@@ -6300,6 +6587,23 @@
      "us-west1": false,
      "us-west4": false
     },
+    "Genie Search (product page)": {
+     "asia-northeast1": false,
+     "asia-south1": false,
+     "asia-southeast1": false,
+     "australia-southeast1": false,
+     "europe-west1": false,
+     "europe-west2": false,
+     "europe-west3": false,
+     "me-central2": false,
+     "northamerica-northeast1": false,
+     "southamerica-east1": false,
+     "us-central1": false,
+     "us-east1": false,
+     "us-east4": false,
+     "us-west1": false,
+     "us-west4": false
+    },
     "Knowledge Assistant": {
      "asia-northeast1": false,
      "asia-south1": true,
@@ -6307,6 +6611,23 @@
      "australia-southeast1": false,
      "europe-west1": false,
      "europe-west2": true,
+     "europe-west3": true,
+     "me-central2": false,
+     "northamerica-northeast1": false,
+     "southamerica-east1": false,
+     "us-central1": true,
+     "us-east1": true,
+     "us-east4": true,
+     "us-west1": true,
+     "us-west4": false
+    },
+    "Lakebase": {
+     "asia-northeast1": false,
+     "asia-south1": false,
+     "asia-southeast1": true,
+     "australia-southeast1": false,
+     "europe-west1": false,
+     "europe-west2": false,
      "europe-west3": true,
      "me-central2": false,
      "northamerica-northeast1": false,
@@ -6329,7 +6650,7 @@
      "northamerica-northeast1": false,
      "southamerica-east1": false,
      "us-central1": true,
-     "us-east1": false,
+     "us-east1": true,
      "us-east4": true,
      "us-west1": true,
      "us-west4": false
@@ -6492,7 +6813,7 @@
      "asia-south1": true,
      "asia-southeast1": true,
      "australia-southeast1": false,
-     "europe-west1": false,
+     "europe-west1": true,
      "europe-west2": true,
      "europe-west3": true,
      "me-central2": false,
@@ -6502,7 +6823,7 @@
      "us-east1": true,
      "us-east4": true,
      "us-west1": true,
-     "us-west4": false
+     "us-west4": true
     },
     "ai_decide": {
      "asia-northeast1": false,
@@ -6893,6 +7214,13 @@
      "src": "https://docs.databricks.com/gcp/en/resources/feature-region-support#agent-features-availability",
      "st": "GA"
     },
+    "Lakebase": {
+     "cat": "Serverless",
+     "doc": "https://docs.databricks.com/gcp/en/oltp/projects/manage-projects#availability",
+     "sec": "serverless-availability",
+     "src": "https://docs.databricks.com/gcp/en/resources/feature-region-support#serverless-availability",
+     "st": "GA"
+    },
     "Lakebase (product page)": {
      "cat": "Product page",
      "doc": "https://docs.databricks.com/gcp/en/oltp/projects/manage-projects",
@@ -6975,7 +7303,7 @@
      "doc": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/ai_decide",
      "sec": "ai-function-availability",
      "src": "https://docs.databricks.com/gcp/en/resources/feature-region-support#ai-function-availability",
-     "st": "Beta"
+     "st": "GA"
     },
     "ai_enrich": {
      "cat": "AI function",
@@ -6996,7 +7324,7 @@
      "doc": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/ai_forecast",
      "sec": "ai-function-availability",
      "src": "https://docs.databricks.com/gcp/en/resources/feature-region-support#ai-function-availability",
-     "st": "Public Preview"
+     "st": "GA"
     },
     "ai_parse_document v2": {
      "cat": "AI function",
@@ -7056,7 +7384,7 @@
        "†"
       ],
       "n": "Genie Code agentic capabilities",
-      "off": "Feature is not available",
+      "off": "Databricks for non-CSP workspaces. Not available for CSP workspaces.",
       "on": "Azure OpenAI service, OpenAI on Databricks, and Anthropic on Databricks",
       "st": "GA"
      },
@@ -7067,13 +7395,6 @@
       "n": "Genie Code non-agentic capabilities",
       "off": "Databricks for non-CSP workspaces. For CSP workspaces, availability depends on the compliance standard.",
       "on": "Azure OpenAI service and OpenAI on Databricks",
-      "st": "GA"
-     },
-     {
-      "marks": [],
-      "n": "AI/BI dashboard AI-assisted visualizations and companion Genie Agents",
-      "off": "Feature is not available",
-      "on": "Azure OpenAI service",
       "st": "GA"
      },
      {
@@ -7214,7 +7535,7 @@
    ]
   }
  },
- "generated": "2026-11-19",
+ "generated": "2026-12-13",
  "sources": {
   "aws": {
    "designated": "https://docs.databricks.com/aws/en/resources/designated-services",

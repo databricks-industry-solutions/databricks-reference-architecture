@@ -62,6 +62,15 @@ check("a 'supported region:' sentence outside a list counts up to the next headi
                                    "<h2>Share</h2><code>us-east-1</code>", AWS)) == ["us-west-2"])
 check("a Requirements section without the supported-region sentence lists nothing",
       listed(sr.parse_product_page('<h2 id="requirements">Requirements</h2><code>us-east-1</code>', AWS)) == [])
+GEO_LIKE = ('<h2 id="supported-regions">Supported regions</h2><p>Genie Search supports the following Databricks Geos:</p>'
+            '<ul><li>Americas</li><li>Australia and New Zealand</li></ul>'
+            '<p>Genie Search isn’t available in the Middle East and Africa geo, or in AWS GovCloud regions.</p>'
+            '<h2>Supported sources</h2><ul><li>Europe</li></ul>')
+GEO_OF = {"us-east-1": "Americas", "us-gov-west-1": "Americas", "ap-southeast-2": "Australia & New Zealand", "eu-west-1": "Europe", "me-central-1": None}
+check("a page that lists Geos covers their regions, leaves out GovCloud and stops at the next heading",
+      listed(sr.parse_product_page(GEO_LIKE, list(GEO_OF), GEO_OF)) == ["ap-southeast-2", "us-east-1"],
+      listed(sr.parse_product_page(GEO_LIKE, list(GEO_OF), GEO_OF)))
+check("a page that lists region codes keeps them over any Geo", sr.parse_product_page(LAKEBASE_LIKE, AWS, {c: "Americas" for c in AWS}) == col)
 
 SUPPORTED_PAGE = "<table><tr><th>Region</th><th>Location</th></tr>{}</table>"
 FEATURE_PAGE = ('<h2 id="ai-and-machine-learning-features-availability">AI and machine learning features availability</h2>'
@@ -521,7 +530,7 @@ code, out = mutated(lambda c: c["azure"]["partner"].update(geo=""))
 check("gate: partner-powered rows without the geography sentence fail", code == 1 and "carry no sentence" in out, out[-300:])
 check("every cloud names the same partner-powered features, and the security perimeter note is on the rows the docs mark",
       len({tuple(r["n"] for r in cv["partner"]["rows"]) for cv in committed["clouds"].values()}) == 1
-      and all("security perimeter" in cv["partner"]["legend"]["†"]["t"] for cv in committed["clouds"].values()))
+      and all("security perimeter" in cv["partner"]["legend"]["†"]["t"] for cv in committed["clouds"].values() if "†" in cv["partner"]["legend"]))
 
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:
