@@ -91,6 +91,40 @@ const openMenus = page => page.evaluate(() => [...document.querySelectorAll('.pa
 
   {
     const { ctx, page } = await open('?industry=banking');
+    await page.evaluate(() => { window.__counted = []; ideaTrack = (kind, extra) => window.__counted.push([kind].concat(extra || [], ideaLabel()).join(' / ')); });
+    await page.locator('#rail-src .atom').first().click();
+    const published = await page.evaluate(() => window.__counted.splice(0));
+    await page.keyboard.press('Escape');
+    const yaml = await page.evaluate(() => { const y = jsyaml.load(archDescriptorYaml()); const t = y.sources[0].tiles[0]; y.name = 'Private Board'; t.name = t.category = 'Private Box'; return jsyaml.dump(y); });
+    await page.setInputFiles('#arch-import', { name: 'private.yaml', mimeType: 'text/yaml', buffer: Buffer.from(yaml) });
+    await page.waitForSelector('.tab[data-tab^="custom"].active');
+    await page.locator('#rail-src .atom').filter({ hasText: 'Private Box' }).first().click();
+    const imported = await page.evaluate(() => window.__counted.slice());
+    check('the visit counter gets published box names but nothing typed into an imported board',
+      published.length === 1 && !/custom/.test(published[0]) && imported.includes('tile / custom / Imported') && !imported.some(c => /Private/.test(c)), JSON.stringify({ published, imported }));
+    const doc = await page.evaluate(() => exportHtmlDoc());
+    await ctx.close();
+    const live = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
+    await live.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); try { localStorage.setItem('dbx-arch-tour-v1', '1'); } catch (e) {} });
+    await live.route(/^https:\/\/(gc\.zgo\.at|[^/]*goatcounter\.com)\//, r => r.fulfill({ contentType: 'text/javascript', body: '' }));
+    await live.route('http://board.github.io/**', async r => {
+      const url = r.request().url();
+      if (url.endsWith('/export.html')) return r.fulfill({ contentType: 'text/html', body: doc });
+      r.fulfill({ response: await r.fetch({ url: url.replace('http://board.github.io', 'http://127.0.0.1:' + server.address().port) }) });
+    });
+    const site = await live.newPage();
+    const counts = [];
+    for (const file of ['index.html', 'export.html']) {
+      await site.goto('http://board.github.io/' + file, { waitUntil: 'networkidle' });
+      await boardReady(site);
+      counts.push(await site.evaluate(() => STATS_ON));
+    }
+    check('the visit counter runs on the live site but never in a downloaded copy', counts[0] === true && counts[1] === false, JSON.stringify(counts));
+    await live.close();
+  }
+
+  {
+    const { ctx, page } = await open('?industry=banking');
     await page.click('#opt-btn');
     await page.click('#side-btn');
     const docked = await page.evaluate(() => ({ docked: document.body.classList.contains('docked'), open: document.getElementById('opt-wrap').classList.contains('open') }));

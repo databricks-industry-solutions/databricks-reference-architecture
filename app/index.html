@@ -2855,7 +2855,7 @@ const store = {
   set(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } },
   del(k){ try { localStorage.removeItem(k); } catch(e){} },
 };
-const STATS_ON = /\.github\.io$/i.test(location.hostname) && !navigator.webdriver;
+const STATS_ON = /\.github\.io$/i.test(location.hostname) && !navigator.webdriver && !document.getElementById("frozen-state");
 const STATS_NS = "idea";
 function ideaSlug(s){
   return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9._-]+/g, "_").replace(/^_|_$/g, "").slice(0, 80) || "unknown";
@@ -2872,6 +2872,7 @@ function ideaIndustryId(){
 function ideaLabel(){
   const ind = ideaIndustryId();
   if(ind === "reference") return "Reference";
+  if(ind.indexOf("__import__") === 0) return "Imported";
   return (typeof industryLabel === "function") ? industryLabel(ind) : ind;
 }
 function ideaTrack(kind, extra){
@@ -6032,7 +6033,7 @@ function openDetail(id, via){
   else if(!via){ navStack = []; }
   openId = id;
   regionPanel = false; document.body.classList.remove("rg-open");
-  if(!via) ideaTrack("tile", [rec.tile && rec.tile.n]);
+  if(!via) ideaTrack("tile", [activeBoard === "reference" ? rec.tile && rec.tile.n : "custom"]);
   const t = rec.tile;
   document.getElementById("d-eyebrow").textContent = T(rec.section);
   document.getElementById("d-title").innerHTML = titleIcon(t,"d-ic") + " " + esc(displayName(t));
