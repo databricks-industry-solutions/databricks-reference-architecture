@@ -6,6 +6,11 @@
 "st": "Beta"
 },
 {
+"n": "Adobe Commerce",
+"p": "ingestion/lakeflow-connect/adobe-commerce",
+"st": "Beta"
+},
+{
 "n": "Aha!",
 "p": "ingestion/lakeflow-connect/aha",
 "st": "Beta"
@@ -163,6 +168,11 @@
 {
 "n": "Microsoft 365 Unified Audit Logs",
 "p": "ingestion/lakeflow-connect/microsoft-365",
+"st": "Beta"
+},
+{
+"n": "Microsoft Advertising",
+"p": "ingestion/lakeflow-connect/microsoft-ads",
 "st": "Beta"
 },
 {
@@ -333,6 +343,11 @@
 {
 "n": "SurveyMonkey",
 "p": "ingestion/lakeflow-connect/surveymonkey",
+"st": "Beta"
+},
+{
+"n": "TeamDesk",
+"p": "ingestion/lakeflow-connect/teamdesk",
 "st": "Beta"
 },
 {
