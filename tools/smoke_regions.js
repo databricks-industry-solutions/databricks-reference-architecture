@@ -132,6 +132,7 @@ function check(name, cond, detail) { results.push({ name, ok: !!cond, detail });
             || (/^Databricks\b/.test(d.off) && row.notes.indexOf(cr.partner.geo) < 0)
             || (/^feature is not available/i.test(d.on) && row.avail !== 'no'); }).map(d => d.n),
         perimeter: rows.filter(x => x.notes.some(t => /within the Databricks security perimeter/.test(t))).length,
+        marked: cr.partner.rows.filter(d => d.marks.indexOf('†') >= 0).length,
         noStage: rows.filter(x => !x.away && ladder.indexOf(rgStage(x.st)) < 0).map(x => x.n + ':' + x.st),
         rendered: shown.length, total: rows.length, linksOk: shown.every(tr => tr.querySelector('a.rg-n')),
         tally: tag.firstChild.textContent.match(/\d+/g).map(Number).reduce((a, b) => a + b, 0),
@@ -148,7 +149,7 @@ function check(name, cond, detail) { results.push({ name, ok: !!cond, detail });
     check(cloud + ': every row links a docs page on this cloud, a row this cloud lacks links its docs search, and each row cites the section that states it',
       !r.offCloud.length && r.linksOk, r.offCloud.slice(0, 4).join(', '));
     check(cloud + ': every partner-powered AI feature shows both hosting providers, the security perimeter where the docs mark it, and the geography rule where models fall back to Databricks (' + r.perimeter + ' rows within the perimeter)',
-      !r.partner.length && r.perimeter > 0, r.partner.join(', '));
+      !r.partner.length && (r.perimeter > 0 || !r.marked), r.partner.join(', '));
     check(cloud + ': a row with no docs page on this cloud reads No, searches this cloud\'s docs and says so',
       r.away.every(a => a.note && a.dbx && a.avail === 'no'), JSON.stringify(r.away.filter(a => !(a.note && a.dbx && a.avail === 'no')).slice(0, 3)));
     check(cloud + ': every row on this cloud carries a release stage from the docs', !r.noStage.length, r.noStage.slice(0, 4).join(', '));

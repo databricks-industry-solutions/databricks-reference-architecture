@@ -170,8 +170,9 @@ all regions). A box's own capability is never a sub-capability: the Serverless C
 follows the serverless compute column and Model Serving follows CPU serving. Never show a
 restriction that public docs do not publish for the product.
 When a product's own doc page publishes its region list (`PRODUCT_PAGES` in the scraper,
-today Lakebase and Genie App Builder), that list is the source and wins over the feature
-table; a cloud the page does not list counts as not available there.
+today Lakebase, Genie App Builder and Genie Search), that list is the source and wins over the
+feature table; a page that lists Geos covers every region in them, and a cloud the page does not
+list counts as not available there.
 Every limited column on every cloud belongs to a board product (`ALIAS` or `PRODUCT_PAGES`) or
 says in `PART_OF` why it has no box of its own; `regiongate.py` fails on a column that does
 neither. The scraper also reads the docs page of every board product on every cloud, and fails
