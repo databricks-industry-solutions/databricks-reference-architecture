@@ -341,6 +341,27 @@ function check(name, cond, detail) { results.push({ name, ok: !!cond, detail });
       ar.dir === 'rtl' && ar.heads.join('|') === ar.want.join('|') && ar.heads.every(h => !/^[A-Za-z ]+$/.test(h)), JSON.stringify(ar));
     await ctx.close();
   }
+  {
+    const compute = async (region, view) => {
+      const { ctx, page } = await open('?cloud=azure&region=' + region, 0, view);
+      const r = await page.evaluate(() => {
+        const tiles = [...document.querySelectorAll('#cloud .ctile')].filter(e => e.getClientRects().length && /Compute/.test(e.textContent));
+        const out = { tiles: tiles.map(e => e.querySelector('.ct-name').textContent.trim() + (e.classList.contains('rg-off') ? ' (dimmed)' : '')) };
+        if (tiles.length === 1) {
+          openDetail(tiles[0].dataset.id);
+          out.parts = [...document.querySelectorAll('#d-body .d-partbox')].map(b => b.querySelector('.d-part').textContent.trim() + (b.classList.contains('rg-off') ? ' (faded)' : ''));
+        }
+        return out;
+      });
+      await ctx.close();
+      return r;
+    };
+    const qatar = await compute('qatarcentral', 'simple'), east = await compute('eastus', 'simple'), detailed = await compute('qatarcentral', 'detailed');
+    check('in Simplified the compute tile stays bright where only serverless is missing and its panel lists that plane last, faded; Detailed dims Serverless Compute alone',
+      qatar.tiles.join() === 'Classic / Serverless Compute' && qatar.parts.join() === 'Classic Compute,Serverless Compute (faded)'
+        && east.parts.join() === 'Serverless Compute,Classic Compute' && detailed.tiles.join() === 'Serverless Compute (dimmed),Classic Compute',
+      JSON.stringify({ qatar, east, detailed }));
+  }
 
   check('no page errors', errors.length === 0, errors.slice(0, 3).join(' | '));
   await browser.close();

@@ -124,6 +124,25 @@ const openMenus = page => page.evaluate(() => [...document.querySelectorAll('.pa
   }
 
   {
+    const { ctx, page } = await open('');
+    const panel = async name => {
+      await page.locator('#cloud .ctile').filter({ hasText: name }).first().click();
+      await page.waitForFunction(() => document.getElementById('drawer').classList.contains('show'));
+      return page.evaluate(() => ({ title: document.getElementById('d-title').textContent.trim(),
+        parts: [...document.querySelectorAll('#d-body .d-part')].map(h => h.textContent.trim()), text: document.getElementById('d-body').innerText }));
+    };
+    const simple = await panel('Classic / Serverless Compute');
+    await page.goto(base + '?view=detailed', { waitUntil: 'networkidle' });
+    await boardReady(page);
+    const detailed = await panel('Serverless Compute');
+    check('in Simplified the compute panel covers Serverless and Classic Compute, while Detailed keeps one panel per tile',
+      simple.parts.join() === 'Serverless Compute,Classic Compute' && /Serverless compute runs/.test(simple.text) && /Classic compute runs/.test(simple.text)
+        && !detailed.parts.length && detailed.title === 'Serverless Compute' && !/Classic compute runs/.test(detailed.text),
+      JSON.stringify({ simple: simple.parts, detailed: { title: detailed.title, parts: detailed.parts } }));
+    await ctx.close();
+  }
+
+  {
     const { ctx, page } = await open('?industry=banking');
     await page.click('#opt-btn');
     await page.click('#side-btn');

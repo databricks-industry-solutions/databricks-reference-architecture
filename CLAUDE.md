@@ -22,7 +22,7 @@ See `README.md`. What every change here depends on:
   `SIMPLE_TOP_CAP`), every tile marked `core: true`, the use cases with customer stories and
   the cloud tiles a reader needs (`SIMPLE_CLOUD_ROLES`: storage, identity, catalog, model
   providers with Anthropic / OpenAI, BI, cloud ETL, streaming and federation, plus one compute
-  tile named Classic / Serverless Compute). CI/CD, monitoring, operational stores and orchestrators wait for
+  tile named Classic / Serverless Compute, whose panel covers both compute planes). CI/CD, monitoring, operational stores and orchestrators wait for
   Detailed. So the first tile of every group in an industry YAML is its
   most essential one and never repeats what another group already leads with, and every other
   system, consumer or team the industry cannot be read without carries `core: true`: an
@@ -203,7 +203,9 @@ Platform refresh rebuilds this data and fails when a docs feature has no docs li
 marker has no recorded meaning (`MARK_EFFECT`), a region has no country, ISO code or Geo (`NO_GEO`
 records the exceptions), two clouds name one feature differently (`SAME_FEATURE`), the docs stop
 tying a derived row to its column (`DERIVED`), or the partner-powered page loses its table or its
-geography sentence. A box's detail panel shows no availability line.
+geography sentence. A box's detail panel shows no availability line. In Simplified the compute tile
+dims only where the region runs neither compute plane, and its panel lists a plane the region cannot
+run last, faded.
 
 `app/resources/stages.json` holds every board box's release stage per cloud, read by
 `tools/scrape_stages.py` from the notice at the top of the box's own docs page (the `links.json`
@@ -279,8 +281,8 @@ python3 tools/test_linkgate.py               # linkgate file checks, offline: re
 python3 tools/test_content.py                # content refresh, offline: feed parsing, box matching, cap and skip, title follow-up, highlight link scope
 python3 tools/test_heightgate.py             # heightgate, offline: reference budget, held heights, tighten, coverage
 python3 tools/test_regions.py                # region scraper + gate, offline: product-page lists, source pages, mapping integrity, region-table parsing (sections, links, markers, Designated Services, Geos, partner-powered AI features, rows another cloud lists, flags)
-node   tools/smoke_regions.js                # no box panel shows an availability line; picking a region closes the menu, dims what it cannot run and opens the region panel: the same rows everywhere, every row linked to that cloud's docs, partner-powered notes, cells as the docs read them, spreadsheet filters and sorting kept in the address bar, an .xlsx equal to the table, flags and the globe
-node   tools/smoke_ui.js                     # one menu open at a time, an active icon button ringed rather than filled, no AI link in the header, a tour of at most 10 steps that glides without doubling back and shows a box's highlights, opening its panel on a click, Skip quieter than Next, and the toolbar stays usable while a box panel is open: the industry picker opens on the first click; the visit counter never gets a name typed into an imported board and never runs in a downloaded copy
+node   tools/smoke_regions.js                # no box panel shows an availability line; picking a region closes the menu, dims what it cannot run and opens the region panel: the same rows everywhere, every row linked to that cloud's docs, partner-powered notes, cells as the docs read them, spreadsheet filters and sorting kept in the address bar, an .xlsx equal to the table, flags and the globe; the Simplified compute tile stays bright where only serverless is missing and its panel lists that plane last, faded
+node   tools/smoke_ui.js                     # one menu open at a time, an active icon button ringed rather than filled, no AI link in the header, a tour of at most 10 steps that glides without doubling back and shows a box's highlights, opening its panel on a click, Skip quieter than Next, and the toolbar stays usable while a box panel is open: the industry picker opens on the first click; the visit counter never gets a name typed into an imported board and never runs in a downloaded copy; in Simplified the compute panel covers Serverless and Classic Compute
 python3 tools/test_stages.py                 # stage scraper, offline: notices, missing clouds, LTAP table, connector discovery, API stage badges, no stage in prose, data integrity
 node   tools/smoke_stages.js                 # every box carries its docs stage for the Stage filter on each cloud and shows no stage label; connectors list A to Z with no stage heading; docs win over typed stages; undated credit
 python3 tools/markgen.py --check             # product marks, cloud logos and per-cloud icon bundles current, inside the size budget, and every one matched to a tile

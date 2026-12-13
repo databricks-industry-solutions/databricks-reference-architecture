@@ -2335,6 +2335,10 @@
   .d-body { padding:18px 24px 40px; overflow-y:auto; }
   .d-body h4 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--faint); margin:17px 0 7px; font-weight:800; }
   .d-body h4:first-child { margin-top:0; }
+  .d-part { font-size:15px; font-weight:800; margin:0 0 2px; display:flex; gap:8px; align-items:center; }
+  .d-part .d-ic { width:18px; height:18px; flex:0 0 auto; color:var(--brand); }
+  .d-partbox + .d-partbox { margin-top:22px; padding-top:16px; border-top:1px solid var(--line); }
+  .d-partbox.rg-off { opacity:.45; filter:grayscale(1); }
   .d-body p { font-size:13.5px; margin:0 0 9px; }
   .d-body ul { margin:0; padding-inline-start:17px; font-size:13.5px; }
   .d-body li { margin-bottom:3px; }
@@ -4548,6 +4552,9 @@ function cloudCore(t, list){
   if(SIMPLE_CLOUD_ROLES.indexOf(t.role) >= 0) return true;
   return t.role === "network" && (list || []).find(x=> x && x.role === "network") === t;
 }
+function tileParts(t, rec){
+  return simpleView() && t && t.role === "network" && rec && rec.arr ? rec.arr.filter(x=> x && x.role === "network") : [t];
+}
 function viewTopTiles(sec){
   const tiles = (sec && Array.isArray(sec.tiles)) ? sec.tiles : [];
   const cap = SIMPLE_TOP_CAP[sec && sec.title];
@@ -6024,22 +6031,7 @@ function ensureGovPersona(){
   } catch(e){}
 }
 
-function openDetail(id, via){
-  const rec = byId[id]; if(!rec) return;
-  /* History bookkeeping: a chip jump ("nav") remembers where we were; opening
-     straight off the board (no via) is a new root and clears the trail; "keep"
-     (in-place refresh) and "back" (a pop) must not mutate it. */
-  if(via === "nav"){ if(openId && openId !== id) navStack.push(openId); }
-  else if(!via){ navStack = []; }
-  openId = id;
-  regionPanel = false; document.body.classList.remove("rg-open");
-  if(!via) ideaTrack("tile", [activeBoard === "reference" ? rec.tile && rec.tile.n : "custom"]);
-  const t = rec.tile;
-  document.getElementById("d-eyebrow").textContent = T(rec.section);
-  document.getElementById("d-title").innerHTML = titleIcon(t,"d-ic") + " " + esc(displayName(t));
-  document.getElementById("d-tagline").textContent = T(t.s || t.desc || genieDomain(t) || "");
-  const dbody = document.getElementById("d-body");
-  if(dbody) dbody.setAttribute("dir", I18N.dir);
+function detailBody(t, rec){
   let html = "";
   if(activeRef && activeRef.map[t.n]){
     html += `<h4>${T("How it is used in this architecture")}</h4><div class="d-refbox"><ul>` +
@@ -6181,7 +6173,31 @@ function openDetail(id, via){
       `<span class="dl-s">${esc(host(learnHref))}</span>` +
       `<span class="dl-go" aria-hidden="true">&#8599;</span></a></div>`;
   }
-  document.getElementById("d-body").innerHTML = html;
+  return html;
+}
+
+function openDetail(id, via){
+  const rec = byId[id]; if(!rec) return;
+  /* History bookkeeping: a chip jump ("nav") remembers where we were; opening
+     straight off the board (no via) is a new root and clears the trail; "keep"
+     (in-place refresh) and "back" (a pop) must not mutate it. */
+  if(via === "nav"){ if(openId && openId !== id) navStack.push(openId); }
+  else if(!via){ navStack = []; }
+  openId = id;
+  regionPanel = false; document.body.classList.remove("rg-open");
+  if(!via) ideaTrack("tile", [activeBoard === "reference" ? rec.tile && rec.tile.n : "custom"]);
+  const t = rec.tile;
+  const parts = tileParts(t, rec), runs = x=> !regionSel || regionAvail(x, regionSel);
+  document.getElementById("d-eyebrow").textContent = T(rec.section);
+  document.getElementById("d-title").innerHTML = titleIcon(t,"d-ic") + " " + esc(displayName(t));
+  document.getElementById("d-tagline").textContent = parts.length > 1 ? "" : T(t.s || t.desc || genieDomain(t) || "");
+  const dbody = document.getElementById("d-body");
+  if(dbody) dbody.setAttribute("dir", I18N.dir);
+  document.getElementById("d-body").innerHTML = parts.length > 1
+    ? parts.filter(runs).concat(parts.filter(x=> !runs(x))).map(x=> `<div class="d-partbox${runs(x) ? "" : " rg-off"}">` +
+        `<h3 class="d-part">${titleIcon(x,"d-ic")} ${esc(T(x.n))}</h3>` +
+        (x.s ? `<p class="d-tagline">${esc(T(x.s))}</p>` : "") + detailBody(x, rec) + `</div>`).join("")
+    : detailBody(t, rec);
   /* Every cross-reference chip that resolved to a real box walks there as a nav
      hop, so the back control can return. Scoped to the panel body so it never
      rebinds chips living in the reference overlay. */
@@ -7853,7 +7869,7 @@ function applyRegionFilter(){
     document.querySelectorAll(".atom").forEach(el=>{
       const rec = byId[el.dataset.id]; const t = rec && rec.tile;
       if(!t) return;
-      if(isPlatformProduct(t, rec) && !regionAvail(t, regionSel)) el.classList.add("rg-off");
+      if(isPlatformProduct(t, rec) && !tileParts(t, rec).some(x=> regionAvail(x, regionSel))) el.classList.add("rg-off");
     });
   }
   paintRegionMenu();
