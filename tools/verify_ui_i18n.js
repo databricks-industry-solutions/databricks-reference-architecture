@@ -463,6 +463,7 @@ const SENSE = [
     .map(name => ({ what: `the name ${name} translated`, src: new RegExp(name.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')),
       bad: Object.fromEntries(LANGS.map(l => [l, { test: t => !t.includes(name) }])) })),
 ];
+const asWritten = (s, t) => (s.match(/\b[A-Z][\w&/-]*(?: [A-Z][\w&/-]*)+/g) || []).filter(f => t.includes(f));
 const prose = s => { const w = s.trim().split(/\s+/); return w.length >= 3 && w.some(x => /^[a-z]{2,}/.test(x)); };
 const senseFails = (s, t, l, file, found) => {
   const bare = found.reduce((x, f) => x.split(f).join(' '), t);
@@ -499,7 +500,7 @@ function offline(){
       const colon = l === 'fi' && build && build.pinnedTerm && found.find(f => build.pinnedTerm(f, l) && new RegExp(esc(f) + ':\\p{L}', 'u').test(t));
       if(colon) fails.push(`[fi] '${colon}' takes its case ending after a colon in '${s.slice(0, 60)}' => '${t.slice(0, 60)}'`);
       for(const w of build && build.pinUnconfirmed ? build.pinUnconfirmed(s, t, l) : []) fails.push(`[${l}] no word in the translation confirms the sense '${w}' stands for in '${s.slice(0, 60)}' => '${t.slice(0, 60)}'`);
-      for(const what of senseFails(s, t, l, from[s], found)) fails.push(`[${l}] ${what}: '${s.slice(0, 60)}' => '${t.slice(0, 60)}'`);
+      for(const what of senseFails(s, t, l, from[s], build ? found : asWritten(s, t))) fails.push(`[${l}] ${what}: '${s.slice(0, 60)}' => '${t.slice(0, 60)}'`);
     }
     for(const s of TOUR){
       if(prose(s) && !d[s]) fails.push(`[${l}] the tour text '${s.slice(0, 60)}' has no translation`);
