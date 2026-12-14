@@ -248,7 +248,8 @@ the rules and reads the dots the board actually draws:
   a video entry with an alias `a` taken from its title. The feeds hold only each channel's latest 15
   uploads, so an older video is added by hand the same way.
 - `tools/build_demos.py` owns every demo list through its path → tile `MAP`; never add a demo to
-  `links.json` by hand. A tour that should not show maps to an empty list.
+  `links.json` by hand. A tour that should not show maps to an empty list, and a page it cannot
+  read keeps the title it had.
 
 `tools/outcome_map.json` marks every use case that comes from a Databricks industry outcome map.
 The board never shows the mark. Such a use case needs no customer story, and `linkgate` fails if
@@ -278,7 +279,7 @@ node   tools/smoke_yaml.js                   # YAML descriptor round trip; edite
 node   tools/smoke_share.js                  # share links and the address bar: every option in the URL, a copied link reopens the same board
 python3 tools/test_certifications.py         # certification builder + gate, offline: catalog drift, exam-guide evidence, mapping integrity
 python3 tools/test_linkgate.py               # linkgate file checks, offline: retired name, archived repo, owner-pending exemptions, tile aliases, chip aliases, outcome map, story rule
-python3 tools/test_content.py                # content refresh, offline: feed parsing, box matching, cap and skip, title follow-up, highlight link scope
+python3 tools/test_content.py                # content refresh, offline: feed parsing, box matching, cap and skip, title follow-up, highlight link scope, a demo's title kept when its page cannot be read
 python3 tools/test_heightgate.py             # heightgate, offline: reference budget, held heights, tighten, coverage
 python3 tools/test_regions.py                # region scraper + gate, offline: product-page lists, source pages, mapping integrity, region-table parsing (sections, links, markers, Designated Services, Geos, partner-powered AI features, rows another cloud lists, flags)
 node   tools/smoke_regions.js                # no box panel shows an availability line; picking a region closes the menu, dims what it cannot run and opens the region panel: the same rows everywhere, every row linked to that cloud's docs, partner-powered notes, cells as the docs read them, spreadsheet filters and sorting kept in the address bar, an .xlsx equal to the table, flags and the globe; the Simplified compute tile stays bright where only serverless is missing and its panel lists that plane last, faded
