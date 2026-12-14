@@ -1,0 +1,182 @@
+name: Weekly refresh
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-refresh
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  refresh:
+    if: github.event_name != 'schedule' || github.repository == 'databricks-industry-solutions/databricks-reference-architecture'
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Install what the refreshes use
+        run: |
+          python3 -m pip install pyyaml pillow
+          npm install --prefix "$RUNNER_TEMP/node" playwright@1.62.1
+          "$RUNNER_TEMP/node/node_modules/.bin/playwright" install --only-shell chromium
+          brew install poppler
+          echo "NODE_PATH=$RUNNER_TEMP/node/node_modules" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/logs"
+          python3 -c 'import json, os; d = "app/translations"; json.dump({"source": "en", "languages": [{"code": c} for c in ["en"] + sorted(next(os.walk(d))[1])]}, open(d + "/manifest.json", "w"))'
+
+      - name: Platform refresh
+        id: platform
+        continue-on-error: true
+        run: python3 tools/refresh_public_data.py 2>&1 | tee "$RUNNER_TEMP/logs/platform.txt"
+
+      - name: Link refresh
+        id: links
+        continue-on-error: true
+        run: |
+          python3 tools/refresh_links.py 2>&1 | tee "$RUNNER_TEMP/logs/links.txt" || true
+          grep -q '^links read: ' "$RUNNER_TEMP/logs/links.txt" && ! grep -q '^Traceback' "$RUNNER_TEMP/logs/links.txt"
+
+      - name: Content refresh
+        id: content
+        continue-on-error: true
+        run: python3 tools/refresh_content.py 2>&1 | tee "$RUNNER_TEMP/logs/content.txt"
+
+      - name: Checks on the refreshed data
+        id: checks
+        continue-on-error: true
+        run: |
+          {
+            failed=""
+            for f in tools/test_*.py tools/linkgate.py tools/smoke_regions.js tools/smoke_stages.js; do
+              echo "== $f"
+              case "$f" in *.py) python3 "$f" ;; *) node "$f" ;; esac || failed="$failed ${f#tools/}"
+            done
+            if [ -z "$failed" ]; then echo "every check on the refreshed data passed"; else echo "FAILED:$failed"; exit 1; fi
+          } 2>&1 | tee "$RUNNER_TEMP/logs/checks.txt"
+
+      - name: Regional availability against the docs
+        id: regions
+        continue-on-error: true
+        run: python3 tools/regiongate.py --live 2>&1 | tee "$RUNNER_TEMP/logs/regions.txt"
+
+      - name: Translations
+        id: i18n
+        continue-on-error: true
+        run: node tools/verify_ui_i18n.js 2>&1 | tee "$RUNNER_TEMP/logs/i18n.txt"
+
+      - name: Open or update the refresh PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BASE: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          STEPS: |
+            Platform refresh|${{ steps.platform.outcome }}|platform
+            Link refresh|${{ steps.links.outcome }}|links
+            Content refresh|${{ steps.content.outcome }}|content
+            Checks on the refreshed data|${{ steps.checks.outcome }}|checks
+            Regional availability|${{ steps.regions.outcome }}|regions
+            Translations|${{ steps.i18n.outcome }}|i18n
+        run: |
+          L="$RUNNER_TEMP/logs"
+          python3 - <<'EOF'
+          import os
+          logs = os.environ["RUNNER_TEMP"] + "/logs/"
+          def lines(name):
+              try:
+                  return [l.rstrip() for l in open(logs + name + ".txt", encoding="utf-8", errors="replace") if l.strip()]
+              except OSError:
+                  return []
+          def block(title, rows):
+              return "\n<details><summary>%s</summary>\n\n```\n%s\n```\n</details>\n" % (title, "\n".join(rows))
+          links, content = lines("links"), lines("content")
+          out = ["| Step | Outcome | Last line |", "|---|---|---|"]
+          for row in filter(None, os.environ["STEPS"].split("\n")):
+              name, outcome, log = row.split("|")
+              out.append("| %s | %s | %s |" % (name, outcome, (lines(log) or [""])[-1].strip()[:160].replace("|", "/")))
+          out.append("\nLinks that need a person: %d gone and %d to look at, listed on the run's summary page." % (
+              sum(l.startswith("  gone: ") for l in links), sum(l.startswith("  needs a look: ") for l in links)))
+          made = [l.strip()[:300] for l in links if l.startswith("  moved: ")] + [
+              l.strip()[:300] for l in content if l.startswith(("  title changed: ", "  gone: ", "  new upload names a box: "))]
+          if made:
+              out.append("\nLinks rewritten and videos changed, to check:\n\n```\n%s\n```" % "\n".join(made[:40]))
+          open(logs + "report.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
+          open(logs + "details.md", "w", encoding="utf-8").write(
+              block("Links report", links) + block("Recent uploads that name no box", [l for l in content if l.startswith("  names no box")]) + "\n")
+          EOF
+          cat "$L/report.md" "$L/details.md" >> "$GITHUB_STEP_SUMMARY"
+          git add -A
+          if git diff --cached --quiet -I'"generated": "'; then
+            echo "No data changed beyond the dates, so no PR." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          schema=0
+          git diff --cached --quiet -- . ':(exclude)app/resources' || schema=1
+          build=$(python3 - "$schema" <<'EOF'
+          import re, sys
+          p = "app/index.html"
+          s = open(p, encoding="utf-8").read()
+          d = [int(x) for x in re.search(r'const BUILD = "(\d)\.(\d)\.(\d)";', s).groups()]
+          i = 2
+          while i and d[i] == 9:
+              d[i] = 0
+              i -= 1
+          d[i] += 1
+          b = ".".join(map(str, d))
+          s = re.sub(r'const BUILD = "[\d.]+";', 'const BUILD = "%s";' % b, s)
+          if sys.argv[1] == "1":
+              s = re.sub(r"const SCHEMA = (\d+);", lambda m: "const SCHEMA = %d;" % (int(m.group(1)) + 1), s)
+          open(p, "w", encoding="utf-8").write(s)
+          open("app/version.json", "w", encoding="utf-8").write('{ "build": "%s" }\n' % b)
+          print(b)
+          EOF
+          )
+          git add app/index.html app/version.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "chore: weekly refresh of public data"
+          git -c credential.helper= push -qf "https://x-access-token:$GH_TOKEN@github.com/$GH_REPO.git" HEAD:refs/heads/auto/weekly-refresh
+          {
+            echo "The weekly run of the Platform, link and Content refreshes on \`$BASE\`, with BUILD bumped to $build$([ "$schema" = 1 ] && echo " and SCHEMA bumped, since a link rewrite changed board content"). Review the data before you merge and tag v$build after. Each run rebuilds this branch from \`$BASE\`, so commits pushed here are replaced: run the workflow again before you merge if \`$BASE\` has moved. Translation coverage is not checked here, since \`tools/build_i18n.js\` is not in the repo: run \`node tools/verify_i18n_coverage.js\` before you merge."
+            echo
+            cat "$L/report.md"
+            echo
+            echo "Logs: $RUN_URL"
+          } > "$L/body.md"
+          pr=$(gh api "repos/$GH_REPO/pulls?state=open&head=${GH_REPO%%/*}:auto/weekly-refresh" --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --base "$BASE" --body-file "$L/body.md" >> "$GITHUB_STEP_SUMMARY"
+          elif ! gh pr create --base "$BASE" --head auto/weekly-refresh --title "Weekly refresh of public data" --body-file "$L/body.md" >> "$GITHUB_STEP_SUMMARY"; then
+            echo "Could not open the PR, so Actions may not be allowed to open PRs here. Open it from $GITHUB_SERVER_URL/$GH_REPO/compare/$BASE...auto/weekly-refresh?expand=1" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: weekly-refresh-${{ github.run_id }}
+          path: ${{ runner.temp }}/logs
+          retention-days: 90
+
+      - name: Fail when a refresh or check failed
+        if: contains(steps.*.outcome, 'failure')
+        run: exit 1

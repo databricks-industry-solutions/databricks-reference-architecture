@@ -342,3 +342,18 @@ gates, open the PR, and tag `vX.Y.Z` after merge. The release notes go on that t
 release and cover a summary, highlights, per-change detail, regressions, validation, and upgrade
 notes. GitHub Pages redeploys
 automatically from `main`.
+
+Every Monday `.github/workflows/weekly-refresh.yml` does the refresh half of this on `main`, on a
+macOS runner so labels measure as they do on a Mac: the Platform refresh, `tools/refresh_links.py`
+(which rewrites the links whose site has moved for good), the Content refresh, the offline tests
+and the linkgate, region and stage smokes that read the refreshed data, `regiongate.py --live` and
+`verify_ui_i18n.js`. When data changed beyond the dates, it bumps BUILD (and SCHEMA when a link
+rewrite changed board content) and opens or updates one PR from `auto/weekly-refresh` that lists
+each step's outcome, the links it rewrote, the videos it changed and how many links need a person;
+the run's summary page lists those links and the recent uploads that name no box. Review it like
+any PR, run `node tools/verify_i18n_coverage.js` before you merge it, since the runner has no
+`tools/build_i18n.js`, and tag the release after. Each run rebuilds the branch from `main`, so do
+not push to it, and run the workflow again (Actions, Weekly refresh, Run workflow) before you merge
+when `main` has moved. The run fails when a refresh or check fails; links that need a person do not
+fail it. It needs the repository to let Actions open PRs (Settings, Actions, General, Workflow
+permissions).
