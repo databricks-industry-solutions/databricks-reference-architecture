@@ -10,12 +10,10 @@
   ],
   "Business Teams": [
    "lakehouse-fundamentals",
-   "analytics-fundamentals",
    "generative-ai-fundamentals",
    "ai-agent-fundamentals"
   ],
   "Data Analysts": [
-   "analytics-fundamentals",
    "data-analyst-associate"
   ],
   "Data Engineers": [
@@ -154,11 +152,6 @@
    "t": "AI Agent Fundamentals",
    "u": "https://www.databricks.com/resources/training/level-your-ai-agent-skills"
   },
-  "analytics-fundamentals": {
-   "kind": "Badge",
-   "t": "Analytics Fundamentals",
-   "u": "https://www.databricks.com/resources/learn/training/analytics-fundamentals-accreditation"
-  },
   "apache-spark-developer-associate": {
    "guide": "https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf",
    "kind": "Certification",
@@ -249,6 +242,6 @@
    "u": "https://www.databricks.com/learn/certification/databricks-on-gcp"
   }
  },
- "generated": "2026-11-19",
+ "generated": "2026-12-13",
  "source": "https://www.databricks.com/learn/certification"
 }

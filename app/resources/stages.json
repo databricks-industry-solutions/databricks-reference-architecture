@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-19",
+ "generated": "2026-12-13",
  "missing": {},
  "products": {
   "AI Search": {
@@ -63,9 +63,9 @@
    "gcp": "GA"
   },
   "LTAP": {
-   "aws": "Private Preview",
-   "azure": "Private Preview",
-   "gcp": "Coming soon"
+   "aws": "Beta",
+   "azure": "Beta",
+   "gcp": "Beta"
   },
   "Lakebase": {
    "aws": "GA",

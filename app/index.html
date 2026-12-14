@@ -693,9 +693,6 @@
   /* The + is the only way to discover the builder, so it is drawn as an open
      invitation rather than a glyph: a dashed brand outline that fills in and
      lifts under the cursor, offset clear of the active tab's shoulder. */
-  /* Edit / clone-to-tab affordance hidden for now (overrides the inline display
-     that updateEditVisibility() sets, so the button never appears). */
-  #tab-add { display:none !important; }
   .tab-add { display:flex; align-items:center; justify-content:center; gap:5px;
     border:1.5px dashed var(--brand-bd); background:var(--brand-wash); font:inherit;
     font-size:12.5px; font-weight:700; color:var(--brand-ink); height:27px; padding:0 10px;
@@ -2338,6 +2335,10 @@
   .d-body { padding:18px 24px 40px; overflow-y:auto; }
   .d-body h4 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--faint); margin:17px 0 7px; font-weight:800; }
   .d-body h4:first-child { margin-top:0; }
+  .d-part { font-size:15px; font-weight:800; margin:0 0 2px; display:flex; gap:8px; align-items:center; }
+  .d-part .d-ic { width:18px; height:18px; flex:0 0 auto; color:var(--brand); }
+  .d-partbox + .d-partbox { margin-top:22px; padding-top:16px; border-top:1px solid var(--line); }
+  .d-partbox.rg-off { opacity:.45; filter:grayscale(1); }
   .d-body p { font-size:13.5px; margin:0 0 9px; }
   .d-body ul { margin:0; padding-inline-start:17px; font-size:13.5px; }
   .d-body li { margin-bottom:3px; }
@@ -2651,7 +2652,7 @@ function boardQuery(){
   <div class="tabdock" id="tabdock">
     <nav class="tabs" id="tabs">
       <button class="tab active" data-tab="reference">Reference<span class="tab-long"> Architecture</span></button>
-      <button class="tab-add" id="tab-add" title="Clone the current architecture into its own editable tab"><span class="plus">✎</span><span class="plus-lbl">Edit</span></button>
+      <button class="tab-add" id="tab-add" title="Customize a copy of this architecture; close the copy's tab to discard it"><span class="plus">✎</span><span class="plus-lbl">Customize</span></button>
     </nav>
   </div>
 
@@ -2858,7 +2859,7 @@ const store = {
   set(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } },
   del(k){ try { localStorage.removeItem(k); } catch(e){} },
 };
-const STATS_ON = /\.github\.io$/i.test(location.hostname) && !navigator.webdriver;
+const STATS_ON = /\.github\.io$/i.test(location.hostname) && !navigator.webdriver && !document.getElementById("frozen-state");
 const STATS_NS = "idea";
 function ideaSlug(s){
   return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9._-]+/g, "_").replace(/^_|_$/g, "").slice(0, 80) || "unknown";
@@ -2875,6 +2876,7 @@ function ideaIndustryId(){
 function ideaLabel(){
   const ind = ideaIndustryId();
   if(ind === "reference") return "Reference";
+  if(ind.indexOf("__import__") === 0) return "Imported";
   return (typeof industryLabel === "function") ? industryLabel(ind) : ind;
 }
 function ideaTrack(kind, extra){
@@ -3326,6 +3328,10 @@ function fmtBadge(code, cls){
 }
 function titleIcon(t, cls){
   if(t && t.fmt) return fmtBadge(t.fmt, cls);
+  if(t && t.n === "Serverless Compute"){
+    const brand = document.querySelector(".ph-mark");
+    if(brand) return `<svg class="mark ${cls||''}" viewBox="0 0 516 537.3" fill="currentColor" aria-hidden="true">${brand.innerHTML}</svg>`;
+  }
   const m = t && (t.mark || t.n);
   return markSvg(m, cls) || logoSvg(t, cls) || svg((t && t.ic) || "dot", cls);
 }
@@ -3924,7 +3930,7 @@ const ARCH = {
         ],
         services:[
           { n:"ADLS Gen2", role:"storage", s:"Object storage", ic:"storage", long:"Azure Data Lake Storage Gen2 holds the open-format lake. Databricks reads and writes in place; you keep the data." },
-          { n:"Serverless Compute", sn:"Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over Private Link with no public egress, while your tables stay in your own subscription under Unity Catalog." },
+          { n:"Serverless Compute", sn:"Classic / Serverless Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over Private Link with no public egress, while your tables stay in your own subscription under Unity Catalog." },
           { n:"Classic Compute", role:"network", s:"Compute Plane in your Account", ic:"network", long:"Classic compute runs in your own VNet, so clusters sit inside your network while your data stays in your storage under Unity Catalog." },
           { n:"Azure Monitor", role:"observability", s:"Observability", ic:"observ", long:"Platform logs, metrics and diagnostics forwarded to Azure Monitor and Log Analytics." },
           { n:"SQL DB / Cosmos DB", role:"opdb", s:"Operational stores", ic:"opdb", long:"Existing operational databases that Databricks serves scores and features into, alongside Lakebase." },
@@ -3961,7 +3967,7 @@ const ARCH = {
         ],
         services:[
           { n:"Amazon S3", role:"storage", s:"Object storage", ic:"storage", long:"S3 buckets in your account hold the open-format lake." },
-          { n:"Serverless Compute", sn:"Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over PrivateLink with no public egress, while your tables stay in your own account under Unity Catalog." },
+          { n:"Serverless Compute", sn:"Classic / Serverless Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over PrivateLink with no public egress, while your tables stay in your own account under Unity Catalog." },
           { n:"Classic Compute", role:"network", s:"Compute Plane in your Account", ic:"network", long:"Classic compute runs in your own VPC, so clusters sit inside your network while your data stays in your account under Unity Catalog." },
           { n:"CloudWatch", role:"observability", s:"Observability", ic:"observ", long:"Audit logs, metrics and diagnostics delivery." },
           { n:"RDS / DynamoDB", role:"opdb", s:"Operational stores", ic:"opdb", long:"Existing operational databases that Databricks serves scores and features into, alongside Lakebase." },
@@ -3996,7 +4002,7 @@ const ARCH = {
         ],
         services:[
           { n:"Cloud Storage", role:"storage", s:"Object storage", ic:"storage", long:"GCS buckets hold the open-format lake." },
-          { n:"Serverless Compute", sn:"Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over Private Service Connect with no public egress, while your tables stay in your own project under Unity Catalog." },
+          { n:"Serverless Compute", sn:"Classic / Serverless Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over Private Service Connect with no public egress, while your tables stay in your own project under Unity Catalog." },
           { n:"Classic Compute", role:"network", s:"Compute Plane in your Account", ic:"network", long:"Classic compute runs in your own VPC, so clusters sit inside your network while your data stays in your project under Unity Catalog." },
           { n:"Cloud Logging", role:"observability", s:"Observability", ic:"observ", long:"Audit logs and metrics into Cloud Logging and Monitoring." },
           { n:"Cloud SQL / Bigtable", role:"opdb", s:"Operational stores", ic:"opdb", long:"Existing operational databases that Databricks serves scores and features into, alongside Lakebase." },
@@ -4545,6 +4551,9 @@ function cloudCore(t, list){
   if(!t) return false;
   if(SIMPLE_CLOUD_ROLES.indexOf(t.role) >= 0) return true;
   return t.role === "network" && (list || []).find(x=> x && x.role === "network") === t;
+}
+function tileParts(t, rec){
+  return simpleView() && t && t.role === "network" && rec && rec.arr ? rec.arr.filter(x=> x && x.role === "network") : [t];
 }
 function viewTopTiles(sec){
   const tiles = (sec && Array.isArray(sec.tiles)) ? sec.tiles : [];
@@ -5163,7 +5172,7 @@ function renderTop(target){
 
 /* ---------- full build ---------- */
 const CUSTOM_LS = "dbxarch.dais2026.custom";
-const SCHEMA = 57;  /* bump whenever the shape OR the baked-in content of a persisted branch changes */
+const SCHEMA = 58;  /* bump whenever the shape OR the baked-in content of a persisted branch changes */
 /* Keys inside a provider dataset that hold tile arrays. Every surface that shows
    provider-specific content reads from this list, so adding a surface later means
    adding one key here rather than hunting for loops. */
@@ -6022,22 +6031,7 @@ function ensureGovPersona(){
   } catch(e){}
 }
 
-function openDetail(id, via){
-  const rec = byId[id]; if(!rec) return;
-  /* History bookkeeping: a chip jump ("nav") remembers where we were; opening
-     straight off the board (no via) is a new root and clears the trail; "keep"
-     (in-place refresh) and "back" (a pop) must not mutate it. */
-  if(via === "nav"){ if(openId && openId !== id) navStack.push(openId); }
-  else if(!via){ navStack = []; }
-  openId = id;
-  regionPanel = false; document.body.classList.remove("rg-open");
-  if(!via) ideaTrack("tile", [rec.tile && rec.tile.n]);
-  const t = rec.tile;
-  document.getElementById("d-eyebrow").textContent = T(rec.section);
-  document.getElementById("d-title").innerHTML = titleIcon(t,"d-ic") + " " + esc(displayName(t));
-  document.getElementById("d-tagline").textContent = T(t.s || t.desc || genieDomain(t) || "");
-  const dbody = document.getElementById("d-body");
-  if(dbody) dbody.setAttribute("dir", I18N.dir);
+function detailBody(t, rec){
   let html = "";
   if(activeRef && activeRef.map[t.n]){
     html += `<h4>${T("How it is used in this architecture")}</h4><div class="d-refbox"><ul>` +
@@ -6179,7 +6173,31 @@ function openDetail(id, via){
       `<span class="dl-s">${esc(host(learnHref))}</span>` +
       `<span class="dl-go" aria-hidden="true">&#8599;</span></a></div>`;
   }
-  document.getElementById("d-body").innerHTML = html;
+  return html;
+}
+
+function openDetail(id, via){
+  const rec = byId[id]; if(!rec) return;
+  /* History bookkeeping: a chip jump ("nav") remembers where we were; opening
+     straight off the board (no via) is a new root and clears the trail; "keep"
+     (in-place refresh) and "back" (a pop) must not mutate it. */
+  if(via === "nav"){ if(openId && openId !== id) navStack.push(openId); }
+  else if(!via){ navStack = []; }
+  openId = id;
+  regionPanel = false; document.body.classList.remove("rg-open");
+  if(!via) ideaTrack("tile", [activeBoard === "reference" ? rec.tile && rec.tile.n : "custom"]);
+  const t = rec.tile;
+  const parts = tileParts(t, rec), runs = x=> !regionSel || regionAvail(x, regionSel);
+  document.getElementById("d-eyebrow").textContent = T(rec.section);
+  document.getElementById("d-title").innerHTML = titleIcon(t,"d-ic") + " " + esc(displayName(t));
+  document.getElementById("d-tagline").textContent = parts.length > 1 ? "" : T(t.s || t.desc || genieDomain(t) || "");
+  const dbody = document.getElementById("d-body");
+  if(dbody) dbody.setAttribute("dir", I18N.dir);
+  document.getElementById("d-body").innerHTML = parts.length > 1
+    ? parts.filter(runs).concat(parts.filter(x=> !runs(x))).map(x=> `<div class="d-partbox${runs(x) ? "" : " rg-off"}">` +
+        `<h3 class="d-part">${titleIcon(x,"d-ic")} ${esc(T(x.n))}</h3>` +
+        (x.s ? `<p class="d-tagline">${esc(T(x.s))}</p>` : "") + detailBody(x, rec) + `</div>`).join("")
+    : detailBody(t, rec);
   /* Every cross-reference chip that resolved to a real box walks there as a nav
      hop, so the back control can return. Scoped to the panel body so it never
      rebinds chips living in the reference overlay. */
@@ -6398,6 +6416,7 @@ function selectTab(tab){
   fitBoard();
   revealTab(tab);
   paintTabIcons();
+  setEditMode(!!(custom && custom.edit));
   persistTabs();
 }
 
@@ -6479,6 +6498,7 @@ function cloneCurrent(){
   const snap = JSON.parse(JSON.stringify(src || boardSnapshot()));
   const id = "custom" + (++tabSeq);
   const tab = makeTab(id, "clone of " + currentBoardName(), "", snap);
+  customTabs.get(id).edit = true;
   selectTab(tab);
   updateEditVisibility();
   persistTabs();
@@ -6555,6 +6575,7 @@ let restoredActive = null;
     if(!t || typeof t.id !== "string" || !/^custom\d+$/.test(t.id)) return;
     makeTab(t.id, String(t.name || "Custom Architecture"), String(t.text || ""),
       (t.snap && typeof t.snap === "object") ? t.snap : null);
+    customTabs.get(t.id).edit = !!t.edit;
     /* keep the counter ahead of every restored id so + cannot collide */
     tabSeq = Math.max(tabSeq, parseInt(t.id.slice(6), 10) || 0);
   });
@@ -7848,7 +7869,7 @@ function applyRegionFilter(){
     document.querySelectorAll(".atom").forEach(el=>{
       const rec = byId[el.dataset.id]; const t = rec && rec.tile;
       if(!t) return;
-      if(isPlatformProduct(t, rec) && !regionAvail(t, regionSel)) el.classList.add("rg-off");
+      if(isPlatformProduct(t, rec) && !tileParts(t, rec).some(x=> regionAvail(x, regionSel))) el.classList.add("rg-off");
     });
   }
   paintRegionMenu();
@@ -12145,6 +12166,7 @@ function openEdit(id){
     const nm = document.getElementById("ed-name").value.trim();
     if(!nm){ document.getElementById("ed-name").focus(); return; }
     t.n = nm;
+    if(t.cat !== undefined) t.cat = nm;
     const sv = document.getElementById("ed-sub").value.trim();
     if(t.desc !== undefined) t.desc = sv; else t.s = sv;
     if(t.label !== undefined) t.label = nm;
@@ -12181,7 +12203,9 @@ function openEdit(id){
    setEditMode is the engine's own entry point rather than logic living in a
    button handler, so the caller that turns it on can be anything. */
 function setEditMode(on){
-  editMode = !!on;
+  on = !!on;
+  if(editMode === on) return;
+  editMode = on;
   document.body.classList.toggle("edit-mode", editMode);
   build();
   fitBoard();
@@ -12771,7 +12795,7 @@ function paintBrandLogo(){
    query so no CDN edge can answer it): when its build differs from this build,
    reload once onto a cache-busting URL so the browser must pull the new HTML.
    BUILD here and app/version.json MUST be bumped together on every deploy. */
-const BUILD = "0.7.0";
+const BUILD = "0.7.1";
 async function staleReload(){
   try {
     const r = await fetch(APP_BASE + "version.json?_=" + Date.now(), { cache:"no-store" });

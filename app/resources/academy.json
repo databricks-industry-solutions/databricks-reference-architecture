@@ -58,8 +58,6 @@
   ],
   "Risk & Compliance": [
    "3406",
-   "1745",
-   "1744",
    "4653",
    "1509",
    "1230",
@@ -278,30 +276,6 @@
    ],
    "slug": "get-started-with-sql-analytics-and-bi-on-databricks",
    "t": "Get Started with SQL Analytics and BI on Databricks"
-  },
-  "1744": {
-   "langs": {
-    "en": "https://customer-academy.databricks.com/learn/course/1744/gcp-databricks-platform-administration-fundamentals"
-   },
-   "level": "Introductory",
-   "rank": 0,
-   "roles": [
-    "Platform Administrator"
-   ],
-   "slug": "gcp-databricks-platform-administration-fundamentals",
-   "t": "GCP Databricks Platform Administration Fundamentals"
-  },
-  "1745": {
-   "langs": {
-    "en": "https://customer-academy.databricks.com/learn/course/1745/gcp-databricks-networking-and-security-fundamentals"
-   },
-   "level": "Introductory",
-   "rank": 0,
-   "roles": [
-    "Platform Administrator"
-   ],
-   "slug": "gcp-databricks-networking-and-security-fundamentals",
-   "t": "GCP Databricks Networking and Security Fundamentals"
   },
   "1765": {
    "langs": {
@@ -568,13 +542,13 @@
   },
   "3697": {
    "langs": {
-    "en": "https://customer-academy.databricks.com/learn/course/3697/create-your-first-workspace-using-databricks-express"
+    "en": "https://customer-academy.databricks.com/learn/course/3697/create-your-first-workspace-using-databricks-express-setup"
    },
    "level": "Introductory",
    "rank": 0,
    "roles": [],
-   "slug": "create-your-first-workspace-using-databricks-express",
-   "t": "Create Your First Workspace Using Databricks Express"
+   "slug": "create-your-first-workspace-using-databricks-express-setup",
+   "t": "Create Your First Workspace Using Databricks Express Setup"
   },
   "3707": {
    "langs": {
@@ -626,7 +600,8 @@
    "langs": {
     "en": "https://customer-academy.databricks.com/learn/course/3901/introduction-to-apache-spark",
     "es": "https://customer-academy.databricks.com/learn/course/7119/introduction-to-apache-spark-spanish",
-    "fr": "https://customer-academy.databricks.com/learn/course/7117/introduction-to-apache-spark-french"
+    "fr": "https://customer-academy.databricks.com/learn/course/7117/introduction-to-apache-spark-french",
+    "pt-br": "https://customer-academy.databricks.com/learn/course/7118/introduction-to-apache-spark-portuguese-br"
    },
    "level": "Associate",
    "rank": 2,
@@ -679,7 +654,7 @@
     "Apache Spark Developer"
    ],
    "slug": "developing-applications-with-apache-spark",
-   "t": "Developing Applications with Apache Spark"
+   "t": "Developing Applications with Apache Spark™"
   },
   "4459": {
    "langs": {
@@ -846,7 +821,7 @@
    "t": "Get Started with Databricks Apps"
   }
  },
- "generated": "2026-11-19",
+ "generated": "2026-12-13",
  "levels": [
   "Introductory",
   "Onboarding",

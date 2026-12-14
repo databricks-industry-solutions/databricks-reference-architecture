@@ -88,8 +88,8 @@ is, who uses it and where it runs, then export the board as a deck or an editabl
   Genie Agent, dashboard and app. In the PowerPoint, the board is built from editable shapes.
 - **Files:** PNG, an animated GIF, standalone HTML, editable draw.io, Visio, SVG and Excalidraw,
   and a YAML descriptor you can edit and import back.
-- **Your own copy:** Edit clones a board into a tab of your own to rework and export. Tabs and
-  settings are remembered between visits.
+- **Your own copy:** Customize clones a board into a tab of your own to rename, add, remove and
+  export boxes. Tabs and settings are remembered between visits; close the tab to discard the copy.
 
 ![Exporting the banking board, then pages from the deck](docs/export.gif)
 

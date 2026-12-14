@@ -53,6 +53,97 @@ const openMenus = page => page.evaluate(() => [...document.querySelectorAll('.pa
 
   {
     const { ctx, page } = await open('?industry=banking');
+    check('Customize is visible on the reference board', await page.locator('#tab-add').isVisible());
+    await page.click('#tab-add');
+    await page.waitForSelector('.tab[data-tab^="custom"].active');
+    check('Customize clones the board directly into edit mode', await page.evaluate(() => document.body.classList.contains('edit-mode')));
+    await page.locator('#rail-src .atom').first().click();
+    await page.waitForSelector('#ed-name');
+    const originalName = await page.inputValue('#ed-name');
+    await page.fill('#ed-name', 'Customer Source X');
+    await page.click('#ed-save');
+    await page.waitForFunction(() => !document.getElementById('drawer').classList.contains('show'));
+    const renamed = await page.evaluate(() => ({
+      visible: [...document.querySelectorAll('#rail-src .atom')].some(el => el.textContent.includes('Customer Source X')),
+      saved: JSON.parse(localStorage.getItem('dbxarch.dais2026.tabs')).tabs.some(t => JSON.stringify(t.snap).includes('Customer Source X')),
+    }));
+    check('a box rename renders and persists in the customized copy', renamed.visible && renamed.saved, JSON.stringify(renamed));
+    await page.locator('#rail-src .atom').filter({ hasText: 'Customer Source X' }).first().click();
+    await page.click('#ed-del');
+    await page.waitForFunction(() => !document.getElementById('drawer').classList.contains('show'));
+    check('a customized box can be deleted', await page.evaluate(() => ![...document.querySelectorAll('#rail-src .atom')].some(el => el.textContent.includes('Customer Source X'))));
+    await page.click('.tab[data-tab="reference"]');
+    const reference = await page.evaluate(name => ({
+      editing: document.body.classList.contains('edit-mode'),
+      original: JSON.stringify(refSnap).includes(name),
+      renamed: JSON.stringify(refSnap).includes('Customer Source X'),
+    }), originalName);
+    check('Reference stays untouched and read-only while the clone stays editable', !reference.editing && reference.original && !reference.renamed, JSON.stringify(reference));
+    await page.click('.tab[data-tab^="custom"]');
+    check('switching back to the clone restores edit mode', await page.evaluate(() => document.body.classList.contains('edit-mode')));
+    await page.goto(base, { waitUntil: 'networkidle' });
+    await boardReady(page);
+    check('the customized tab and its edit state survive a reload', await page.evaluate(() => document.body.classList.contains('edit-mode') && !!document.querySelector('.tab[data-tab^="custom"].active')));
+    await page.click('.tab[data-tab^="custom"] .tab-x');
+    check('closing the customized copy returns to Reference and restores Customize', await page.evaluate(() => !document.body.classList.contains('edit-mode') && !!document.querySelector('.tab[data-tab="reference"].active') && document.getElementById('tab-add').getBoundingClientRect().width > 0));
+    await ctx.close();
+  }
+
+  {
+    const { ctx, page } = await open('?industry=banking');
+    await page.evaluate(() => { window.__counted = []; ideaTrack = (kind, extra) => window.__counted.push([kind].concat(extra || [], ideaLabel()).join(' / ')); });
+    await page.locator('#rail-src .atom').first().click();
+    const published = await page.evaluate(() => window.__counted.splice(0));
+    await page.keyboard.press('Escape');
+    const yaml = await page.evaluate(() => { const y = jsyaml.load(archDescriptorYaml()); const t = y.sources[0].tiles[0]; y.name = 'Private Board'; t.name = t.category = 'Private Box'; return jsyaml.dump(y); });
+    await page.setInputFiles('#arch-import', { name: 'private.yaml', mimeType: 'text/yaml', buffer: Buffer.from(yaml) });
+    await page.waitForSelector('.tab[data-tab^="custom"].active');
+    await page.locator('#rail-src .atom').filter({ hasText: 'Private Box' }).first().click();
+    const imported = await page.evaluate(() => window.__counted.slice());
+    check('the visit counter gets published box names but nothing typed into an imported board',
+      published.length === 1 && !/custom/.test(published[0]) && imported.includes('tile / custom / Imported') && !imported.some(c => /Private/.test(c)), JSON.stringify({ published, imported }));
+    const doc = await page.evaluate(() => exportHtmlDoc());
+    await ctx.close();
+    const live = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
+    await live.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); try { localStorage.setItem('dbx-arch-tour-v1', '1'); } catch (e) {} });
+    await live.route(/^https:\/\/(gc\.zgo\.at|[^/]*goatcounter\.com)\//, r => r.fulfill({ contentType: 'text/javascript', body: '' }));
+    await live.route('http://board.github.io/**', async r => {
+      const url = r.request().url();
+      if (url.endsWith('/export.html')) return r.fulfill({ contentType: 'text/html', body: doc });
+      r.fulfill({ response: await r.fetch({ url: url.replace('http://board.github.io', 'http://127.0.0.1:' + server.address().port) }) });
+    });
+    const site = await live.newPage();
+    const counts = [];
+    for (const file of ['index.html', 'export.html']) {
+      await site.goto('http://board.github.io/' + file, { waitUntil: 'networkidle' });
+      await boardReady(site);
+      counts.push(await site.evaluate(() => STATS_ON));
+    }
+    check('the visit counter runs on the live site but never in a downloaded copy', counts[0] === true && counts[1] === false, JSON.stringify(counts));
+    await live.close();
+  }
+
+  {
+    const { ctx, page } = await open('');
+    const panel = async name => {
+      await page.locator('#cloud .ctile').filter({ hasText: name }).first().click();
+      await page.waitForFunction(() => document.getElementById('drawer').classList.contains('show'));
+      return page.evaluate(() => ({ title: document.getElementById('d-title').textContent.trim(),
+        parts: [...document.querySelectorAll('#d-body .d-part')].map(h => h.textContent.trim()), text: document.getElementById('d-body').innerText }));
+    };
+    const simple = await panel('Classic / Serverless Compute');
+    await page.goto(base + '?view=detailed', { waitUntil: 'networkidle' });
+    await boardReady(page);
+    const detailed = await panel('Serverless Compute');
+    check('in Simplified the compute panel covers Serverless and Classic Compute, while Detailed keeps one panel per tile',
+      simple.parts.join() === 'Serverless Compute,Classic Compute' && /Serverless compute runs/.test(simple.text) && /Classic compute runs/.test(simple.text)
+        && !detailed.parts.length && detailed.title === 'Serverless Compute' && !/Classic compute runs/.test(detailed.text),
+      JSON.stringify({ simple: simple.parts, detailed: { title: detailed.title, parts: detailed.parts } }));
+    await ctx.close();
+  }
+
+  {
+    const { ctx, page } = await open('?industry=banking');
     await page.click('#opt-btn');
     await page.click('#side-btn');
     const docked = await page.evaluate(() => ({ docked: document.body.classList.contains('docked'), open: document.getElementById('opt-wrap').classList.contains('open') }));

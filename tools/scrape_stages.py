@@ -23,6 +23,7 @@ LADDER = ["Coming soon", "Private Preview", "Beta", "Public Preview", "GA"]
 CANON = {"ga": "GA", "generally available": "GA", "general availability": "GA",
          "public preview": "Public Preview", "beta": "Beta", "private preview": "Private Preview",
          "coming soon": "Coming soon"}
+STAGE_SUFFIX = re.compile(r"\s*\((?:" + "|".join(map(re.escape, CANON)) + r")\)$", re.I)
 NOTICE = re.compile(r"\b(?:is|are)\s+(?:now\s+)?(?:available\s+)?in\s+(public preview|private preview|beta)\b", re.I)
 QUALIFIED = re.compile(r"^(.+?)\s*\([^():]+:\s*([^()]+?)\s*\)$")
 API_MARK = re.compile(r'__stage--([a-z-]+)"')
@@ -157,7 +158,7 @@ def index_links(page_html):
     i = page_html.find("<h1")
     out = []
     for path, text in INDEX_LINK.findall(page_html[i if i >= 0 else 0:]):
-        out.append((path, squash(html.unescape(re.sub(r"<[^>]+>", " ", text)))))
+        out.append((path, STAGE_SUFFIX.sub("", squash(html.unescape(re.sub(r"<[^>]+>", " ", text))))))
     return out
 
 
