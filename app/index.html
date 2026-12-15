@@ -3886,8 +3886,8 @@ const ARCH = {
     name:"Cloud Services & Integrations", ic:"zcloudgear",
     /* The board represents serverless compute, so the caption keeps to it: the
        data stays in the customer's cloud while serverless compute reaches it from
-       the Databricks account over private connectivity. */
-    sub:"Your data stays in your own cloud storage under Unity Catalog, and serverless compute reaches it from the Databricks account over private connectivity.",
+       the Databricks account. */
+    sub:"Your data stays in your own cloud storage under Unity Catalog, and serverless compute reaches it from the Databricks account.",
     provider:"azure",
     /* vendor-neutral integrations, present whichever cloud is selected */
     extras:[
@@ -3939,19 +3939,19 @@ const ARCH = {
       aws: {
         label:"AWS",
         fed:[
-          { n:"Amazon Redshift", role:"fed-dw", cat:"Data Warehouse", ic:"fed", long:"Queried in place through Lakehouse Federation. No copy, and Unity Catalog governance applies at query time.", what:"Redshift warehouse tables read in place through Lakehouse Federation during migration; pushdown is limited, so large joins pull data across the network.", users:"BI and data-warehouse migration teams.", dataOut:{ batch:{ types:["structured"], vol:"TB-scale warehouse tables", interval:"Query-time federation (no copy)" } } },
+          { n:"Amazon Redshift", role:"fed-dw", cat:"Data Warehouse", ic:"fed", long:"Queried in place through Lakehouse Federation. No copy, and Unity Catalog governance applies at query time.", what:"Redshift warehouse tables read in place through Lakehouse Federation during migration, with filters, joins and aggregates pushed down to Redshift.", users:"BI and data-warehouse migration teams.", dataOut:{ batch:{ types:["structured"], vol:"TB-scale warehouse tables", interval:"Query-time federation (no copy)" } } },
           { n:"Amazon RDS / Aurora", role:"fed-db", cat:"Operational Database", ic:"fed", long:"Federated OLTP source, joined with lakehouse tables without moving the data.", what:"RDS and Aurora operational tables joined with lakehouse data in place, without moving or copying the source.", users:"Application and analytics teams.", dataOut:{ batch:{ types:["structured"], vol:"operational tables", interval:"Query-time federation (no copy)" } } },
           { n:"AWS Glue Catalog", role:"fed-hms", cat:"Catalog", ic:"fed", long:"Glue Data Catalog federated into Unity Catalog so existing tables stay queryable during migration.", what:"AWS Glue Data Catalog tables federated into Unity Catalog so existing S3 tables stay queryable during migration.", users:"Platform and migration teams.", dataOut:{ batch:{ types:["structured"], vol:"existing Glue-cataloged tables", interval:"Query-time federation (no copy)" } } },
         ],
         ingest:[
           { n:"AWS Glue", role:"etl", ic:"etl", long:"Existing Glue ETL jobs keep landing data into S3 for Auto Loader and Lakeflow to pick up." },
           { n:"AWS DMS", role:"etl2", ic:"cdc", long:"Database Migration Service replicating CDC streams from operational databases onto the lake." },
-          { n:"Amazon Kinesis / MSK", role:"streaming", ic:"eventbus", conn:"kafka", long:"Kinesis Data Streams and managed Kafka consumed by Lakeflow streaming pipelines and Zerobus." },
+          { n:"Amazon Kinesis / MSK", role:"streaming", ic:"eventbus", conn:"kafka", long:"Kinesis Data Streams and managed Kafka consumed by Lakeflow streaming pipelines." },
           { n:"AWS IoT Core", role:"iot", ic:"iot", long:"Device telemetry and MQTT ingress feeding real-time pipelines." },
           { n:"Amazon AppFlow", role:"saas", ic:"connect", long:"SaaS-to-S3 transfers for sources not covered by a managed Lakeflow connector." },
         ],
         bi:[
-          { n:"Amazon QuickSight", role:"bi", ic:"bitool", long:"QuickSight dashboards over Databricks SQL warehouses with Unity Catalog permissions enforced." },
+          { n:"AWS Quick Sight", role:"bi", ic:"bitool", long:"Quick Sight dashboards over Databricks SQL warehouses with Unity Catalog permissions enforced." },
         ],
         identity:[
           { n:"IAM Identity Center", s:"Identity & SSO", role:"identity", ic:"identity", long:"IAM roles for storage access; Identity Center for SSO and SCIM provisioning." },
@@ -3967,9 +3967,9 @@ const ARCH = {
         ],
         services:[
           { n:"Amazon S3", role:"storage", s:"Object storage", ic:"storage", long:"S3 buckets in your account hold the open-format lake." },
-          { n:"Serverless Compute", sn:"Classic / Serverless Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data over PrivateLink with no public egress, while your tables stay in your own account under Unity Catalog." },
+          { n:"Serverless Compute", sn:"Classic / Serverless Compute", role:"network", s:"Compute Plane Managed by Databricks", ic:"network", long:"Serverless compute runs in the Databricks account and reaches your data through S3 gateway endpoints, private IPs or public IPs, while your tables stay in your own account under Unity Catalog." },
           { n:"Classic Compute", role:"network", s:"Compute Plane in your Account", ic:"network", long:"Classic compute runs in your own VPC, so clusters sit inside your network while your data stays in your account under Unity Catalog." },
-          { n:"CloudWatch", role:"observability", s:"Observability", ic:"observ", long:"Audit logs, metrics and diagnostics delivery." },
+          { n:"CloudWatch", role:"observability", s:"Observability", ic:"observ", long:"Cluster logs, job logs and metrics shipped from compute." },
           { n:"RDS / DynamoDB", role:"opdb", s:"Operational stores", ic:"opdb", long:"Existing operational databases that Databricks serves scores and features into, alongside Lakebase." },
         ],
       },
@@ -5172,7 +5172,7 @@ function renderTop(target){
 
 /* ---------- full build ---------- */
 const CUSTOM_LS = "dbxarch.dais2026.custom";
-const SCHEMA = 58;  /* bump whenever the shape OR the baked-in content of a persisted branch changes */
+const SCHEMA = 59;  /* bump whenever the shape OR the baked-in content of a persisted branch changes */
 /* Keys inside a provider dataset that hold tile arrays. Every surface that shows
    provider-specific content reads from this list, so adding a surface later means
    adding one key here rather than hunting for loops. */
@@ -12795,7 +12795,7 @@ function paintBrandLogo(){
    query so no CDN edge can answer it): when its build differs from this build,
    reload once onto a cache-busting URL so the browser must pull the new HTML.
    BUILD here and app/version.json MUST be bumped together on every deploy. */
-const BUILD = "0.7.1";
+const BUILD = "0.7.2";
 async function staleReload(){
   try {
     const r = await fetch(APP_BASE + "version.json?_=" + Date.now(), { cache:"no-store" });

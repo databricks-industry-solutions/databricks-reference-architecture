@@ -99,7 +99,7 @@ SERVICES = {
         "Amazon Kinesis / MSK": ("aws", AWS_ARCH + "Arch_Analytics/48/Arch_Amazon-Kinesis_48.svg"),
         "AWS IoT Core": ("aws", AWS_ARCH + "Arch_Internet-of-Things/48/Arch_AWS-IoT-Core_48.svg"),
         "Amazon AppFlow": ("aws", AWS_ARCH + "Arch_Application-Integration/48/Arch_Amazon-AppFlow_48.svg"),
-        "Amazon QuickSight": ("aws", AWS_ARCH + "Arch_Business-Applications/48/Arch_Amazon-Quick_48.svg"),
+        "AWS Quick Sight": ("aws", AWS_ARCH + "Arch_Business-Applications/48/Arch_Amazon-Quick_48.svg"),
     },
     "azure": {
         "ADLS Gen2": ("azure", AZ + "storage/10090-icon-service-Data-Lake-Storage-Gen1.svg"),

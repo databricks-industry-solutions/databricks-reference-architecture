@@ -6,6 +6,11 @@
 "st": "Beta"
 },
 {
+"n": "Adobe Analytics",
+"p": "ingestion/lakeflow-connect/adobe-analytics",
+"st": "Beta"
+},
+{
 "n": "Adobe Commerce",
 "p": "ingestion/lakeflow-connect/adobe-commerce",
 "st": "Beta"
@@ -314,6 +319,11 @@
 "n": "SendGrid (Twilio)",
 "p": "ingestion/lakeflow-connect/sendgrid",
 "st": "Beta"
+},
+{
+"n": "SentinelOne Activity Logs",
+"p": "ingestion/lakeflow-connect/sentinel-one-activity-logs",
+"st": "Private Preview"
 },
 {
 "n": "ServiceNow",
