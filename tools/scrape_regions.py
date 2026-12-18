@@ -93,7 +93,7 @@ PART_OF = {
     "Inbound PrivateLink for performance-intensive services": "a workspace front-end network option with no box",
     "Serverless private connectivity to S3 FIPS endpoints": "a Serverless Compute network option",
     "Serverless private connectivity": "a Serverless Compute network option",
-    "Private network gateway (Public Preview)": "a Serverless Compute network option",
+    "Private network gateway": "a Serverless Compute network option",
     "Context-based ingress control": "a workspace network access option with no box",
     "Foundation Model APIs (provisioned throughput)": "a Foundation Model APIs mode; the box follows pay-per-token",
     "Foundation Model Fine-tuning": "no box on the board",
