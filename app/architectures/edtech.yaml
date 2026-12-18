@@ -207,6 +207,7 @@ sources:
             interval: Continuous (xAPI statements)
   - name: Assessment & Proctoring
     icon: gavel
+    simplified: 2
     tiles:
       - name: Proctorio
         icon: watch
@@ -268,6 +269,7 @@ sources:
             interval: On content publish
   - name: Content & Support
     icon: docs
+    simplified: 2
     tiles:
       - name: SCORM Cloud
         icon: docs
@@ -382,6 +384,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Kafka Event Streams
         icon: eventbus
@@ -602,7 +605,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -671,6 +674,7 @@ consumers:
         summary: GDPR and CCPA subject access and deletion for learners and guardians coordinated across linked learner, guardian and tenant records rather than a single record.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Learner 360
         icon: custlake
@@ -690,6 +694,7 @@ consumers:
         summary: Exam-session anomalies and proctoring signals ranked for human review, so integrity cases surface from the data instead of a spot check after grades post.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Engagement & Activation
         icon: aibi
@@ -745,6 +750,7 @@ consumers:
           - Privacy office
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

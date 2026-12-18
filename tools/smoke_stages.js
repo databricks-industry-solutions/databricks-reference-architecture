@@ -44,7 +44,7 @@ function check(name, cond, detail) { results.push({ name, ok: !!cond, detail });
     const board = await page.evaluate(() => ({ chips: document.querySelectorAll('.fc-stage, .d-stage').length,
       tags: [...document.querySelectorAll('.atom')].filter(a => a.querySelector('.fc-stage')).length }));
     check(cloud + ': no box on the board carries a stage label', board.chips === 0 && board.tags === 0, JSON.stringify(board));
-    for (const name of ['Agent Bricks', 'LTAP', 'Lakebase', 'Genie Ontology']) {
+    for (const name of ['Agent Bricks', 'LTAP', 'Lakebase', 'Unity Ontology']) {
       const r = await page.evaluate((name) => {
         const id = Object.keys(byId).find(k => byId[k].tile && byId[k].tile.n === name && byId[k].el.isConnected);
         if (!id) return null;

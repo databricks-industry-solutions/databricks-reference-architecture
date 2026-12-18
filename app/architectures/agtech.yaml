@@ -3,7 +3,7 @@ description: 'An agriculture technology provider: precision-ag analytics and var
 sources:
   - name: Farm Mgmt Platforms
     icon: appbuilder
-    simplified: 3
+    simplified: 4
     tiles:
       - name: Climate FieldView
         icon: appbuilder
@@ -336,6 +336,7 @@ sources:
             interval: Query-time federation
   - name: Data Formats
     icon: zbraces
+    simplified: 3
     tiles:
       - name: 'ADAPT'
         icon: zbraces
@@ -367,6 +368,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Leaf Ag API
         icon: api
@@ -567,7 +569,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -580,6 +582,7 @@ consumers:
         summary: Data-scientist notebooks, VS Code and JetBrains against governed field, imagery and telemetry data.
   - name: Grower & Dealer Apps
     icon: partner
+    simplified: 3
     tiles:
       - name: FMS Grower Apps
         icon: apps
@@ -713,6 +716,7 @@ consumers:
           - Grower Success
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

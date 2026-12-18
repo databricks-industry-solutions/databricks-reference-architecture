@@ -3,7 +3,7 @@ description: 'A mining operator running pit and underground operations, processi
 sources:
   - name: Fleet & Dispatch
     icon: iot
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Modular Mining DISPATCH
         icon: iot
@@ -254,6 +254,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: High-Precision GPS
         icon: iot
@@ -408,6 +409,7 @@ pipelines:
           - Regulation Compliance, & External Reporting
   - name: Technical
     icon: code
+    simplified: 3
     tiles:
       - name: Data Engineers
         mark: Lakeflow
@@ -474,6 +476,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
+    simplified: 2
     tiles:
       - name: Tableau / Qlik / ThoughtSpot
         icon: chart
@@ -505,6 +508,7 @@ consumers:
           - maximo
   - name: Customers & Port
     icon: partner
+    simplified: 2
     tiles:
       - name: Assay Certificate API
         icon: api
@@ -548,6 +552,7 @@ consumers:
         summary: Traders, smelters and joint-venture partners reading live tables with no copy.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Pit Control Tower
         icon: gauge
@@ -567,6 +572,7 @@ consumers:
         summary: Port stock, vessel laytime and assay disputes plus inbound consumables buffers and replenishment on one surface for marketing and materials planning.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Pit & Fleet Productivity
         icon: aibi

@@ -55,6 +55,7 @@ sources:
             interval: Planning cycles + on-demand what-if
   - name: MES & Assembly
     icon: stream
+    simplified: 2
     tiles:
       - name: Siemens Opcenter
         icon: stream
@@ -151,6 +152,7 @@ sources:
             interval: Continuous (webhooks + nightly)
   - name: Quality, Service & CRM
     icon: gavel
+    simplified: 3
     tiles:
       - name: MasterControl QMS
         icon: gavel
@@ -446,6 +448,7 @@ pipelines:
           - Warranty Cost Optimization
   - name: Technical
     icon: code
+    simplified: 3
     tiles:
       - name: Data Engineers
         mark: Lakeflow
@@ -544,6 +547,7 @@ consumers:
           - servicemax
   - name: Customers & Partners
     icon: partner
+    simplified: 3
     tiles:
       - name: Customer Device Portal
         icon: api
@@ -559,6 +563,7 @@ consumers:
         summary: Distributors and resellers reading sell-through and allocation live instead of nightly flat files.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: RoHS / FCC Compliance
         icon: gavel
@@ -598,6 +603,7 @@ consumers:
         summary: Component shortages, allocation and alternate sourcing costed before a build or customer promise is missed.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Product & Adoption
         icon: aibi

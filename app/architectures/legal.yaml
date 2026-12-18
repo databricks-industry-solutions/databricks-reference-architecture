@@ -105,7 +105,7 @@ sources:
             interval: Hourly / nightly sync
   - name: E-Discovery
     icon: gavel
-    simplified: 2
+    simplified: 3
     tiles:
       - name: RelativityOne
         icon: gavel
@@ -457,6 +457,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
+    simplified: 2
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -488,6 +489,7 @@ consumers:
           - relativity
   - name: Clients & Counsel
     icon: partner
+    simplified: 2
     tiles:
       - name: Outside Counsel Guidelines
         icon: share
@@ -544,7 +546,6 @@ consumers:
         summary: Party and relationship hits surfaced before engagement letters and ethical walls are set.
   - name: AI/BI Dashboards
     icon: aibi
-    simplified: 2
     tiles:
       - name: Practice Economics
         icon: aibi

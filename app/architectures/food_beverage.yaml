@@ -158,6 +158,7 @@ sources:
             interval: Continuous telemetry
   - name: Commercial & Retail
     icon: market
+    simplified: 2
     tiles:
       - name: NielsenIQ POS
         icon: market
@@ -219,7 +220,7 @@ sources:
             interval: Queried on demand (federated)
   - name: Data Formats
     icon: zbraces
-    simplified: 2
+    simplified: 4
     tiles:
       - name: 'EPCIS'
         icon: zbraces
@@ -471,7 +472,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Qlik / ThoughtSpot
         icon: chart
@@ -515,6 +516,7 @@ consumers:
           - sensitech
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: FSMA Traceability
         icon: gavel
@@ -556,6 +558,7 @@ consumers:
         summary: Scan data and accruals reconciled to incremental volume and margin by retailer event.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Plant OEE & Yield
         icon: aibi
@@ -611,6 +614,7 @@ consumers:
           - CEO & COO
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

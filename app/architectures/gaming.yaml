@@ -131,6 +131,7 @@ sources:
             interval: Continuous
   - name: Stores & Platforms
     icon: market
+    simplified: 2
     tiles:
       - name: Apple App Store / Google Play
         icon: market
@@ -172,6 +173,7 @@ sources:
             interval: Daily / weekly pulls
   - name: Payments & Commerce
     icon: market
+    simplified: 2
     tiles:
       - name: Adyen Payments
         icon: market
@@ -685,6 +687,7 @@ consumers:
         summary: Studios, affiliates and regulators reading live tables with no copy and no egress duplication.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Live Ops Console
         icon: gauge
@@ -704,6 +707,7 @@ consumers:
         summary: Channel and creative performance scored against predicted LTV before daily budgets lock.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Monetisation & Retention
         icon: aibi
@@ -759,6 +763,7 @@ consumers:
           - CEO & CFO
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

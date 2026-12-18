@@ -219,7 +219,7 @@ sources:
             interval: Queried on demand (federated)
   - name: Data Formats
     icon: zbraces
-    simplified: 2
+    simplified: 4
     tiles:
       - name: 'X12 EDI'
         icon: zbraces
@@ -301,6 +301,7 @@ cloud_integrations:
 pipelines:
   - name: Business
     icon: zbrief
+    simplified: 4
     tiles:
       - name: CEO & COO
         mark: Genie One
@@ -524,6 +525,7 @@ consumers:
         summary: Licensed store KPIs aggregated without nightly flat-file collection.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: Weights & Measures
         icon: gavel
@@ -543,6 +545,7 @@ consumers:
         summary: CPG vendors, franchisees and analysts reading live tables with no copy and no egress duplication.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Replenishment Optimiser
         icon: stream
@@ -562,6 +565,7 @@ consumers:
         summary: Household offers scored from basket history and channel preference on governed segments.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Sales, Shrink & Margin
         icon: aibi

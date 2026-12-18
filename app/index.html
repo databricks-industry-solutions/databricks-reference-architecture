@@ -1109,7 +1109,7 @@
      solved step deeper: leaving them on --card meant a palette moved the heading
      and the outline and nothing else, so the zone still read as white. */
   .rail { flex:1 1 auto; border:0; border-radius:12px; background:transparent;
-    padding:8px; display:flex; flex-direction:column; gap:8px;
+    padding:8px; display:flex; flex-direction:column; gap:6px;
     justify-content:flex-start; }
   /* the zone's ink, not the neutral grey: this paragraph sits directly on the
      zone fill, where grey fell to 4.2 on the denser palettes */
@@ -1597,7 +1597,13 @@
   .gband .phead:has(.ph-logos) .ph-name { font-size:calc(10.5px * var(--pk, 1)); font-weight:500; letter-spacing:0; white-space:normal; text-align:center; }
   .ph-logos { display:flex; gap:6px; align-items:center; }
   .pc-subs { display:grid; grid-auto-rows:1fr; justify-items:stretch; gap:5px; }
-  .pc-subs .tagpill { justify-content:center; }
+  .pc-subs .tagpill { justify-content:center; position:relative; }
+  .pc-subs .tagpill.atom { cursor:pointer; transition:.12s; }
+  .pc-subs .tagpill.atom:hover { border-color:var(--brand); background:var(--card); }
+  .band.b-work.gband .pcol:has(.pc-subs):hover { border-color:transparent; background:transparent; }
+  .band.b-work.gband .pcol:has(.pc-subs)::before { content:""; grid-column:1; grid-row:1 / 3; align-self:stretch; margin:-3px -5px -3px -4px; border:1px solid transparent; border-radius:8px; pointer-events:none; transition:.12s; }
+  .band.b-work.gband .pcol:has(.pc-subs):not(:has(.pc-subs:hover)):hover::before { border-color:var(--brand); background:var(--card); }
+  body.deck-chips .band.b-work.gband .pcol:has(.pc-subs)::before { content:none; }
   .ph-verbs { display:flex; flex-wrap:nowrap; white-space:nowrap; gap:0; font-size:calc(12px * var(--pk, 1)); color:var(--ink); }
   .ph-verbs span + span::before { content:"|"; color:var(--go); padding:0 6px; }
   .band.b-work.gband .band-body { display:flex; flex-direction:column; }
@@ -1609,8 +1615,10 @@
   .band.b-work.gband .panel-head .pico { width:28px; height:28px; }
   .band.b-work.gband .panel-head .pico svg { width:26px; height:26px; }
   .band.b-work.gband .ph-sub { font-size:calc(12.5px * var(--pk, 1)); color:var(--ink); white-space:normal; }
-  .band.b-work.gband .panel.stack .panel-cols { flex:0 0 auto; width:100%; min-width:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(min-content,1.5fr); column-gap:14px; align-items:start; }
-  .band.b-work.gband .pcol { min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:6px; border-radius:8px; text-align:left; }
+  .band.b-work.gband .panel.stack .panel-cols { flex:0 0 auto; width:100%; min-width:0; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:flex-start; }
+  .band.b-work.gband .panel.stack .panel-cols > .pcol { flex:1 1 0; min-width:min-content; }
+  .band.b-work.gband .panel.stack .panel-cols > .pcol:has(.pc-subs) { flex-grow:1.5; }
+  .band.b-work.gband .pcol { display:flex; flex-direction:column; align-items:flex-start; gap:6px; border-radius:8px; text-align:left; }
   .band.b-work.gband .pcol:has(.pc-subs) { display:grid; grid-template-columns:minmax(min-content,1fr) max-content; grid-template-areas:"top subs" "desc subs"; column-gap:10px; row-gap:6px; align-items:start; }
   .band.b-work.gband .pcol:has(.pc-subs) .pc-top { grid-area:top; }
   .band.b-work.gband .pcol:has(.pc-subs) .pc-desc { grid-area:desc; }
@@ -2545,9 +2553,10 @@
 
   body.view-simple { --glabelh:18px; }
   body.view-simple.deck-type #plat-top, body.view-simple.deck-type #platform { --pk:1.3; }
-  body.view-simple.deck-type .plat-stack .band-row.cards:not(.gridrow) > .pcard.grow { flex-basis:auto; }
+  body.view-simple.deck-type .plat-stack .band-row.cards:not(.gridrow) > .pcard.grow { flex-basis:auto; min-width:min-content; align-items:flex-start; }
+  body.view-simple.deck-type .plat-stack .band-row.cards:not(.gridrow) > .pcard.grow .p-name { white-space:nowrap; }
   body.view-simple.deck-chips .panel.stack .panel-cols { display:flex; flex-wrap:wrap; justify-content:flex-start; align-content:start; gap:4px 6px; }
-  body.view-simple.deck-chips .panel.stack .panel-cols .pcol { flex:0 1 auto; padding:0; }
+  body.view-simple.deck-chips .panel.stack .panel-cols .pcol { padding:0; }
   body.view-simple .panel.stack .tagpill { line-height:normal; padding-block:1px; }
   body.view-simple.deck-chips .panel.stack .tagpill { font-size:var(--deck-chip, 11.5px); }
   body.view-simple.deck-chips .panel.stack .ph-name { font-size:calc(var(--deck-chip, 11.5px) * 15 / 11.5); }
@@ -2555,6 +2564,14 @@
   body.view-simple.deck-chips .gband .panel.stack:not(:has(.tagpill)):not(:has(.ph-logos)) .ph-name { font-size:calc(14.5px * var(--pk, 1)); }
   body.view-simple.deck-chips .gband .phead:has(.ph-logos) .ph-name { font-size:calc(10.5px * var(--pk, 1)); }
   body.view-simple.deck-chips .gband .panel.stack .tagpill { font-size:var(--deck-chip, 11.5px); }
+  body.view-simple.deck-chips .band.b-work.gband .band-row.mixed > .panel.stack { min-width:0; flex-basis:0 !important; }
+  body.view-simple.deck-chips .band.b-work.gband .band-row.mixed > .panel.stack:not(:has(.ph-verbs)) { flex-grow:2.2 !important; }
+  body.view-simple.deck-chips .band.b-work.gband .pcol:has(.pc-subs) { display:flex; flex-wrap:wrap; }
+  body.view-simple.deck-chips .band.b-work.gband .pcol:has(.pc-subs) .pc-desc { order:1; flex-basis:100%; }
+  body.view-simple.deck-chips .band.b-work.gband .band-row.mixed > .panel.stack:has(.ph-verbs) { flex-grow:0.95 !important; }
+  body.view-simple.deck-chips .band.b-work.gband .panel.stack .panel-head, body.view-simple.deck-chips .band.b-work.gband .panel.stack .phead { min-width:0; max-width:100%; }
+  body.view-simple.deck-chips .band.b-work.gband .ph-verbs { flex-wrap:wrap; justify-content:center; }
+  body.view-simple.deck-chips .band.b-work.gband .ph-verbs span { white-space:nowrap; }
   body.view-simple .rtiles { gap:4px; }
   body.view-simple .rtiles:not(.paired) > .rtile:last-child:nth-child(odd), .rtiles > .rtile.wide { grid-column:1 / -1; }
   body.view-simple .rgroup { gap:4px; }
@@ -3053,7 +3070,7 @@ const PRODUCT_MARKS = {
   "Genie Agents": "<g transform=\"translate(3.2941 2) scale(2.5882)\"><path d=\"M6 7.27C6 7.68 5.66 8.02 5.25 8.02C4.84 8.02 4.5 7.68 4.5 7.27C4.5 6.85 4.84 6.52 5.25 6.52C5.66 6.52 6 6.85 6 7.27Z\" fill=\"currentColor\"/><path d=\"M8 8.02C8.41 8.02 8.75 7.68 8.75 7.27C8.75 6.85 8.41 6.52 8 6.52C7.59 6.52 7.25 6.85 7.25 7.27C7.25 7.68 7.59 8.02 8 8.02Z\" fill=\"currentColor\"/><path d=\"M10.75 8.02C11.16 8.02 11.5 7.68 11.5 7.27C11.5 6.85 11.16 6.52 10.75 6.52C10.34 6.52 10 6.85 10 7.27C10 7.68 10.34 8.02 10.75 8.02Z\" fill=\"currentColor\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M6 1.27C2.69 1.27 0 3.95 0 7.27C0 10.58 2.69 13.27 6 13.27V15.52C6 15.82 6.18 16.09 6.46 16.21C6.74 16.33 7.07 16.26 7.28 16.05L10.06 13.27C13.35 13.23 16 10.56 16 7.27C16 3.95 13.31 1.27 10 1.27L6 1.27ZM1.5 7.27C1.5 4.78 3.51 2.77 6 2.77L10 2.77C12.49 2.77 14.5 4.78 14.5 7.27C14.5 9.75 12.49 11.77 10 11.77H9.75C9.55 11.77 9.36 11.85 9.22 11.99L7.5 13.71V12.52C7.5 12.1 7.16 11.77 6.75 11.77H6C3.51 11.77 1.5 9.75 1.5 7.27Z\" fill=\"currentColor\"/></g>",
   "Genie Code": "<g transform=\"translate(2 2) scale(2.75)\"><path d=\"M10.5 14H5.5V12.5H10.5V14ZM2.86 6C3.23 6 3.57 6.21 3.73 6.54L4.33 7.73C5.02 9.12 6.45 10 8 10C9.55 10 10.98 9.12 11.67 7.73L12.27 6.54L12.34 6.42C12.52 6.16 12.82 6 13.14 6H16V7.5H13.46L13.01 8.4C12.06 10.3 10.12 11.5 8 11.5C5.88 11.5 3.94 10.3 2.99 8.4L2.54 7.5H1.76C1.61 7.5 1.5 7.61 1.5 7.76V8.5C1.5 8.78 1.72 9 2 9V10.5C0.9 10.5 1.51e-06 9.6 0 8.5V7.76C0 6.79 0.79 6 1.76 6H2.86ZM8 1.5C8.36 1.5 8.68 1.76 8.74 2.12L8.97 3.42C9.02 3.74 9.26 3.98 9.58 4.03L10.88 4.26C11.24 4.32 11.5 4.64 11.5 5C11.5 5.36 11.24 5.68 10.88 5.74L9.58 5.97C9.26 6.02 9.02 6.26 8.97 6.58L8.74 7.88C8.68 8.24 8.36 8.5 8 8.5C7.64 8.5 7.32 8.24 7.26 7.88L7.03 6.58C6.98 6.26 6.74 6.02 6.42 5.97L5.12 5.74C4.76 5.68 4.5 5.36 4.5 5C4.5 4.64 4.76 4.32 5.12 4.26L6.42 4.03C6.74 3.98 6.98 3.74 7.03 3.42L7.26 2.12L7.3 1.99C7.4 1.7 7.68 1.5 8 1.5Z\" fill=\"currentColor\"/></g>",
   "Genie One": "<g transform=\"translate(2 2) scale(2.75)\"><g clip-path=\"url(#genie-one-clip0_2042_717)\"><path d=\"M2.52 4.83V11.07L8 14.21L13.48 11.07V4.83L8 1.69L2.52 4.83ZM15.08 11.42C15.08 11.78 14.89 12.11 14.58 12.29L8.5 15.77L8.38 15.83C8.1 15.94 7.77 15.92 7.5 15.77L1.42 12.29C1.11 12.11 0.92 11.78 0.92 11.42V4.48C0.92 4.13 1.11 3.79 1.42 3.62L7.5 0.13C7.81 -0.04 8.19 -0.04 8.5 0.13L14.58 3.62C14.89 3.79 15.08 4.13 15.08 4.48V11.42Z\" fill=\"currentColor\"/><path d=\"M7.12 11.75V6.06L5.74 6.44L5.79 5.25L7.37 4.16H8.84V11.75L7.98 12.27L7.12 11.75Z\" fill=\"currentColor\"/></g><defs><clipPath id=\"genie-one-clip0_2042_717\"><rect width=\"16\" height=\"16\" fill=\"currentColor\" fill-opacity=\"0.62\"/></clipPath></defs></g>",
-  "Unity Ontology": "<g transform=\"translate(2 2) scale(0.0859)\"><path d=\"M209.38 409.06C192.06 409.06 178.02 426.49 178.02 448H323.5C323.5 426.49 309.46 409.06 292.14 409.06H209.38Z\" fill=\"currentColor\"/><path d=\"M459.81 206.81C428.86 256.53 382.4 324.95 361.65 342.5C340.91 360.06 310.14 391.7 238.82 391.7C188.86 391.7 145.88 359.61 126.81 313.6C126.81 313.65 126.81 313.7 126.81 313.76C124.11 307.04 117.54 302.3 109.85 302.3C99.76 302.3 91.58 310.48 91.58 320.58C91.58 322.94 92.03 325.11 92.85 327.05C97.24 337.39 108.92 337.83 108.92 370.1C108.92 366.34 108.92 374.79 108.92 370.1C78.58 370.1 53.98 345.5 53.98 315.16C53.98 284.81 78.58 260.22 108.92 260.22H116.29V260.21H203.56C210.08 260.21 216.34 262.97 220.41 268.06C227.55 276.98 233.02 285.28 237.05 292.13C240.78 298.48 251.97 298.54 255.67 292.17C259.56 285.46 264.74 277.34 271.31 268.62C275.38 263.2 281.86 260.21 288.64 260.21H321.09C368.51 260.21 394.51 237.47 407.78 221.09C414.65 212.61 424.4 206.81 435.31 206.81H459.81Z\" fill=\"currentColor\" fill-opacity=\"0.62\"/><path d=\"M243.04 64C261.9 64 277.19 79.29 277.19 98.14C277.19 102.02 276.54 105.75 275.35 109.22L312.53 130.38C314.91 127.7 317.75 125.35 321.03 123.45C337.36 114.03 358.24 119.62 367.67 135.95C377.1 152.28 371.5 173.17 355.17 182.6C338.84 192.02 317.96 186.43 308.53 170.1C303.58 161.52 302.77 151.7 305.48 142.93L267.9 121.55C263.2 126.54 257 130.12 250.03 131.57V166.56C255.64 167.27 261.2 169.09 266.41 172.09C287.43 184.23 294.63 211.12 282.5 232.14C270.36 253.16 243.48 260.37 222.45 248.23C203.77 237.44 196 215.01 203.02 195.4L158.61 169.65C151.62 175.38 141.54 176.5 133.26 171.72C122.57 165.55 118.9 151.88 125.08 141.19C131.25 130.5 144.92 126.83 155.61 133.01C164.34 138.04 168.38 148.08 166.21 157.41L210.01 182.81C216.58 174.53 225.74 169.12 235.63 167.1V131.48C220.34 128.09 208.9 114.46 208.9 98.14C208.9 79.29 224.19 64 243.04 64Z\" fill=\"currentColor\"/></g>",
+  "Genie Ontology": "<g transform=\"translate(2 2) scale(0.0859)\"><path d=\"M209.38 409.06C192.06 409.06 178.02 426.49 178.02 448H323.5C323.5 426.49 309.46 409.06 292.14 409.06H209.38Z\" fill=\"currentColor\"/><path d=\"M459.81 206.81C428.86 256.53 382.4 324.95 361.65 342.5C340.91 360.06 310.14 391.7 238.82 391.7C188.86 391.7 145.88 359.61 126.81 313.6C126.81 313.65 126.81 313.7 126.81 313.76C124.11 307.04 117.54 302.3 109.85 302.3C99.76 302.3 91.58 310.48 91.58 320.58C91.58 322.94 92.03 325.11 92.85 327.05C97.24 337.39 108.92 337.83 108.92 370.1C108.92 366.34 108.92 374.79 108.92 370.1C78.58 370.1 53.98 345.5 53.98 315.16C53.98 284.81 78.58 260.22 108.92 260.22H116.29V260.21H203.56C210.08 260.21 216.34 262.97 220.41 268.06C227.55 276.98 233.02 285.28 237.05 292.13C240.78 298.48 251.97 298.54 255.67 292.17C259.56 285.46 264.74 277.34 271.31 268.62C275.38 263.2 281.86 260.21 288.64 260.21H321.09C368.51 260.21 394.51 237.47 407.78 221.09C414.65 212.61 424.4 206.81 435.31 206.81H459.81Z\" fill=\"currentColor\" fill-opacity=\"0.62\"/><path d=\"M243.04 64C261.9 64 277.19 79.29 277.19 98.14C277.19 102.02 276.54 105.75 275.35 109.22L312.53 130.38C314.91 127.7 317.75 125.35 321.03 123.45C337.36 114.03 358.24 119.62 367.67 135.95C377.1 152.28 371.5 173.17 355.17 182.6C338.84 192.02 317.96 186.43 308.53 170.1C303.58 161.52 302.77 151.7 305.48 142.93L267.9 121.55C263.2 126.54 257 130.12 250.03 131.57V166.56C255.64 167.27 261.2 169.09 266.41 172.09C287.43 184.23 294.63 211.12 282.5 232.14C270.36 253.16 243.48 260.37 222.45 248.23C203.77 237.44 196 215.01 203.02 195.4L158.61 169.65C151.62 175.38 141.54 176.5 133.26 171.72C122.57 165.55 118.9 151.88 125.08 141.19C131.25 130.5 144.92 126.83 155.61 133.01C164.34 138.04 168.38 148.08 166.21 157.41L210.01 182.81C216.58 174.53 225.74 169.12 235.63 167.1V131.48C220.34 128.09 208.9 114.46 208.9 98.14C208.9 79.29 224.19 64 243.04 64Z\" fill=\"currentColor\"/></g>",
   "LTAP": "<g transform=\"translate(2 2) scale(0.0859)\"><path d=\"M64.26 448L64.26 320.58L98.14 338.83C136.47 359.48 182.81 359.48 221.14 338.83L256.13 319.99L320.06 285.23C340.31 274.15 364.92 274.15 385.17 285.23L448 319.61L448 447.78L64.26 448ZM414.58 352.95L371.84 329.92C359.23 323.13 343.59 323.13 330.99 329.92L288.24 352.95L288.24 404.21L328.75 382.05C342.7 374.41 360.12 374.41 374.07 382.05L414.58 404.21L414.58 352.95Z\" fill=\"currentColor\" fill-opacity=\"0.62\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M448 267.5L414.11 249.25C375.78 228.6 329.44 228.6 291.11 249.25L256.13 268.09L192.2 302.85C171.95 313.93 147.34 313.93 127.09 302.85L64.26 268.47L64.26 159.85C64.26 155.74 66.39 151.93 69.9 149.73L255.26 34.04L442.31 149.75C445.85 151.94 448 155.77 448 159.89L448 267.5ZM227.6 194.06L187.09 216.23C173.14 223.86 155.72 223.86 141.77 216.23L101.26 194.07L101.26 245.33L144.01 268.36C156.61 275.15 172.25 275.15 184.85 268.36L227.6 245.33V194.06Z\" fill=\"currentColor\"/></g>",
   "Lakebase": "<g transform=\"translate(2 2) scale(1)\"><path d=\"M21.99 26.17C19.54 25.34 16.73 24.86 13.73 24.86C10.73 24.86 7.93 25.34 5.47 26.17V17.66H38.5V26.17C36.05 26.97 33.24 27.42 30.24 27.42C27.25 27.42 24.44 26.97 21.99 26.17Z\" fill=\"currentColor\" fill-opacity=\"0.62\"/><path d=\"M13.77 28.48C16.57 28.48 19.2 28.86 21.53 29.53L22.45 29.81C24.78 30.48 27.41 30.86 30.21 30.86C33.19 30.86 35.98 30.43 38.42 29.67H38.5V38.49H5.47V29.67H5.55C7.99 28.91 10.79 28.48 13.77 28.48Z\" fill=\"currentColor\"/><rect x=\"5.47\" y=\"5.5\" width=\"33.03\" height=\"8.82\" fill=\"currentColor\" fill-opacity=\"0.62\"/></g>",
   "Lakeflow": "<g transform=\"translate(2 2) scale(0.7097)\"><path d=\"M33.77 40.39H54.25V54.25H30.61L22.29 40.39H7.75V26.53L25.45 26.53L33.77 40.39Z\" fill=\"currentColor\"/><path d=\"M39.71 21.61L54.25 21.61V35.47L36.55 35.47L28.23 21.61L7.75 21.61V7.75L31.39 7.75L39.71 21.61Z\" fill=\"currentColor\" fill-opacity=\"0.62\"/></g>",
@@ -3436,7 +3453,7 @@ const ARCH = {
         { n:"Apps", s:"Custom Apps", ic:"apps", st:"GA",
           long:"Build and host interactive data and AI applications next to governed data. DAIS 2026 introduced App Spaces for enterprise app governance and Serverless Micro Apps for lightweight, scale-to-zero deployment. Horizontal scaling runs one app across several instances behind a single URL, so a restart never takes it offline and deployments roll out with no downtime.",
           caps2:["App Spaces","Serverless Micro Apps","Horizontal scaling"], rel:["Lakebase","Genie App Builder"] },
-        { n:"Lakewatch", s:"Agentic Security", ic:"watch", st:"Beta",
+        { n:"Lakewatch", s:"Agentic Security", ic:"watch", st:"Private Preview",
           long:"Agentic SIEM on the security lakehouse: ingests high-volume security telemetry, triages alerts autonomously and drives SOC investigation, keeping the telemetry in your own object storage rather than a vendor-held index.",
           caps2:["Agentic SIEM","Detection-as-code","AI SOC"], rel:["Lakeflow","Unity Catalog"] },
         { n:"CustomerLake", s:"Agentic Marketing", ic:"custlake", st:"Private Preview",
@@ -3460,7 +3477,7 @@ const ARCH = {
               long:"Turn any Genie One conversation into a reusable, shareable agent. The evolution of Genie Spaces into curated, domain-scoped agents that reason over governed tables and, in Agent mode, over files in Unity Catalog volumes and external tools connected through MCP. The low-code replacement for Knowledge Assistant and Supervisor Agent.",
               caps:["From Genie Spaces","Files in volumes","MCP connectors","Takes action"], rel:["Unity Ontology","Agent Bricks"] },
             { n:"Genie Code", tag:"CODE", ic:"code", st:"GA",
-              desc:"Automate building and maintaining data infrastructure", subs:[{ n:"Genie ZeroOps", label:"ZeroOps" },{ n:"Genie App Builder", label:"App Builder" },{ n:"Genie Migrate", label:"Migrate" }],
+              desc:"Automate building and maintaining data infrastructure", subs:[{ n:"Genie ZeroOps", label:"ZeroOps", st:"Beta" },{ n:"Genie App Builder", label:"App Builder" },{ n:"Genie Migrate", label:"Migrate", st:"GA" }],
               long:"AI coding agent built for data engineering and ML workflows, trained on Databricks platform context. A Genie Code for ML variant integrates with MLflow, Model Serving and Unity Catalog. Genie Migrate, built on Genie Code, converts SQL from T-SQL, Snowflake, Redshift, Oracle, BigQuery and Teradata into Databricks SQL queries or notebooks.",
               caps:["Data engineering","Genie Code for ML","Genie Migrate"], rel:["Lakeflow","Genie"] },
           ]},
@@ -3580,12 +3597,12 @@ const ARCH = {
         { n:"Audio & Speech", ic:"audio", long:"Call recordings, voice notes and meeting audio transcribed and indexed for retrieval.", what:"Call recordings, voice notes and meeting audio transcribed and indexed so speech becomes searchable, analyzable text.", users:"Contact-center, compliance and customer-experience analytics teams.", dataOut:{ batch:{ types:["unstructured"], vol:"1000s of hours of audio", interval:"After each call / session" } } },
         { n:"Other Binary Files", ic:"file", long:"Any other binary payload the business keeps: archives, logs, CAD and design files, firmware dumps, scientific and proprietary formats. Landed as Unity Catalog volumes so the files carry the same permissions, lineage and audit as tables, and are parsed on demand.", what:"Any other binary payload the business keeps (archives, CAD and design files, firmware dumps, scientific and proprietary formats), landed as Unity Catalog volumes and parsed on demand.", users:"Engineering, R&D and specialist domain teams.", dataOut:{ batch:{ types:["unstructured"], vol:"varies by payload", interval:"On ingest" } } },
       ]},
-      { box:"Streaming & IoT", ic:"stream", tiles:[
+      { box:"Streaming & IoT", ic:"stream", simple:3, tiles:[
         { n:"Event Streams", ic:"stream", long:"Kafka, Event Hubs, Kinesis and Pub/Sub topics consumed by Lakeflow streaming pipelines.", what:"Kafka, Event Hubs, Kinesis and Pub/Sub topics consumed directly by Lakeflow streaming pipelines for real-time processing.", users:"Streaming-platform and real-time analytics teams.", dataOut:{ stream:{ types:["semi-structured"], vol:"1000s-100k events/sec", interval:"Continuous" } } },
         { n:"Device & Sensor Data", core:true, ic:"iot", long:"Machine, vehicle and sensor telemetry arriving through an IoT gateway or pushed directly with Zerobus.", what:"Machine, vehicle and sensor telemetry arriving through an IoT gateway or pushed straight to the lakehouse with Zerobus.", users:"IoT, manufacturing and connected-product teams.", dataOut:{ stream:{ types:["semi-structured"], vol:"high-frequency sensor readings", interval:"Continuous (sub-second to seconds)" } } },
         { n:"Change Data Capture", ic:"cdc", long:"Row-level change streams from operational databases, applied continuously to lakehouse tables.", what:"Row-level insert/update/delete streams from operational databases, applied continuously so lakehouse tables track the source.", users:"Data-engineering teams keeping the lakehouse in sync with production.", dataOut:{ stream:{ types:["structured"], vol:"100s-1000s of changes/sec", interval:"Continuous" } } },
       ]},
-      { box:"External & Partner", ic:"partner", tiles:[
+      { box:"External & Partner", ic:"partner", simple:3, tiles:[
         { n:"Market & Reference Data", ic:"market", long:"Pricing, benchmark and reference feeds from external providers.", what:"Pricing, benchmark and reference feeds bought from external data providers to enrich internal analytics.", users:"Trading, risk, finance and analytics teams.", dataOut:{ batch:{ types:["structured"], vol:"MBs-GBs/day", interval:"Scheduled (intraday to daily)" } } },
         { n:"Partner Feeds", core:true, ic:"partner", long:"Partner and supplier data received over Delta Sharing or OpenSharing.", what:"Partner and supplier datasets received over Delta Sharing or OpenSharing, with no copy for Delta recipients.", users:"Supply-chain, partnerships and B2B analytics teams.", dataOut:{ batch:{ types:["structured", "semi-structured"], vol:"varies by partner", interval:"Shared / scheduled" } } },
         { n:"Public & Open Data", ic:"globe", long:"Open government, geospatial and demographic datasets.", what:"Open government, geospatial and demographic datasets blended with internal data for context.", users:"Data-science, policy and market-analytics teams.", dataOut:{ batch:{ types:["structured", "semi-structured"], vol:"MBs-GBs per dataset", interval:"Periodic refresh" } } },
@@ -3611,7 +3628,7 @@ const ARCH = {
        Databricks product. The Databricks ingest tools sit inside the arm above. */
     ing: { id:"ing", name:"External Ingestion", groups:[
       { box:"Cloud ETL", ic:"etl", from:"ingest", tiles:[] },
-      { box:"3rd Party", ic:"zplug", simple:2, tiles:[
+      { box:"3rd Party", ic:"zplug", simple:3, tiles:[
         { n:"Managed ELT", ic:"etl", long:"Third-party managed connectors (Fivetran, Airbyte and similar) landing SaaS and database sources into the lakehouse, used where a source is not yet covered by Lakeflow Connect.", what:"Third-party managed connectors (Fivetran, Airbyte and similar) that land SaaS and database sources into the lakehouse where a source is not yet covered by Lakeflow Connect.", users:"Data engineers and analytics teams onboarding long-tail SaaS and database sources.", dataOut:{ batch:{ types:["structured","semi-structured"], vol:"GBs/day of connector syncs", interval:"Scheduled syncs (15 min to daily)" } } },
         { n:"Custom ETL Tool", ic:"etl", long:"Incumbent ETL estates (Informatica, Talend, DataStage and similar) that keep writing to the lakehouse during a migration, typically assessed and converted with Lakebridge or Genie Migrate.", what:"Incumbent ETL estates (Informatica, Talend, DataStage and similar) that keep writing to the lakehouse during a migration, typically assessed and converted with Lakebridge or Genie Migrate.", users:"Migration and platform teams retiring legacy ETL.", dataOut:{ batch:{ types:["structured"], vol:"existing pipeline outputs", interval:"Existing job schedules during migration" } } },
         { n:"Streaming Brokers", ic:"stream", conn:"kafka", long:"Kafka, Confluent, MSK and equivalent brokers already in place, consumed by Lakeflow streaming pipelines or replaced by Zerobus for new producers.", what:"Kafka, Confluent, MSK and equivalent brokers already in place, consumed by Lakeflow streaming pipelines or replaced by Zerobus for new producers.", users:"Streaming and platform engineers.", dataOut:{ stream:{ types:["semi-structured"], vol:"event streams", interval:"Continuous" } } },
@@ -3799,7 +3816,7 @@ const ARCH = {
          top band, where Genie Agents now lead: an app is another client of the
          platform, arriving and leaving through the same governed door. An
          industry view specialises these four. */
-      { box:"Databricks Apps", ic:"apps", tiles:[
+      { box:"Databricks Apps", ic:"apps", simple:2, tiles:[
 {"n":"Store Command Centre","s":"Retail","ic":"gauge","long":"Traffic, conversion and labor against plan on Databricks Apps over Lakebase."},
 {"n":"NOC War Room","s":"Telecommunication","ic":"gauge","long":"Live alarms, subscriber impact and restoration progress on Databricks Apps over Lakebase."},
 {"n":"Claims Command Center","s":"Insurance","ic":"gauge","long":"The screen the claims desk runs the day from: severity, fraud and subrogation scores on every open claim, next-best-action and reserve guidance, on Databricks Apps over Lakebase."},
@@ -3807,7 +3824,7 @@ const ARCH = {
 ]},
       /* Certified AI/BI dashboards the business reads, built on governed Metric
          Views rather than a private query. An industry view specialises these. */
-      { box:"AI/BI Dashboards", ic:"aibi", tiles:[
+      { box:"AI/BI Dashboards", ic:"aibi", simple:2, tiles:[
 {"n":"Comp Sales & Margin","s":"Retail","ic":"aibi","long":"Comparable sales, gross margin after markdowns and category performance on certified Metric Views.","kpis":["Comparable sales","Gross margin","Markdown rate","Sell-through","Basket size"],"teams":["Merchant Leadership","Merchandising","Planning & Allocation"]},
 {"n":"Network Performance","s":"Telecommunication","ic":"aibi","long":"Cell and transport KPIs, alarms and restoration times on certified views.","kpis":["Dropped-call rate","Alarm-to-restoration","Cell availability","Transport utilisation","Outage impact"],"teams":["Network Operations","CEO & CTO Office","Data Engineers"]},
 {"n":"Plant OEE & Downtime","s":"Manufacturing","ic":"aibi","long":"Line and shift OEE, downtime pareto and throughput on certified Metric Views.","kpis":["OEE","Availability","Performance","Quality rate","Downtime by reason"],"teams":["Plant Leadership","Production & Scheduling","Continuous Improvement"]},
@@ -3820,7 +3837,7 @@ const ARCH = {
          say one thing: what the platform is used for. Last group on the rail, in
          this board and in every industry board, so the rail reads the same way
          whichever industry is selected. */
-      { box:"Agent Harnesses", ic:"agents", tiles:[
+      { box:"Agent Harnesses", ic:"agents", simple:4, tiles:[
         { n:"Omnigent OSS", s:"Databricks, open source", ic:"omni",
           long:"Open-source meta-harness that sits above existing agent frameworks (LangGraph, CrewAI and others), enabling agent composition, collaboration and centralised governance from one interface.",
           caps:["Build","Deploy","Optimize","Govern"], rel:["Agent Bricks","Unity Gateway"] },
@@ -4225,6 +4242,7 @@ async function applyIndustry(id, remember){
      that no longer exists and is captioned for the previous industry. */
   refreshDrawer();
   fitBoard();
+  motionWake();
   if(remember) playIntro("short");
 }
 
@@ -5172,7 +5190,7 @@ function renderTop(target){
 
 /* ---------- full build ---------- */
 const CUSTOM_LS = "dbxarch.dais2026.custom";
-const SCHEMA = 61;  /* bump whenever the shape OR the baked-in content of a persisted branch changes */
+const SCHEMA = 62;  /* bump whenever the shape OR the baked-in content of a persisted branch changes */
 /* Keys inside a provider dataset that hold tile arrays. Every surface that shows
    provider-specific content reads from this list, so adding a surface later means
    adding one key here rather than hunting for loops. */
@@ -7191,9 +7209,10 @@ function wordRoom(b, k){
   const p = b.parentElement;
   if(!p || !/flex$/.test(getComputedStyle(p).display) || /^(absolute|fixed)$/.test(getComputedStyle(b).position)) return Infinity;
   const cs = getComputedStyle(p), pr = p.getBoundingClientRect(), br = b.getBoundingClientRect();
+  const padL = parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), padR = parseFloat(cs.paddingRight) + parseFloat(cs.borderRightWidth);
   return getComputedStyle(b).direction === "rtl"
-    ? (br.right - pr.left) / k - parseFloat(cs.paddingLeft) - parseFloat(cs.borderLeftWidth)
-    : (pr.right - br.left) / k - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
+    ? (Math.min(br.right, pr.right - padR * k) - pr.left) / k - padL
+    : (pr.right - Math.max(br.left, pr.left + padL * k)) / k - padR;
 }
 function besideText(b, k){
   const cs = getComputedStyle(b);
@@ -9339,7 +9358,7 @@ function exportType(kind, on){
   b.style.removeProperty("--deck-chip");
   for(let i = 0, px = 0; ; i++){
     fitBoard();
-    if(!on || i === 6) break;
+    if(!on || i === 10) break;
     const next = DECK_CHIP_PT / EXPORT_PT[kind](board.offsetWidth, board.offsetHeight);
     if(Math.abs(next - px) < 0.005) break;
     b.style.setProperty("--deck-chip", (px = next) + "px");
@@ -12458,7 +12477,9 @@ function balanceHalves(){
     .getPropertyValue("--headgap")) || 0;
   /* the head sits above the upper block and inside the same outline, so it
      counts towards that half's height and not towards the lower one's */
+  [top, low].forEach(el=> el.style.alignSelf = "start");
   padToTaller(top, low, head.offsetHeight + gap);
+  [top, low].forEach(el=> el.style.alignSelf = "");
 }
 function balanceBands(){
   const top = document.getElementById("topband"), bot = document.getElementById("cloud");
@@ -12683,28 +12704,17 @@ window.addEventListener("resize", scheduleFit);
 new ResizeObserver(scheduleFit).observe(document.querySelector(".board"));
 
 const MOTION_REST_MS = 5000;
-(function motionRest(){
+const motionWake = (function(){
   const body = document.body;
-  let last = 0, timer = 0;
-  function rest(){
-    const left = MOTION_REST_MS - (performance.now() - last);
-    if(left > 0){ timer = setTimeout(rest, left); return; }
-    timer = 0;
-    body.classList.add("motion-rest");
-  }
+  let timer = 0;
+  function rest(){ clearTimeout(timer); timer = 0; body.classList.add("motion-rest"); }
   function wake(){
-    last = performance.now();
     if(body.classList.contains("motion-rest")){ body.classList.remove("motion-rest"); syncFlows(); }
-    if(!timer) timer = setTimeout(rest, MOTION_REST_MS);
+    clearTimeout(timer); timer = setTimeout(rest, MOTION_REST_MS);
   }
-  ["pointermove", "pointerdown", "keydown", "wheel"].forEach(t=>
-    window.addEventListener(t, wake, { capture:true, passive:true }));
-  document.addEventListener("visibilitychange", ()=>{
-    if(!document.hidden){ wake(); return; }
-    clearTimeout(timer); timer = 0;
-    body.classList.add("motion-rest");
-  });
+  document.addEventListener("visibilitychange", ()=>{ if(document.hidden) rest(); });
   wake();
+  return wake;
 })();
 
 /* The other half of liveUrl(): a link written into an exported PDF or deck has
@@ -12794,7 +12804,7 @@ function paintBrandLogo(){
    query so no CDN edge can answer it): when its build differs from this build,
    reload once onto a cache-busting URL so the browser must pull the new HTML.
    BUILD here and app/version.json MUST be bumped together on every deploy. */
-const BUILD = "0.7.1";
+const BUILD = "0.7.2";
 async function staleReload(){
   try {
     const r = await fetch(APP_BASE + "version.json?_=" + Date.now(), { cache:"no-store" });

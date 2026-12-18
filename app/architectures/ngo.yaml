@@ -156,7 +156,7 @@ sources:
             interval: Daily + reporting cycles
   - name: Logistics & HR
     icon: stream
-    simplified: 2
+    simplified: 3
     tiles:
       - name: RITA (Logistics Cluster)
         icon: stream
@@ -480,7 +480,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Qlik / ThoughtSpot
         icon: chart
@@ -530,6 +530,7 @@ consumers:
           - logistics-cluster
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: 990 / Charity Filings
         icon: gavel
@@ -573,6 +574,7 @@ consumers:
         summary: Stock, convoy and distribution status during emergency deployments.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Fundraising Performance
         icon: aibi
@@ -628,6 +630,7 @@ consumers:
           - Security & Duty of Care
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

@@ -98,6 +98,7 @@ sources:
             interval: Per valuation cycle
   - name: Construction & Dev
     icon: sheet
+    simplified: 2
     tiles:
       - name: Procore Project Mgmt
         icon: sheet
@@ -146,6 +147,7 @@ sources:
             interval: Daily market feed
   - name: Operations & IoT
     icon: iot
+    simplified: 3
     tiles:
       - name: Honeywell Forge BMS
         icon: iot
@@ -210,6 +212,7 @@ sources:
             interval: Query-time federation
   - name: Data Formats
     icon: zbraces
+    simplified: 2
     tiles:
       - name: 'RESO Data Dictionary'
         icon: zbraces
@@ -461,6 +464,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
+    simplified: 2
     tiles:
       - name: Tableau / Qlik / ThoughtSpot
         icon: chart
@@ -492,6 +496,7 @@ consumers:
           - servicechannel
   - name: Investors & Tenants
     icon: partner
+    simplified: 3
     tiles:
       - name: Investor Portal API
         icon: share
@@ -533,6 +538,7 @@ consumers:
         summary: Investors, lenders and partners reading live tables with no copy.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Portfolio Command
         icon: gauge
@@ -607,7 +613,6 @@ consumers:
           - ESG & Sustainability
   - name: Agent Harnesses
     icon: agents
-    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

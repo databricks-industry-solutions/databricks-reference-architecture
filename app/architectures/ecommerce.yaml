@@ -260,7 +260,7 @@ sources:
             interval: Queried on demand (federated)
   - name: Data Formats
     icon: zbraces
-    simplified: 2
+    simplified: 3
     tiles:
       - name: 'UBL'
         icon: zbraces
@@ -509,7 +509,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Looker
         icon: chart
@@ -599,6 +599,7 @@ consumers:
         summary: CSAT, returns and repeat rate by cohort and segment.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Growth & Conversion
         icon: aibi
@@ -654,6 +655,7 @@ consumers:
           - CEO & Growth CFO
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

@@ -187,6 +187,7 @@ sources:
             interval: Nightly batch
   - name: Satellite & Ground
     icon: stream
+    simplified: 2
     tiles:
       - name: Kratos OpenSpace
         icon: stream
@@ -246,6 +247,7 @@ sources:
             interval: Continuous ground-segment state
   - name: MRO & Reliability
     icon: orch
+    simplified: 2
     tiles:
       - name: IFS Maintenix
         icon: orch
@@ -342,6 +344,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Ground Station Feeds
         icon: stream
@@ -551,6 +554,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
+    simplified: 2
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -596,6 +600,7 @@ consumers:
           - maintenix
   - name: Mission & Ground
     icon: stream
+    simplified: 2
     tiles:
       - name: Commanding Writeback
         icon: stream
@@ -700,6 +705,7 @@ consumers:
           - Supply chain
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

@@ -54,7 +54,7 @@ sources:
             interval: Nightly batch + intraday deltas
   - name: CRS & Distribution
     icon: market
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Amadeus iHotelier
         icon: globe
@@ -100,7 +100,7 @@ sources:
             interval: Continuous (ARI + bookings)
   - name: Revenue Management
     icon: chart
-    simplified: 2
+    simplified: 3
     tiles:
       - name: IDeaS G3 RMS
         icon: market
@@ -147,7 +147,7 @@ sources:
             interval: Multiple shops daily
   - name: Guest & Loyalty
     icon: custlake
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Salesforce Loyalty
         icon: custlake
@@ -503,7 +503,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -593,6 +593,7 @@ consumers:
         summary: Group pickup, catering revenue and wash risk before the cutoff date.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: RevPAR & Occupancy
         icon: aibi

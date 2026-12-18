@@ -3,6 +3,7 @@ description: 'Midstream pipeline and storage operators: pipeline integrity and i
 sources:
   - name: Pipeline SCADA & DataOps
     icon: iot
+    simplified: 3
     tiles:
       - name: AVEVA PI System
         icon: iot
@@ -69,6 +70,7 @@ sources:
             interval: Continuous threat telemetry
   - name: Commercial & Scheduling
     icon: market
+    simplified: 2
     tiles:
       - name: Quorum PGAS
         icon: erp
@@ -493,6 +495,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
+    simplified: 2
     tiles:
       - name: Tableau / Qlik / ThoughtSpot
         icon: chart
@@ -524,6 +527,7 @@ consumers:
           - quorum-pgas
   - name: Customers & Partners
     icon: partner
+    simplified: 3
     tiles:
       - name: Shipper Portal
         icon: api

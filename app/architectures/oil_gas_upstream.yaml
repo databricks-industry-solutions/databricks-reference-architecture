@@ -3,6 +3,7 @@ description: 'Exploration and production operators: subsurface and seismic inter
 sources:
   - name: Well & Field SCADA
     icon: iot
+    simplified: 3
     tiles:
       - name: AVEVA PI System
         icon: iot
@@ -54,6 +55,7 @@ sources:
             interval: Continuous (near real-time)
   - name: Subsurface & Geoscience
     icon: globe
+    simplified: 2
     tiles:
       - name: SLB Petrel
         icon: network
@@ -485,6 +487,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
+    simplified: 2
     tiles:
       - name: Tableau / Qlik / ThoughtSpot
         icon: chart
@@ -516,6 +519,7 @@ consumers:
           - sap-ariba
   - name: Customers & Partners
     icon: partner
+    simplified: 2
     tiles:
       - name: JV Partner Sharing
         icon: share
@@ -556,6 +560,7 @@ consumers:
         summary: JV partners, regulators and marketers reading live tables with no copy.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Production Control
         icon: gauge
@@ -575,6 +580,7 @@ consumers:
         summary: Flare, leak and permit exceedances before inspections and board review.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Production & Reliability
         icon: aibi
@@ -630,6 +636,7 @@ consumers:
           - Process Safety
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

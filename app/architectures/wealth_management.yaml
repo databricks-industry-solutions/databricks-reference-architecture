@@ -256,7 +256,7 @@ sources:
             interval: Daily research updates
   - name: Onboarding & Compliance
     icon: gavel
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Fenergo Onboarding
         icon: identity
@@ -347,7 +347,7 @@ sources:
             interval: Queried on demand (federated)
   - name: Data Formats
     icon: zbraces
-    simplified: 2
+    simplified: 4
     tiles:
       - name: 'ISO 20022'
         icon: zbraces
@@ -432,6 +432,7 @@ cloud_integrations:
 pipelines:
   - name: Business
     icon: zbrief
+    simplified: 4
     tiles:
       - name: Wealth Leadership
         mark: Genie One
@@ -575,7 +576,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -588,6 +589,7 @@ consumers:
         summary: Notebooks, VS Code and JetBrains against governed data and Genie Code.
   - name: Client & Partner Sharing
     icon: share
+    simplified: 2
     tiles:
       - name: Custodian Sharing
         icon: share
@@ -633,6 +635,7 @@ consumers:
         summary: Custodians, sub-advisors and partners reading governed shared tables without separately maintained publisher extracts.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Advisor Desktop
         icon: apps
@@ -652,6 +655,7 @@ consumers:
         summary: Digital account opening, funding and KYC in one flow, with signature, screening and custodial account creation orchestrated over governed writes.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: AUM & Net Flows
         icon: aibi
@@ -707,6 +711,7 @@ consumers:
           - Supervision
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

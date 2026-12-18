@@ -162,6 +162,7 @@ sources:
             interval: Route cycle (daily/monthly)
   - name: GIS & Assets
     icon: db
+    simplified: 3
     tiles:
       - name: Esri ArcGIS Utility
         icon: globe
@@ -209,6 +210,7 @@ sources:
             interval: Continuous work orders + daily batch
   - name: Lab & Quality
     icon: gavel
+    simplified: 2
     tiles:
       - name: Hach WIMS
         icon: gavel
@@ -288,6 +290,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: EPA SDWIS Feed
         icon: gavel
@@ -555,6 +558,7 @@ consumers:
           - itron
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: SDWIS Compliance
         icon: gavel
@@ -578,6 +582,7 @@ consumers:
         summary: Regional agencies reading live flow via Delta Sharing.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Network Control Center
         icon: gauge

@@ -146,6 +146,7 @@ sources:
             interval: Continuous (seconds)
   - name: Fare & Ridership
     icon: market
+    simplified: 2
     tiles:
       - name: Cubic AFC
         icon: market
@@ -201,6 +202,7 @@ sources:
             interval: Daily reconciliation batch
   - name: Scheduling & Sensors
     icon: sheet
+    simplified: 2
     tiles:
       - name: GIRO HASTUS
         icon: sheet
@@ -320,6 +322,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Mobile Ticketing
         icon: api
@@ -580,6 +583,7 @@ consumers:
         summary: Roster changes, standby calls and inspection tasks pushed to the devices crew and field teams actually carry.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: Safety Submissions
         icon: gavel
@@ -601,6 +605,7 @@ consumers:
         summary: Lessors, maintenance partners and infrastructure owners reading live tables with no copy and no egress duplication.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Dispatch Cockpit
         icon: gauge
@@ -620,6 +625,7 @@ consumers:
         summary: Signaling, PTC and incident events surfaced with precursor scoring, and the regulatory submissions produced from the same governed tables the railroad runs on.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: On-Time Performance
         icon: aibi

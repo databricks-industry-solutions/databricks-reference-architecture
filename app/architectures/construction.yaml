@@ -57,7 +57,7 @@ sources:
             interval: Weekly + progress-update batch
   - name: ERP & Job Cost
     icon: erp
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Trimble Viewpoint Vista
         icon: erp
@@ -206,6 +206,7 @@ sources:
             interval: Per site walk (daily/weekly)
   - name: Safety & Quality
     icon: gavel
+    simplified: 2
     tiles:
       - name: ISNetworld
         icon: gavel
@@ -284,6 +285,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Dodge Construction Network
         icon: market
@@ -512,6 +514,7 @@ consumers:
         summary: Estimating notebooks on historical cost data.
   - name: Owners & Subs
     icon: partner
+    simplified: 3
     tiles:
       - name: Owner Portal
         icon: api
@@ -649,6 +652,7 @@ consumers:
           - Preconstruction Lead
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

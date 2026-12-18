@@ -52,10 +52,20 @@
    "azure": "GA",
    "gcp": "GA"
   },
+  "Genie Migrate": {
+   "aws": "GA",
+   "azure": "GA",
+   "gcp": "GA"
+  },
   "Genie One": {
    "aws": "GA",
    "azure": "GA",
    "gcp": "GA"
+  },
+  "Genie ZeroOps": {
+   "aws": "Beta",
+   "azure": "Beta",
+   "gcp": "Beta"
   },
   "LTAP": {
    "aws": "Beta",

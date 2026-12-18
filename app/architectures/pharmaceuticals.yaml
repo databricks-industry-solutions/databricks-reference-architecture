@@ -3,6 +3,7 @@ description: 'Drug discovery through commercial: clinical trials, GxP manufactur
 sources:
   - name: Discovery & R&D
     icon: notebook
+    simplified: 2
     tiles:
       - name: Benchling R&D Cloud
         icon: notebook
@@ -605,6 +606,7 @@ consumers:
           - mastercontrol
   - name: Partners & CMO
     icon: partner
+    simplified: 3
     tiles:
       - name: CMO Batch Exchange
         icon: share
@@ -622,6 +624,7 @@ consumers:
           - gs1-epcis
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: FDA / EMA Submissions
         icon: gavel
@@ -643,6 +646,7 @@ consumers:
         summary: CROs, CMOs and regulators reading live tables with no copy.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Trial Command Centre
         icon: people
@@ -662,6 +666,7 @@ consumers:
         summary: Deviation trends and CAPA aging before regulatory inspections.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Trial Enrollment
         icon: aibi

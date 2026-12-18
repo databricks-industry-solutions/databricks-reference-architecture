@@ -3,6 +3,7 @@ description: 'Staffing firms and HR service providers: candidate sourcing, place
 sources:
   - name: ATS & Recruiting
     icon: erp
+    simplified: 2
     tiles:
       - name: Bullhorn ATS/CRM
         icon: erp
@@ -54,6 +55,7 @@ sources:
             interval: Hourly / nightly sync
   - name: VMS & Contingent
     icon: market
+    simplified: 2
     tiles:
       - name: Beeline VMS
         icon: market
@@ -504,7 +506,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -572,6 +574,7 @@ consumers:
         summary: Clients reading live fill and spend metrics via Delta Sharing.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Recruiter Workbench
         icon: people
@@ -591,6 +594,7 @@ consumers:
         summary: Licence, background and I-9 status by placement with renewal workflows.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Fill & Time-to-Fill
         icon: aibi
@@ -646,6 +650,7 @@ consumers:
           - Audit & Reporting
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

@@ -185,6 +185,7 @@ sources:
             interval: Daily refresh + on-demand
   - name: Venue Telemetry & Ops
     icon: gauge
+    simplified: 2
     tiles:
       - name: Gateway & Matching Logs
         icon: gauge
@@ -342,6 +343,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Multicast Feed Bus
         icon: stream
@@ -552,7 +554,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -591,6 +593,7 @@ consumers:
         summary: Fee-tier and rebate decisions published back to the billing and dissemination systems that apply them.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: CAT / MiFID Reports
         icon: gavel
@@ -689,6 +692,7 @@ consumers:
           - Market integrity
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

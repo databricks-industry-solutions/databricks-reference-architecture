@@ -3,7 +3,7 @@ description: 'For wholesale distributors: demand and inventory planning, warehou
 sources:
   - name: ERP & Finance
     icon: erp
-    simplified: 3
+    simplified: 4
     tiles:
       - name: SAP S/4HANA
         icon: erp
@@ -548,6 +548,7 @@ consumers:
         summary: Analyst notebooks, VS Code and JetBrains against governed order and inventory data.
   - name: Customer & Supplier
     icon: partner
+    simplified: 3
     tiles:
       - name: Customer & Punchout
         icon: api
@@ -584,6 +585,7 @@ consumers:
           - vendavo
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: Trade & Tax Compliance
         icon: gavel
@@ -678,6 +680,7 @@ consumers:
           - Inside sales & e-commerce
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

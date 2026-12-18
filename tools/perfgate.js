@@ -117,14 +117,23 @@ const finiteRunning = page => page.evaluate(() => document.getAnimations()
     await sleep(300);
     const woke = await page.evaluate(() => ({ cls: document.body.classList.contains('motion-rest'),
       running: document.getAnimations().filter(a => a.playState === 'running').length }));
-    ok('pointer input wakes the motion', !woke.cls && woke.running > 0, JSON.stringify(woke));
+    ok('pointer input leaves the motion at rest', woke.cls && woke.running === 0, JSON.stringify(woke));
     const vis = await page.evaluate(() => {
       const set = h => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => h }); document.dispatchEvent(new Event('visibilitychange')); };
       set(true); const hidden = document.body.classList.contains('motion-rest');
       set(false); const shown = document.body.classList.contains('motion-rest');
       return { hidden, shown };
     });
-    ok('hidden tab rests, visible tab wakes', vis.hidden && !vis.shown, JSON.stringify(vis));
+    ok('hidden tab rests, visible tab stays at rest', vis.hidden && vis.shown, JSON.stringify(vis));
+    await page.evaluate(() => applyIndustry('banking', false));
+    await sleep(300);
+    const sw = await page.evaluate(() => ({ cls: document.body.classList.contains('motion-rest'),
+      running: document.getAnimations().filter(a => a.playState === 'running').length }));
+    ok('a board change wakes the motion', !sw.cls && sw.running > 0, JSON.stringify(sw));
+    await page.clock.fastForward(restMs + 1000);
+    const sw2 = await page.evaluate(() => ({ cls: document.body.classList.contains('motion-rest'),
+      running: document.getAnimations().filter(a => a.playState === 'running').length }));
+    ok('rests again ' + restMs / 1000 + ' s after a board change', sw2.cls && sw2.running === 0, JSON.stringify(sw2));
     errs.push(...e);
     await ctx.close();
   }

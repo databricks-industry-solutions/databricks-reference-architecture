@@ -3,7 +3,7 @@ description: 'Enterprise security operations: threat detection and correlation, 
 sources:
   - name: SIEM & Log Analytics
     icon: observ
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Splunk Enterprise
         icon: observ
@@ -78,6 +78,7 @@ sources:
             interval: Continuous
   - name: Endpoint & XDR
     icon: zshield
+    simplified: 2
     tiles:
       - name: CrowdStrike Falcon
         icon: zshield
@@ -359,6 +360,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Kafka Security Topics
         icon: eventbus
@@ -565,6 +567,7 @@ consumers:
         summary: Analyst and hunter notebooks, VS Code and JetBrains against governed telemetry and Genie Code.
   - name: Response & Orchestration
     icon: orch
+    simplified: 2
     tiles:
       - name: SOAR Playbooks
         icon: orch
@@ -625,6 +628,7 @@ consumers:
         summary: Subsidiaries, MSSPs and regulators reading live governed tables through governed sharing that reduces bespoke exports, without guaranteeing absence of recipient copies or network transfer.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: SOC Triage Console
         icon: gauge
@@ -644,6 +648,7 @@ consumers:
         summary: Vulnerabilities ranked by exploitability, asset criticality and active-threat context so remediation effort goes to the exposures an adversary would actually use.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: SOC Performance
         icon: aibi

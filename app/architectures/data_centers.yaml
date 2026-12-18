@@ -245,6 +245,7 @@ sources:
             interval: Continuous
   - name: Service & Physical Sec
     icon: gavel
+    simplified: 3
     tiles:
       - name: ServiceNow ITSM
         icon: opdb
@@ -355,6 +356,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: SNMP & Telemetry
         icon: stream
@@ -401,6 +403,7 @@ cloud_integrations:
 pipelines:
   - name: Business
     icon: zbrief
+    simplified: 4
     tiles:
       - name: Executive Team
         mark: Genie One
@@ -614,6 +617,7 @@ consumers:
         summary: Cooling-setpoint recommendations delivered as advisories to controls engineers, who apply them in the BMS rather than a model driving plant directly.
   - name: Regulatory & ESG
     icon: gavel
+    simplified: 2
     tiles:
       - name: ESG & Carbon Report
         icon: gavel
@@ -626,6 +630,7 @@ consumers:
         summary: Immutable query and access logs recording who saw what and when, supporting specified facility and tenant audit controls rather than covering every requirement.
   - name: Sharing & Products
     icon: product
+    simplified: 3
     tiles:
       - name: Data Products
         icon: product
@@ -639,6 +644,7 @@ consumers:
         summary: Partners, utilities and regulators reading live governed tables directly rather than by nightly file exchange.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Critical Ops Cockpit
         icon: gauge

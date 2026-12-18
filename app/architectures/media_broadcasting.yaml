@@ -109,6 +109,7 @@ sources:
             interval: Continuous CDC
   - name: Ad Sales & Traffic
     icon: market
+    simplified: 3
     tiles:
       - name: WideOrbit WO Traffic
         icon: market
@@ -155,6 +156,7 @@ sources:
             interval: Daily
   - name: Audience & Rights
     icon: custlake
+    simplified: 2
     tiles:
       - name: Nielsen One
         icon: chart
@@ -218,7 +220,7 @@ sources:
             interval: Queried on demand (federated)
   - name: Data Formats
     icon: zbraces
-    simplified: 2
+    simplified: 4
     tiles:
       - name: 'MXF'
         icon: zbraces
@@ -489,6 +491,7 @@ consumers:
         summary: Notebooks, VS Code and JetBrains against governed data and Genie Code.
   - name: Traffic & Playout
     icon: opdb
+    simplified: 3
     tiles:
       - name: WideOrbit Order Sync
         icon: db
@@ -525,6 +528,7 @@ consumers:
         summary: Production status and rough-cut reviews on Apps reading governed MAM metadata.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: FCC / Ofcom Filing
         icon: gavel
@@ -544,6 +548,7 @@ consumers:
         summary: Agencies, studios and platforms reading live tables with no copy and no egress duplication.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Live Ops Console
         icon: gauge

@@ -113,7 +113,7 @@ sources:
             interval: Continuous during sessions
   - name: Broadcast & OTT
     icon: partner
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Deltatre OTT Platform
         icon: api
@@ -490,6 +490,7 @@ consumers:
           - second-spectrum
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: League Revenue Share
         icon: gavel
@@ -511,6 +512,7 @@ consumers:
         summary: League partners reading live attendance via Delta Sharing.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Game-Day Command
         icon: gauge
@@ -530,6 +532,7 @@ consumers:
         summary: Player workload, injury risk and selection recommendations for coaching staff.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Attendance & Ticket Yield
         icon: aibi
