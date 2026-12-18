@@ -545,6 +545,7 @@ consumers:
           - zendesk
   - name: Partners & Schemes
     icon: partner
+    simplified: 3
     tiles:
       - name: Scheme Reporting API
         icon: api
@@ -586,6 +587,7 @@ consumers:
         summary: Sponsors, auditors and partners reading live tables with no copy.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Payments Console
         icon: gauge
@@ -660,6 +662,7 @@ consumers:
           - Head of Settlement
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

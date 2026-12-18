@@ -116,6 +116,7 @@ sources:
             interval: Planning cycles + on-demand
   - name: ERP & Order-to-Cash
     icon: erp
+    simplified: 3
     tiles:
       - name: SAP S/4HANA
         icon: erp
@@ -244,6 +245,7 @@ sources:
             interval: Per-consignment + daily
   - name: Energy & Maintenance
     icon: zplug
+    simplified: 2
     tiles:
       - name: IBM Maximo EAM
         icon: orch
@@ -541,6 +543,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
+    simplified: 3
     tiles:
       - name: Power BI / Tableau
         icon: chart
@@ -607,6 +610,7 @@ consumers:
         summary: Converters, brand owners and fiber partners reading live tables with no copy and no egress duplication.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Mill Control Tower
         icon: gauge
@@ -626,6 +630,7 @@ consumers:
         summary: Demand, machine time, trim and delivery balanced in one place, flagging the orders that will miss OTIF while there is still time to move them.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Mill OEE & Downtime
         icon: aibi
@@ -681,6 +686,7 @@ consumers:
           - Fiber sourcing
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

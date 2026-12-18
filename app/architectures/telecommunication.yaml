@@ -3,7 +3,7 @@ description: 'Mobile and fixed operators: network inventory and performance, cus
 sources:
   - name: BSS & Billing
     icon: erp
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Amdocs CES
         icon: erp
@@ -243,6 +243,7 @@ sources:
             interval: Continuous
   - name: Fraud & Assurance
     icon: gavel
+    simplified: 2
     tiles:
       - name: Subex Revenue Assurance
         icon: gavel
@@ -339,6 +340,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: GSMA TAP Roaming
         icon: stream
@@ -488,6 +490,7 @@ pipelines:
           - Churn Prediction
   - name: Technical
     icon: code
+    simplified: 3
     tiles:
       - name: Data Engineers
         mark: Lakeflow
@@ -570,6 +573,7 @@ consumers:
         summary: Network analytics notebooks against governed probe and CDR data.
   - name: Partner & Wholesale
     icon: partner
+    simplified: 3
     tiles:
       - name: Roaming Settlement API
         icon: api
@@ -641,6 +645,7 @@ consumers:
         summary: Technician capacity, parts and SLA risk for fibre and RAN maintenance.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Network Performance
         icon: aibi

@@ -185,6 +185,7 @@ sources:
             interval: Continuous (payments + notifications)
   - name: GIS & Outage Mgmt
     icon: globe
+    simplified: 3
     tiles:
       - name: Esri ArcGIS Utility
         icon: globe
@@ -266,6 +267,7 @@ sources:
             interval: Queried on demand (federated)
   - name: Data Formats
     icon: zbraces
+    simplified: 4
     tiles:
       - name: 'CIM'
         icon: zbraces
@@ -572,6 +574,7 @@ consumers:
           - oracle-ccb
   - name: Grid & Market Partners
     icon: partner
+    simplified: 2
     tiles:
       - name: ISO Market Data
         icon: market
@@ -606,6 +609,7 @@ consumers:
         summary: Municipalities, regulators and research partners accessing governed products, reducing bespoke exports with copies and transfer behavior dependent on the sharing mode.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: OMS Control Tower
         icon: gauge
@@ -625,6 +629,7 @@ consumers:
         summary: High-bill and delinquency cases prioritised by recoverable revenue and vulnerable-customer flags.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Reliability & Storm
         icon: aibi
@@ -680,6 +685,7 @@ consumers:
           - Regulatory & Rates
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

@@ -13,7 +13,6 @@
    "6226",
    "2724",
    "5082",
-   "5856",
    "5855"
   ],
   "Business Teams": [
@@ -65,13 +64,17 @@
   ]
  },
  "byProduct": {
+  "AI Context + Control": [
+   "3406",
+   "4677",
+   "3767"
+  ],
   "AI/BI": [
    "3707",
    "3928"
   ],
   "Agent Bricks": [
    "4464",
-   "5856",
    "5857"
   ],
   "Agent Runtime and Memory": [
@@ -80,7 +83,6 @@
   ],
   "Agentic Dev": [
    "4464",
-   "5856",
    "5855"
   ],
   "Apache Spark": [
@@ -152,11 +154,6 @@
    "1765",
    "1811",
    "3603"
-  ],
-  "Unified Governance": [
-   "3406",
-   "4677",
-   "3767"
   ],
   "Unity Catalog": [
    "4677",
@@ -766,16 +763,6 @@
    "slug": "deploying-and-monitoring-agent-applications-on-databricks",
    "t": "Deploying and Monitoring Agent Applications on Databricks"
   },
-  "5856": {
-   "langs": {
-    "en": "https://customer-academy.databricks.com/learn/course/5856/building-agentic-applications-on-databricks"
-   },
-   "level": "Associate",
-   "rank": 2,
-   "roles": [],
-   "slug": "building-agentic-applications-on-databricks",
-   "t": "Building Agentic Applications on Databricks"
-  },
   "5857": {
    "langs": {
     "en": "https://customer-academy.databricks.com/learn/course/5857/building-rag-agents-with-agent-bricks"
@@ -821,7 +808,7 @@
    "t": "Get Started with Databricks Apps"
   }
  },
- "generated": "2026-12-13",
+ "generated": "2026-12-18",
  "levels": [
   "Introductory",
   "Onboarding",

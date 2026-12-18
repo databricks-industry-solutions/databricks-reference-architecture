@@ -59,7 +59,7 @@ sources:
             interval: Nightly batch + hourly deltas
   - name: Vessel & Traffic
     icon: stream
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Port Community System
         icon: api
@@ -509,6 +509,7 @@ consumers:
         summary: Operations notebooks against governed TOS and AIS data.
   - name: Carrier & Landside
     icon: partner
+    simplified: 3
     tiles:
       - name: Vessel Schedule API
         icon: api
@@ -578,6 +579,7 @@ consumers:
         summary: Declaration holds, inspections, release milestones and security and dangerous-goods incident triage in one operations view.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Vessel & Berth Productivity
         icon: aibi

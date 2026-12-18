@@ -127,6 +127,7 @@ sources:
             interval: Continuous streaming
   - name: Reference & Corp Actions
     icon: db
+    simplified: 2
     tiles:
       - name: SIX Reference Data
         icon: db
@@ -248,6 +249,7 @@ sources:
             interval: End-of-day + rebalance cycles
   - name: Delivery & Client Systems
     icon: partner
+    simplified: 2
     tiles:
       - name: API Gateway Logs
         icon: api
@@ -335,6 +337,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Multicast Feed Bus
         icon: stream
@@ -558,6 +561,7 @@ consumers:
         summary: Notebooks, VS Code and JetBrains against governed tick, reference and index data with Genie Code.
   - name: Data Distribution
     icon: partner
+    simplified: 2
     tiles:
       - name: Delta Sharing Feeds
         icon: share
@@ -584,6 +588,7 @@ consumers:
         summary: Calculated index levels and rebalance files published back to the dissemination and licensing systems that distribute them.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: Benchmark Administration
         icon: gavel
@@ -626,6 +631,7 @@ consumers:
         summary: Cleaning and reconciliation exceptions triaged with full source context in one view, tracing a published value back to its source with a case trail made available for subscriber and auditor review.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Signals & Coverage
         icon: aibi
@@ -681,7 +687,6 @@ consumers:
           - Governance
   - name: Agent Harnesses
     icon: agents
-    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

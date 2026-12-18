@@ -224,7 +224,7 @@ sources:
             interval: Queried on demand (federated)
   - name: Data Formats
     icon: zbraces
-    simplified: 2
+    simplified: 4
     tiles:
       - name: 'MTConnect'
         icon: zbraces
@@ -506,6 +506,7 @@ consumers:
         summary: Predicted failures raised as maintenance work orders the technician crew already schedules.
   - name: Customers & Suppliers
     icon: partner
+    simplified: 2
     tiles:
       - name: Customer ASN Portal
         icon: api
@@ -522,6 +523,7 @@ consumers:
         summary: Co-man sites reading BOM and quality limits live instead of nightly flat files.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: FDA / ISO Lot Trace
         icon: gavel
@@ -563,6 +565,7 @@ consumers:
         summary: Predicted failures and spare parts by line so downtime becomes a planned window.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Plant OEE & Downtime
         icon: aibi

@@ -188,6 +188,7 @@ sources:
             interval: Continuous (API, per request)
   - name: Pricing & Secondary
     icon: market
+    simplified: 2
     tiles:
       - name: Optimal Blue PPE
         icon: market
@@ -363,6 +364,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Bureau & Vendor APIs
         icon: api
@@ -568,6 +570,7 @@ consumers:
         summary: Notebooks, VS Code and JetBrains against governed loan data and Genie Code.
   - name: Distribution & Partners
     icon: partner
+    simplified: 3
     tiles:
       - name: Investor Delta Sharing
         icon: share
@@ -616,6 +619,7 @@ consumers:
         summary: Investors, servicers and partners reading live tables with no copy and no egress duplication.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Underwriting Copilot
         icon: gauge
@@ -635,6 +639,7 @@ consumers:
         summary: Approval, pricing and denial patterns tested for disparate impact across protected classes, with the evidence pack an examiner will ask for.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Production & Margin
         icon: aibi

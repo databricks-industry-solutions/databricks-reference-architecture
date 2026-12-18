@@ -75,7 +75,7 @@
      },
      "‡": {
       "c": false,
-      "t": "Traffic is processed within the same country or territory as the workspace region for Brazil, Canada, Japan, Korea, Singapore, and United Kingdom when you disable cross-Geo processing. For other countries in the Asia Geo, this feature is supported by models in Asia Geo if cross-Geo processing is disabled."
+      "t": "Traffic is processed within the same country or territory as the workspace region for Brazil, Canada, Japan, Korea, Singapore, and United Kingdom when you disable cross-Geo processing. For other countries in the Asia Geo, this feature is supported by models in Asia Geo if cross-Geo processing is disabled. ‡ For Custom Model Serving, GPU endpoints run in the workspace's region and may run in another region in the same Geo when GPU capacity in that region is short."
      }
     },
     "local": {
@@ -264,6 +264,21 @@
        "Middle East and Africa": "Not available"
       },
       "n": "AI Runtime",
+      "prov": "Not applicable",
+      "st": "GA"
+     },
+     {
+      "doc": "https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models",
+      "geo": {
+       "Americas": "Available‡‡",
+       "Asia": "Available‡‡",
+       "Australia & New Zealand": "Available‡‡",
+       "Europe": "Available‡‡",
+       "India": "Available‡‡",
+       "Mainland China": "Not available",
+       "Middle East and Africa": "Not available"
+      },
+      "n": "Custom Model Serving",
       "prov": "Not applicable",
       "st": "GA"
      },
@@ -460,7 +475,7 @@
       },
       "n": "Lakehouse Real-Time",
       "prov": "Databricks",
-      "st": "Beta"
+      "st": "Public Preview"
      }
     ],
     "sec": "availability-of-designated-services-in-each-geo",
@@ -492,7 +507,7 @@
      "kind": "feature",
      "n": "Context-based ingress control",
      "src_doc": "https://learn.microsoft.com/azure/databricks/security/network/front-end/context-based-ingress",
-     "st": "Beta"
+     "st": "GA"
     },
     {
      "cat": "Agent features",
@@ -517,7 +532,7 @@
      "doc": "https://docs.databricks.com/aws/en/security/network/serverless-network-security/private-network-gateway",
      "from": "azure",
      "kind": "feature",
-     "n": "Private network gateway (Public Preview)",
+     "n": "Private network gateway",
      "src_doc": "https://learn.microsoft.com/azure/databricks/security/network/serverless-network-security/private-network-gateway",
      "st": "Private Preview"
     },
@@ -614,7 +629,7 @@
      "eu-central-1": true,
      "eu-west-1": true,
      "eu-west-2": true,
-     "eu-west-3": false,
+     "eu-west-3": true,
      "sa-east-1": true,
      "us-east-1": true,
      "us-east-2": true,
@@ -926,7 +941,7 @@
      "us-west-1": false,
      "us-west-2": true
     },
-    "Lakehouse Real-Time (Beta)": {
+    "Lakehouse Real-Time (Public Preview)": {
      "ap-northeast-1": true,
      "ap-northeast-2": true,
      "ap-south-1": true,
@@ -979,18 +994,23 @@
      "sa-east-1": true,
      "us-east-1": true,
      "us-east-2": true,
-     "us-gov-west-1": false,
+     "us-gov-west-1": true,
      "us-west-1": true,
      "us-west-2": true
     },
     "Managed disaster recovery": {
      "ap-northeast-1": true,
+     "ap-northeast-2": true,
      "ap-south-1": true,
      "ap-southeast-1": true,
      "ap-southeast-2": true,
+     "ap-southeast-3": true,
      "ca-central-1": true,
      "eu-central-1": true,
      "eu-west-1": true,
+     "eu-west-2": true,
+     "eu-west-3": true,
+     "sa-east-1": true,
      "us-east-1": true,
      "us-east-2": true,
      "us-west-1": true,
@@ -1011,7 +1031,7 @@
      "sa-east-1": true,
      "us-east-1": true,
      "us-east-2": true,
-     "us-gov-west-1": false,
+     "us-gov-west-1": true,
      "us-west-1": false,
      "us-west-2": true
     },
@@ -1163,7 +1183,7 @@
      "sa-east-1": true,
      "us-east-1": true,
      "us-east-2": true,
-     "us-gov-west-1": false,
+     "us-gov-west-1": true,
      "us-west-1": false,
      "us-west-2": true
     },
@@ -1182,7 +1202,7 @@
      "sa-east-1": true,
      "us-east-1": true,
      "us-east-2": true,
-     "us-gov-west-1": false,
+     "us-gov-west-1": true,
      "us-west-1": true,
      "us-west-2": true
     },
@@ -1487,6 +1507,12 @@
       "t": "Region supported only when cross geography routing is enabled."
      }
     },
+    "ingestion-availability": {
+     "†": {
+      "c": false,
+      "t": "Zerobus Ingest is Beta in Databricks on AWS GovCloud. See Databricks on AWS GovCloud."
+     }
+    },
     "model-serving-features-availability": {
      "**": {
       "c": false,
@@ -1543,6 +1569,9 @@
      "ap-northeast-2": "⥂",
      "ap-southeast-1": "⥂",
      "ap-southeast-2": "⥂"
+    },
+    "Zerobus Ingest": {
+     "us-gov-west-1": "†"
     },
     "ai_decide": {
      "ap-northeast-2": "‡",
@@ -1738,12 +1767,12 @@
      "src": "https://docs.databricks.com/aws/en/oltp/projects/manage-projects#region-availability",
      "st": "GA"
     },
-    "Lakehouse Real-Time (Beta)": {
+    "Lakehouse Real-Time (Public Preview)": {
      "cat": "Serverless",
      "doc": "https://docs.databricks.com/aws/en/compute/sql-warehouse/real-time",
      "sec": "serverless-availability",
      "src": "https://docs.databricks.com/aws/en/resources/feature-region-support#serverless-availability",
-     "st": "Beta"
+     "st": "Public Preview"
     },
     "MLflow traces in Unity Catalog": {
      "cat": "Agent features",
@@ -2013,16 +2042,10 @@
     "src": "https://docs.databricks.com/aws/en/databricks-ai/partner-powered#hosting-provider-used-when-partner-powered-ai-features-setting-is-enabled-and-disabled"
    },
    "products": {
-    "Any Agent / Client / App": "GA",
     "Bronze": "GA",
-    "Business and Technical Users": "GA",
     "Genie": "GA",
-    "Genie MCP": "GA",
-    "Genie Search": "GA",
+    "Genie App Builder": "Beta",
     "Gold": "GA",
-    "Learned knowledge": "GA",
-    "Modeled knowledge": "GA",
-    "OntoRank": "GA",
     "Serverless Compute": "GA",
     "Silver": "GA"
    },
@@ -2140,9 +2163,21 @@
       "c": true,
       "t": "This feature is only available when you enable cross-Geo processing on your workspace. Where multiple models are available for a particular feature, some models might only be available if cross-Geo processing has been enabled. See Model availability by region for region availability of each model."
      },
+     "§": {
+      "c": false,
+      "t": "Custom Model Serving is not enabled for uksouth workspaces created after April 30, 2026."
+     },
+     "¶": {
+      "c": false,
+      "t": "For AI Runtime, some GPU types require cross-Geo processing. For workspaces in Japan, Australia, and India, cross-Geo GPU workloads run in the South Korea Geo. Workspaces in Asia Pacific run GPU workloads in their own Geo and, with cross-Geo processing enabled, can also use the South Korea Geo. AI Runtime isn't available for workspaces in the Jio India West or Australia Southeast regions."
+     },
      "†": {
       "c": false,
       "t": "For Genie Code CLI, workspaces in Australia have fewer models and a smaller context window when cross-Geo processing is disabled."
+     },
+     "‡": {
+      "c": false,
+      "t": "For Custom Model Serving, GPU endpoints run in the workspace's region and may run in another region in the same Geo when GPU capacity in that region is short."
      }
     },
     "local": {},
@@ -2349,22 +2384,44 @@
      {
       "doc": "https://learn.microsoft.com/azure/databricks/machine-learning/ai-runtime/",
       "geo": {
-       "Asia Pacific": "Not available",
-       "Australia": "Available",
+       "Asia Pacific": "Available¶",
+       "Australia": "Available¶",
        "Brazil": "Not available",
        "Canada": "Not available",
        "EU Data boundary": "Available",
-       "India": "Not available",
-       "Japan": "Not available",
+       "India": "Available*¶",
+       "Japan": "Available*¶",
        "Mexico": "Not available",
        "Qatar": "Not available",
        "South Africa": "Not available",
-       "South Korea": "Not available",
+       "South Korea": "Available",
        "UAE": "Not available",
        "United Kingdom": "Not available",
        "United States": "Available"
       },
       "n": "AI Runtime",
+      "prov": "Not applicable",
+      "st": "GA"
+     },
+     {
+      "doc": "https://learn.microsoft.com/azure/databricks/machine-learning/model-serving/custom-models",
+      "geo": {
+       "Asia Pacific": "Available‡",
+       "Australia": "Available‡",
+       "Brazil": "Available‡",
+       "Canada": "Available‡",
+       "EU Data boundary": "Available‡",
+       "India": "Available‡",
+       "Japan": "Available‡",
+       "Mexico": "Not available",
+       "Qatar": "Not available",
+       "South Africa": "Not available",
+       "South Korea": "Available‡",
+       "UAE": "Available‡",
+       "United Kingdom": "Available‡§",
+       "United States": "Available‡"
+      },
+      "n": "Custom Model Serving",
       "prov": "Not applicable",
       "st": "GA"
      },
@@ -2652,7 +2709,7 @@
       },
       "n": "Lakehouse Real-Time",
       "prov": "Databricks",
-      "st": "Beta"
+      "st": "Public Preview"
      }
     ],
     "sec": "availability-of-designated-services-in-each-geo",
@@ -2849,7 +2906,7 @@
      "australiacentral": false,
      "australiacentral2": false,
      "australiaeast": true,
-     "australiasoutheast": false,
+     "australiasoutheast": true,
      "brazilsouth": true,
      "canadacentral": true,
      "canadaeast": false,
@@ -2867,10 +2924,10 @@
      "japaneast": true,
      "japanwest": false,
      "koreacentral": true,
-     "mexicocentral": false,
+     "mexicocentral": true,
      "northcentralus": true,
      "northeurope": true,
-     "norwayeast": false,
+     "norwayeast": true,
      "qatarcentral": false,
      "southafricanorth": false,
      "southcentralus": true,
@@ -2881,7 +2938,7 @@
      "switzerlandwest": false,
      "uaenorth": true,
      "uksouth": true,
-     "ukwest": false,
+     "ukwest": true,
      "westcentralus": false,
      "westeurope": true,
      "westindia": false,
@@ -3609,7 +3666,7 @@
      "westus2": true,
      "westus3": true
     },
-    "Lakehouse Real-Time (Beta)": {
+    "Lakehouse Real-Time (Public Preview)": {
      "australiacentral": false,
      "australiacentral2": false,
      "australiaeast": true,
@@ -3946,7 +4003,7 @@
      "westus2": true,
      "westus3": true
     },
-    "Private network gateway (Public Preview)": {
+    "Private network gateway": {
      "australiacentral": false,
      "australiacentral2": false,
      "australiaeast": true,
@@ -3972,7 +4029,7 @@
      "mexicocentral": true,
      "northcentralus": true,
      "northeurope": true,
-     "norwayeast": false,
+     "norwayeast": true,
      "qatarcentral": false,
      "southafricanorth": true,
      "southcentralus": true,
@@ -3983,7 +4040,7 @@
      "switzerlandwest": false,
      "uaenorth": true,
      "uksouth": true,
-     "ukwest": false,
+     "ukwest": true,
      "westcentralus": true,
      "westeurope": true,
      "westindia": false,
@@ -4545,29 +4602,29 @@
      "eastasia": true,
      "eastus": true,
      "eastus2": true,
-     "francecentral": false,
-     "germanywestcentral": false,
+     "francecentral": true,
+     "germanywestcentral": true,
      "japaneast": true,
      "japanwest": false,
      "jioindiawest": true,
      "koreacentral": true,
      "mexicocentral": true,
      "northcentralus": true,
-     "northeurope": false,
-     "norwayeast": false,
-     "qatarcentral": false,
-     "southafricanorth": false,
+     "northeurope": true,
+     "norwayeast": true,
+     "qatarcentral": true,
+     "southafricanorth": true,
      "southcentralus": true,
      "southeastasia": true,
      "southindia": false,
-     "swedencentral": false,
-     "switzerlandnorth": false,
-     "switzerlandwest": false,
-     "uaenorth": false,
-     "uksouth": false,
-     "ukwest": false,
+     "swedencentral": true,
+     "switzerlandnorth": true,
+     "switzerlandwest": true,
+     "uaenorth": true,
+     "uksouth": true,
+     "ukwest": true,
      "westcentralus": true,
-     "westeurope": false,
+     "westeurope": true,
      "westindia": false,
      "westus": true,
      "westus2": true,
@@ -5119,7 +5176,12 @@
      "jioindiawest": "⥂",
      "koreacentral": "⥂",
      "mexicocentral": "⥂",
-     "southeastasia": "⥂"
+     "qatarcentral": "⥂",
+     "southafricanorth": "⥂",
+     "southeastasia": "⥂",
+     "uaenorth": "⥂",
+     "uksouth": "⥂",
+     "ukwest": "⥂"
     },
     "ai_parse_document v2": {
      "brazilsouth": "⥂",
@@ -5184,7 +5246,7 @@
      "doc": "https://learn.microsoft.com/azure/databricks/security/network/front-end/context-based-ingress",
      "sec": "security-azure",
      "src": "https://learn.microsoft.com/azure/databricks/resources/feature-region-support#security-azure",
-     "st": "Beta"
+     "st": "GA"
     },
     "Custom Agents and Evaluation": {
      "cat": "Agent features",
@@ -5313,12 +5375,12 @@
      "src": "https://learn.microsoft.com/azure/databricks/oltp/projects/manage-projects#availability",
      "st": "GA"
     },
-    "Lakehouse Real-Time (Beta)": {
+    "Lakehouse Real-Time (Public Preview)": {
      "cat": "Serverless",
      "doc": "https://learn.microsoft.com/azure/databricks/compute/sql-warehouse/real-time",
      "sec": "serverless-availability",
      "src": "https://learn.microsoft.com/azure/databricks/resources/feature-region-support#serverless-availability",
-     "st": "Beta"
+     "st": "Public Preview"
     },
     "MLflow traces in Unity Catalog": {
      "cat": "Agent features",
@@ -5369,12 +5431,12 @@
      "src": "https://learn.microsoft.com/azure/databricks/resources/feature-region-support#serverless-availability",
      "st": "GA"
     },
-    "Private network gateway (Public Preview)": {
+    "Private network gateway": {
      "cat": "Security features",
      "doc": "https://learn.microsoft.com/azure/databricks/security/network/serverless-network-security/private-network-gateway",
      "sec": "security-azure",
      "src": "https://learn.microsoft.com/azure/databricks/resources/feature-region-support#security-azure",
-     "st": "Public Preview"
+     "st": "GA"
     },
     "Serverless compute for notebooks, jobs, pipelines, and SQL warehouses": {
      "cat": "Serverless",
@@ -5584,16 +5646,10 @@
     "src": "https://learn.microsoft.com/azure/databricks/databricks-ai/partner-powered#features"
    },
    "products": {
-    "Any Agent / Client / App": "GA",
     "Bronze": "GA",
-    "Business and Technical Users": "GA",
     "Genie": "GA",
-    "Genie MCP": "GA",
-    "Genie Search": "GA",
+    "Genie App Builder": "Beta",
     "Gold": "GA",
-    "Learned knowledge": "GA",
-    "Modeled knowledge": "GA",
-    "OntoRank": "GA",
     "Serverless Compute": "GA",
     "Silver": "GA"
    },
@@ -5830,7 +5886,7 @@
      },
      "‡": {
       "c": false,
-      "t": "Traffic is processed within the same country or territory as the workspace region for Brazil, Canada, Japan, Korea, Singapore, and United Kingdom when you disable cross-Geo processing. For other countries in the Asia Geo, this feature is supported by models in Asia Geo if cross-Geo processing is disabled."
+      "t": "Traffic is processed within the same country or territory as the workspace region for Brazil, Canada, Japan, Korea, Singapore, and United Kingdom when you disable cross-Geo processing. For other countries in the Asia Geo, this feature is supported by models in Asia Geo if cross-Geo processing is disabled. ‡ For Custom Model Serving, GPU endpoints run in the workspace's region and may run in another region in the same Geo when GPU capacity in that region is short."
      }
     },
     "local": {
@@ -5990,6 +6046,21 @@
       },
       "n": "LLMs as judges (built-in judges)",
       "prov": "Azure AI Services",
+      "st": "GA"
+     },
+     {
+      "doc": "https://docs.databricks.com/gcp/en/machine-learning/model-serving/custom-models",
+      "geo": {
+       "Americas": "Available‡‡",
+       "Asia": "Available‡‡",
+       "Australia & New Zealand": "Not available",
+       "Europe": "Available‡‡",
+       "India": "Available‡‡",
+       "Mainland China": "Not available",
+       "Middle East and Africa": "Not available"
+      },
+      "n": "Custom Model Serving",
+      "prov": "Not applicable",
       "st": "GA"
      },
      {
@@ -6170,7 +6241,7 @@
       },
       "n": "Lakehouse Real-Time",
       "prov": "Databricks",
-      "st": "Beta"
+      "st": "Public Preview"
      }
     ],
     "sec": "availability-of-designated-services-in-each-geo",
@@ -6238,7 +6309,7 @@
      "kind": "feature",
      "n": "Context-based ingress control",
      "src_doc": "https://learn.microsoft.com/azure/databricks/security/network/front-end/context-based-ingress",
-     "st": "Beta"
+     "st": "GA"
     },
     {
      "cat": "Serverless",
@@ -6335,7 +6406,7 @@
      "doc": "",
      "from": "azure",
      "kind": "feature",
-     "n": "Private network gateway (Public Preview)",
+     "n": "Private network gateway",
      "src_doc": "https://learn.microsoft.com/azure/databricks/security/network/serverless-network-security/private-network-gateway",
      "st": ""
     },
@@ -6435,11 +6506,11 @@
      "us-west4": false
     },
     "Custom Model Serving capability (CPU serving)": {
-     "asia-northeast1": false,
+     "asia-northeast1": true,
      "asia-south1": true,
      "asia-southeast1": true,
      "australia-southeast1": false,
-     "europe-west1": false,
+     "europe-west1": true,
      "europe-west2": true,
      "europe-west3": true,
      "me-central2": false,
@@ -6452,11 +6523,11 @@
      "us-west4": false
     },
     "Custom Model Serving capability (GPU serving)": {
-     "asia-northeast1": false,
+     "asia-northeast1": true,
      "asia-south1": true,
      "asia-southeast1": true,
      "australia-southeast1": false,
-     "europe-west1": false,
+     "europe-west1": true,
      "europe-west2": true,
      "europe-west3": true,
      "me-central2": false,
@@ -6655,7 +6726,7 @@
      "us-west1": true,
      "us-west4": false
     },
-    "Lakehouse Real-Time (Beta)": {
+    "Lakehouse Real-Time (Public Preview)": {
      "asia-northeast1": true,
      "asia-south1": true,
      "asia-southeast1": true,
@@ -7228,12 +7299,12 @@
      "src": "https://docs.databricks.com/gcp/en/oltp/projects/manage-projects#region-availability",
      "st": "GA"
     },
-    "Lakehouse Real-Time (Beta)": {
+    "Lakehouse Real-Time (Public Preview)": {
      "cat": "Serverless",
      "doc": "https://docs.databricks.com/gcp/en/compute/sql-warehouse/real-time",
      "sec": "serverless-availability",
      "src": "https://docs.databricks.com/gcp/en/resources/feature-region-support#serverless-availability",
-     "st": "Beta"
+     "st": "Public Preview"
     },
     "MLflow traces in Unity Catalog": {
      "cat": "Agent features",
@@ -7459,15 +7530,9 @@
     "src": "https://docs.databricks.com/gcp/en/databricks-ai/partner-powered#hosting-provider-used-when-partner-powered-ai-features-setting-is-enabled-and-disabled"
    },
    "products": {
-    "Any Agent / Client / App": "GA",
     "Bronze": "GA",
-    "Business and Technical Users": "GA",
     "Genie": "GA",
-    "Genie MCP": "GA",
     "Gold": "GA",
-    "Learned knowledge": "GA",
-    "Modeled knowledge": "GA",
-    "OntoRank": "GA",
     "Serverless Compute": "GA",
     "Silver": "GA"
    },
@@ -7535,7 +7600,7 @@
    ]
   }
  },
- "generated": "2026-12-13",
+ "generated": "2026-12-18",
  "sources": {
   "aws": {
    "designated": "https://docs.databricks.com/aws/en/resources/designated-services",

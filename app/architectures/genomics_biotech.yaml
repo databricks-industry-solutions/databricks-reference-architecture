@@ -168,6 +168,7 @@ sources:
             interval: Periodic curated refreshes
   - name: Knowledge & Reference
     icon: globe
+    simplified: 2
     tiles:
       - name: ClinVar & gnomAD
         icon: share
@@ -418,6 +419,7 @@ pipelines:
           - Pathology Image Analytics
   - name: Technical
     icon: code
+    simplified: 3
     tiles:
       - name: Data Engineers
         mark: Lakeflow
@@ -516,6 +518,7 @@ consumers:
         summary: Sample prep tasks and exception handling pushed to bench technologists.
   - name: Research Partners
     icon: partner
+    simplified: 2
     tiles:
       - name: CRO Data Exchange
         icon: share
@@ -550,6 +553,7 @@ consumers:
         summary: CROs, pharma partners and consortia reading live tables with no copy and no egress duplication.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Variant Review Workbench
         icon: gauge
@@ -569,6 +573,7 @@ consumers:
         summary: Run-level QC metrics and pipeline failures surfaced before downstream annotation consumes bad calls, with supported-run provenance inspection and reconstruction kept separate from signed-report approval history.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Sequencing Throughput & QC
         icon: aibi

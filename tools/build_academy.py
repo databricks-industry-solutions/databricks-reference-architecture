@@ -66,7 +66,7 @@ PRODUCT_KW = {
     "Genie Agents & Business Use Cases": ["business impact accelerator"],
     "AI/BI": ["ai/bi for data analysts", "sql analytics on databricks"],
     "Unity Catalog": ["get started with data governance", "data modeling strategies", "databricks data privacy"],
-    "Unified Governance": ["get started with data governance", "databricks data privacy", "databricks ai security fundamentals"],
+    "AI Context + Control": ["get started with data governance", "databricks data privacy", "databricks ai security fundamentals"],
     "Lakeflow Connect": ["data ingestion with lakeflow connect"],
     "Lakeflow": ["build data pipelines", "deploy workloads with lakeflow jobs"],
     "Ingest": ["data ingestion with lakeflow connect"],

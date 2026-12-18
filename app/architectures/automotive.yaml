@@ -83,7 +83,7 @@ sources:
             interval: Nightly + hourly deltas
   - name: Manufacturing MES
     icon: iot
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Siemens Opcenter
         icon: iot
@@ -455,6 +455,7 @@ pipelines:
           - Predictive Maintenance & Asset Health
   - name: Technical
     icon: code
+    simplified: 3
     tiles:
       - name: Data Engineers
         mark: Lakeflow
@@ -534,6 +535,7 @@ consumers:
         summary: Engineering notebooks against governed BOM and telemetry.
   - name: Dealer & Partners
     icon: partner
+    simplified: 2
     tiles:
       - name: Dealer Inventory Feed
         icon: api
@@ -588,6 +590,7 @@ consumers:
         summary: Suppliers and finance partners via Delta Sharing.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Plant Cockpit
         icon: gauge

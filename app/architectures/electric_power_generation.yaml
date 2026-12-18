@@ -3,6 +3,7 @@ description: 'Power generators operating nuclear, gas and renewable-plus-storage
 sources:
   - name: Plant Control & Historian
     icon: iot
+    simplified: 3
     tiles:
       - name: AVEVA PI System
         icon: iot
@@ -282,6 +283,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: ISO Dispatch Signals
         icon: stream
@@ -503,6 +505,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
+    simplified: 2
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -569,6 +572,7 @@ consumers:
         summary: Regulators, grid operators, lenders and partners reading live tables with no copy and no egress duplication.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Plant Performance Cockpit
         icon: gauge
@@ -588,6 +592,7 @@ consumers:
         summary: CEMS and fuel data reconciled to CO2, NOx and SOx intensity by unit, audit-ready for regulators and the board.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Plant Performance
         icon: aibi
@@ -643,6 +648,7 @@ consumers:
           - Licensing & Compliance
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

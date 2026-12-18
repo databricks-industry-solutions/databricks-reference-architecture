@@ -389,6 +389,7 @@ cloud_integrations:
 pipelines:
   - name: Business
     icon: zbrief
+    simplified: 3
     tiles:
       - name: Executive Team
         mark: Genie One
@@ -610,6 +611,7 @@ consumers:
         summary: Roster changes, standby calls and turnaround tasks pushed to the devices crew and ramp teams actually carry.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: Regulatory Submissions
         icon: gavel
@@ -631,6 +633,7 @@ consumers:
         summary: Lessors, maintenance partners and alliance members reading live tables, reducing separately maintained extracts and duplication, with recipient access and reuse scoped by agreements.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: OCC Recovery Cockpit
         short: Disruption management

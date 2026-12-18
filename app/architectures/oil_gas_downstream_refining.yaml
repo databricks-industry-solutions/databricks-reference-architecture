@@ -3,6 +3,7 @@ description: 'Refining operators: crude blending and feedstock selection, unit y
 sources:
   - name: Process Control & Historian
     icon: iot
+    simplified: 3
     tiles:
       - name: Honeywell Experion
         icon: gauge
@@ -469,6 +470,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
+    simplified: 2
     tiles:
       - name: Tableau / Qlik / ThoughtSpot
         icon: chart
@@ -500,6 +502,7 @@ consumers:
           - labware
   - name: Customers & Partners
     icon: partner
+    simplified: 3
     tiles:
       - name: Product Certificate API
         icon: api
@@ -563,7 +566,6 @@ consumers:
         summary: Flare, leak and permit exceedances plus renewable-feedstock share and co-processing allocation before inspections and board review.
   - name: AI/BI Dashboards
     icon: aibi
-    simplified: 2
     tiles:
       - name: Unit Yield & Energy
         icon: aibi

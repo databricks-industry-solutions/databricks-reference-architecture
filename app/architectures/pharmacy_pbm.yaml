@@ -3,7 +3,7 @@ description: 'Retail, mail and specialty pharmacies and the pharmacy benefit man
 sources:
   - name: Pharmacy Systems
     icon: erp
-    simplified: 2
+    simplified: 3
     tiles:
       - name: McKesson EnterpriseRx
         icon: erp
@@ -267,7 +267,7 @@ sources:
             interval: Daily split-billing cycle
   - name: Wholesale & Dispensing
     icon: compute
-    simplified: 2
+    simplified: 4
     tiles:
       - name: Cencora Supply
         icon: storage
@@ -344,6 +344,7 @@ sources:
             interval: Queried on demand (federated)
   - name: Data Formats
     icon: zbraces
+    simplified: 4
     tiles:
       - name: 'NCPDP Telecom'
         icon: zbraces
@@ -373,6 +374,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Surescripts Network
         icon: api
@@ -562,7 +564,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -605,6 +607,7 @@ consumers:
         summary: Adherence outreach and replenishment tasks pushed to the dispensing and mail-order queue.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: CMS Part D Reporting
         icon: gavel
@@ -700,6 +703,7 @@ consumers:
           - Audit
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

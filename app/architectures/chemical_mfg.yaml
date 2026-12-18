@@ -166,6 +166,7 @@ sources:
             interval: Hourly / daily
   - name: Maintenance
     icon: zplug
+    simplified: 2
     tiles:
       - name: IBM Maximo
         icon: zplug
@@ -476,7 +477,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Spotfire
         icon: chart
@@ -549,6 +550,7 @@ consumers:
         summary: Customers and auditors via Delta Sharing.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Batch Cockpit
         icon: gauge
@@ -568,6 +570,7 @@ consumers:
         summary: Limited production ranked by margin, contract and strategic value.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Batch & Yield Performance
         icon: aibi
@@ -623,6 +626,7 @@ consumers:
           - Customer Service
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

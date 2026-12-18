@@ -139,7 +139,7 @@ sources:
             interval: Nightly batch
   - name: Analyzers & Middleware
     icon: iot
-    simplified: 3
+    simplified: 4
     tiles:
       - name: DI Instrument Manager
         icon: connect
@@ -197,7 +197,7 @@ sources:
             interval: Continuous
   - name: Digital Pathology
     icon: media
-    simplified: 3
+    simplified: 4
     tiles:
       - name: Philips IntelliSite
         icon: media
@@ -422,6 +422,7 @@ cloud_integrations:
 pipelines:
   - name: Business
     icon: zbrief
+    simplified: 4
     tiles:
       - name: Lab Leadership
         mark: Genie One
@@ -568,6 +569,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
+    simplified: 3
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -580,6 +582,7 @@ consumers:
         summary: Pathology and data-science notebooks against governed accession, result and imaging data.
   - name: Providers & Ordering
     icon: partner
+    simplified: 2
     tiles:
       - name: Provider FHIR Results
         icon: api
@@ -636,6 +639,7 @@ consumers:
         summary: Hospitals, health plans and registries accessing governed result and utilization products, reducing bespoke exports with recipient copies and transfer behavior dependent on the sharing mode.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: TAT Command Center
         icon: gauge
@@ -711,6 +715,7 @@ consumers:
           - Accreditation leads
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

@@ -127,6 +127,7 @@ sources:
             interval: Continuous
   - name: CRM & Identity
     icon: custlake
+    simplified: 2
     tiles:
       - name: Salesforce Marketing Cloud
         icon: custlake
@@ -183,6 +184,7 @@ sources:
             interval: Daily
   - name: Measurement & Safety
     icon: chart
+    simplified: 3
     tiles:
       - name: Nielsen ONE
         icon: chart
@@ -248,6 +250,7 @@ sources:
             interval: Daily
   - name: Creative & DAM
     icon: product
+    simplified: 2
     tiles:
       - name: Bynder DAM
         icon: product
@@ -327,6 +330,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: LiveRamp Data Clean Room
         icon: partner
@@ -606,6 +610,7 @@ consumers:
         summary: Agency and brand partners reading live tables via Delta Sharing.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Campaign Command Center
         icon: gauge
@@ -625,6 +630,7 @@ consumers:
         summary: Incremental lift scenarios by channel before the annual plan is locked.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Campaign Performance
         icon: aibi
@@ -680,6 +686,7 @@ consumers:
           - App Developers
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

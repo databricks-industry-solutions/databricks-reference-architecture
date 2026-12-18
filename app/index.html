@@ -1109,7 +1109,7 @@
      solved step deeper: leaving them on --card meant a palette moved the heading
      and the outline and nothing else, so the zone still read as white. */
   .rail { flex:1 1 auto; border:0; border-radius:12px; background:transparent;
-    padding:8px; display:flex; flex-direction:column; gap:8px;
+    padding:8px; display:flex; flex-direction:column; gap:6px;
     justify-content:flex-start; }
   /* the zone's ink, not the neutral grey: this paragraph sits directly on the
      zone fill, where grey fell to 4.2 on the denser palettes */
@@ -1245,9 +1245,9 @@
      block height, and a tall People pocket in the row can add more. The stack's
      own bands are shorter, so without this the slack collected UNDER Agentic Work
      as a dark gap and its bottom line fell short of the Ingest arm's, by a
-     scale-dependent amount that changed with industry and cloud. The last band
-     (Agentic Work) absorbs that slack, so its bottom always meets the arm's. */
-  .plat-top .plat-stack > .band:last-child { flex:1 1 auto; }
+     scale-dependent amount that changed with industry and cloud. Its bands share
+     that slack, so the stack's bottom always meets the arm's. */
+  .plat-top .plat-stack > .band { flex:1 1 auto; }
   .arm { flex:0 0 calc(var(--armw) - 8px); min-width:0; display:flex; }
   .arm > .band { flex:1 1 auto; flex-direction:column; gap:6px; padding:7px 8px; }
   .arm .band-lbl { flex:0 0 auto; padding-top:0; }
@@ -1596,6 +1596,38 @@
   .gband .phead:has(.ph-logos) .ph-top { flex:0 1 auto; min-width:0; max-width:100%; }
   .gband .phead:has(.ph-logos) .ph-name { font-size:calc(10.5px * var(--pk, 1)); font-weight:500; letter-spacing:0; white-space:normal; text-align:center; }
   .ph-logos { display:flex; gap:6px; align-items:center; }
+  .pc-subs { display:grid; grid-auto-rows:1fr; justify-items:stretch; gap:5px; }
+  .pc-subs .tagpill { justify-content:center; position:relative; }
+  .pc-subs .tagpill.atom { cursor:pointer; transition:.12s; }
+  .pc-subs .tagpill.atom:hover { border-color:var(--brand); background:var(--card); }
+  .band.b-work.gband .pcol:has(.pc-subs):hover { border-color:transparent; background:transparent; }
+  .band.b-work.gband .pcol:has(.pc-subs)::before { content:""; grid-column:1; grid-row:1 / 3; align-self:stretch; margin:-3px -5px -3px -4px; border:1px solid transparent; border-radius:8px; pointer-events:none; transition:.12s; }
+  .band.b-work.gband .pcol:has(.pc-subs):not(:has(.pc-subs:hover)):hover::before { border-color:var(--brand); background:var(--card); }
+  body.deck-chips .band.b-work.gband .pcol:has(.pc-subs)::before { content:none; }
+  .ph-verbs { display:flex; flex-wrap:nowrap; white-space:nowrap; gap:0; font-size:calc(12px * var(--pk, 1)); color:var(--ink); }
+  .ph-verbs span + span::before { content:"|"; color:var(--go); padding:0 6px; }
+  .band.b-work.gband .band-body { display:flex; flex-direction:column; }
+  .band.b-work.gband .band-row.mixed { flex:1 1 auto; display:flex; gap:12px; align-items:stretch; }
+  .band.b-work.gband .panel.stack { display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; gap:10px; padding:12px 14px; border-radius:12px; }
+  .band.b-work.gband .panel.stack .panel-head, .band.b-work.gband .panel.stack .phead { flex:0 0 auto; align-self:center; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; }
+  .band.b-work.gband .ph-top { display:flex; flex-direction:row; align-items:center; gap:8px; }
+  .band.b-work.gband .ph-name { font-size:calc(17px * var(--pk, 1)); }
+  .band.b-work.gband .panel-head .pico { width:28px; height:28px; }
+  .band.b-work.gband .panel-head .pico svg { width:26px; height:26px; }
+  .band.b-work.gband .ph-sub { font-size:calc(12.5px * var(--pk, 1)); color:var(--ink); white-space:normal; }
+  .band.b-work.gband .panel.stack .panel-cols { flex:0 0 auto; width:100%; min-width:0; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:flex-start; }
+  .band.b-work.gband .panel.stack .panel-cols > .pcol { flex:1 1 0; min-width:min-content; }
+  .band.b-work.gband .panel.stack .panel-cols > .pcol:has(.pc-subs) { flex-grow:1.5; }
+  .band.b-work.gband .pcol { display:flex; flex-direction:column; align-items:flex-start; gap:6px; border-radius:8px; text-align:left; }
+  .band.b-work.gband .pcol:has(.pc-subs) { display:grid; grid-template-columns:minmax(min-content,1fr) max-content; grid-template-areas:"top subs" "desc subs"; column-gap:10px; row-gap:6px; align-items:start; }
+  .band.b-work.gband .pcol:has(.pc-subs) .pc-top { grid-area:top; }
+  .band.b-work.gband .pcol:has(.pc-subs) .pc-desc { grid-area:desc; }
+  .band.b-work.gband .pcol:has(.pc-subs) .pc-subs { grid-area:subs; align-self:start; }
+  .band.b-work.gband .panel.stack .pc-subs .tagpill { padding:3px 8px; letter-spacing:0; }
+  .band.b-work.gband .panel.stack .tagpill { font-size:calc(11.5px * var(--pk, 1)); padding:3px 8px 3px 6px; gap:4px; }
+  .band.b-work.gband .tagpill svg { width:14px; height:14px; }
+  .band.b-work.gband .pcol .pc-desc { min-height:0; font-size:calc(12px * var(--pk, 1)); line-height:1.3; white-space:normal; }
+  .band.b-work.gband .ph-verbs { align-self:center; padding:2px 0 0; }
   .alogo { width:calc(19px * var(--pk, 1)); height:calc(19px * var(--pk, 1)); flex:0 0 auto; }
   .gb-arrows { height:calc(14px * var(--pk, 1)); }
   .gband .band-row.mixed > .panel { position:relative; }
@@ -2521,9 +2553,10 @@
 
   body.view-simple { --glabelh:18px; }
   body.view-simple.deck-type #plat-top, body.view-simple.deck-type #platform { --pk:1.3; }
-  body.view-simple.deck-type .plat-stack .band-row.cards:not(.gridrow) > .pcard.grow { flex-basis:auto; }
+  body.view-simple.deck-type .plat-stack .band-row.cards:not(.gridrow) > .pcard.grow { flex-basis:auto; min-width:min-content; align-items:flex-start; }
+  body.view-simple.deck-type .plat-stack .band-row.cards:not(.gridrow) > .pcard.grow .p-name { white-space:nowrap; }
   body.view-simple.deck-chips .panel.stack .panel-cols { display:flex; flex-wrap:wrap; justify-content:flex-start; align-content:start; gap:4px 6px; }
-  body.view-simple.deck-chips .panel.stack .panel-cols .pcol { flex:0 1 auto; padding:0; }
+  body.view-simple.deck-chips .panel.stack .panel-cols .pcol { padding:0; }
   body.view-simple .panel.stack .tagpill { line-height:normal; padding-block:1px; }
   body.view-simple.deck-chips .panel.stack .tagpill { font-size:var(--deck-chip, 11.5px); }
   body.view-simple.deck-chips .panel.stack .ph-name { font-size:calc(var(--deck-chip, 11.5px) * 15 / 11.5); }
@@ -2531,6 +2564,14 @@
   body.view-simple.deck-chips .gband .panel.stack:not(:has(.tagpill)):not(:has(.ph-logos)) .ph-name { font-size:calc(14.5px * var(--pk, 1)); }
   body.view-simple.deck-chips .gband .phead:has(.ph-logos) .ph-name { font-size:calc(10.5px * var(--pk, 1)); }
   body.view-simple.deck-chips .gband .panel.stack .tagpill { font-size:var(--deck-chip, 11.5px); }
+  body.view-simple.deck-chips .band.b-work.gband .band-row.mixed > .panel.stack { min-width:0; flex-basis:0 !important; }
+  body.view-simple.deck-chips .band.b-work.gband .band-row.mixed > .panel.stack:not(:has(.ph-verbs)) { flex-grow:2.2 !important; }
+  body.view-simple.deck-chips .band.b-work.gband .pcol:has(.pc-subs) { display:flex; flex-wrap:wrap; }
+  body.view-simple.deck-chips .band.b-work.gband .pcol:has(.pc-subs) .pc-desc { order:1; flex-basis:100%; }
+  body.view-simple.deck-chips .band.b-work.gband .band-row.mixed > .panel.stack:has(.ph-verbs) { flex-grow:0.95 !important; }
+  body.view-simple.deck-chips .band.b-work.gband .panel.stack .panel-head, body.view-simple.deck-chips .band.b-work.gband .panel.stack .phead { min-width:0; max-width:100%; }
+  body.view-simple.deck-chips .band.b-work.gband .ph-verbs { flex-wrap:wrap; justify-content:center; }
+  body.view-simple.deck-chips .band.b-work.gband .ph-verbs span { white-space:nowrap; }
   body.view-simple .rtiles { gap:4px; }
   body.view-simple .rtiles:not(.paired) > .rtile:last-child:nth-child(odd), .rtiles > .rtile.wide { grid-column:1 / -1; }
   body.view-simple .rgroup { gap:4px; }
@@ -3420,70 +3461,45 @@ const ARCH = {
           caps2:["Unified profiles","Segmentation","Campaign activation"], rel:["Genie Agents","Lakehouse"] },
       ]} ]},
 
-    { id:"work", name:"Agentic Work", ic:"agents", sub:"Data-smart coworkers for every employee", tone:"amber", blk:"top", layout:"genie",
-      users:{ n:"Business and Technical Users", ic:"people",
-        long:"Everyone who works with data reaches the same governed business context through the surface that fits them: business users and builders through Genie, developers through Agent Bricks, and any agent, client or app through Genie MCP.",
-        rel:["Genie","Agent Bricks","Genie MCP"] },
+    { id:"work", name:"Agentic Dev & Work", ic:"agents", sub:"Data-smart coworkers for business users & builders", tone:"amber", blk:"top", layout:"genie", lbl:true, inline:true,
       rows:[ { kind:"mixed", items:[
-        { kind:"panel", flex:"1.9 1 0", stack:true, bare:true,
-          head:{ n:"Genie", ic:"genie", fold:["Genie ZeroOps","Genie App Builder","Lakeflow Designer"],
-            long:"The Genie family turns Databricks into a data-smart coworker: conversational and agentic experiences for business users, builders and engineers, all grounded in Genie Ontology. Genie ZeroOps monitors pipelines in the background, investigates failures and proposes fixes. Genie App Builder builds apps that inherit Unity Catalog governance. Lakeflow Designer prepares data on a no-code canvas that compiles to Spark Declarative Pipelines. Genie Migrate, built on Genie Code, assesses an existing data warehouse or ETL estate and converts its SQL and ETL code into Databricks SQL queries or notebooks, shown side by side with the original for your team to review.",
-            caps:["Genie One","Genie Agents","Genie Code","Genie ZeroOps","Genie App Builder","Lakeflow Designer"], rel:["Genie Ontology","Unity Catalog"] },
+        { kind:"panel", flex:"1.9 1 0", stack:true,
+          head:{ n:"Genie", ic:"genie", fold:["Genie ZeroOps","Genie App Builder","Genie Migrate","Lakeflow Designer"],
+            long:"The Genie family turns Databricks into a data-smart coworker: conversational and agentic experiences for business users, builders and engineers, all grounded in Unity Ontology. Genie ZeroOps monitors pipelines in the background, investigates failures and proposes fixes. Genie App Builder builds apps that inherit Unity Catalog governance. Lakeflow Designer prepares data on a no-code canvas that compiles to Spark Declarative Pipelines. Genie Migrate, built on Genie Code, assesses an existing data warehouse or ETL estate and converts its SQL and ETL code into Databricks SQL queries or notebooks, shown side by side with the original for your team to review.",
+            caps:["Genie One","Genie Agents","Genie Code","Genie ZeroOps","Genie App Builder","Genie Migrate","Lakeflow Designer"], rel:["Unity Ontology","Unity Catalog"] },
           cols:[
             { n:"Genie One", tag:"ONE", ic:"genie", st:"GA",
-              desc:"AI coworker for all your data",
+              desc:"AI coworker connected to all your data, everywhere",
               long:"The data-smart AI coworker for business users. Goes beyond conversational analytics with agentic actions, skills and integrations across Slack, Microsoft Teams, mobile and MCP-based assistants. Connected to 50+ enterprise apps.",
-              caps:["Slack & Teams","Mobile","MCP assistants","50+ app connections"], rel:["Genie Ontology","Unity Catalog"] },
+              caps:["Slack & Teams","Mobile","MCP assistants","50+ app connections"], rel:["Unity Ontology","Unity Catalog"] },
             { n:"Genie Agents", tag:"AGENTS", ic:"agents", st:"GA",
-              desc:"Anyone can build agents",
+              desc:"Anyone can build agents to automate work",
               long:"Turn any Genie One conversation into a reusable, shareable agent. The evolution of Genie Spaces into curated, domain-scoped agents that reason over governed tables and, in Agent mode, over files in Unity Catalog volumes and external tools connected through MCP. The low-code replacement for Knowledge Assistant and Supervisor Agent.",
-              caps:["From Genie Spaces","Files in volumes","MCP connectors","Takes action"], rel:["Genie Ontology","Agent Bricks"] },
+              caps:["From Genie Spaces","Files in volumes","MCP connectors","Takes action"], rel:["Unity Ontology","Agent Bricks"] },
             { n:"Genie Code", tag:"CODE", ic:"code", st:"GA",
-              desc:"AI for data engineering",
-              long:"AI coding agent built for data engineering and ML workflows, trained on Databricks platform context. A Genie Code for ML variant integrates with MLflow, Model Serving and Unity Catalog.",
-              caps:["Data engineering","Genie Code for ML"], rel:["Lakeflow","Genie"] },
+              desc:"Automate building and maintaining data infrastructure", subs:[{ n:"Genie ZeroOps", label:"ZeroOps", st:"Beta" },{ n:"Genie App Builder", label:"App Builder" },{ n:"Genie Migrate", label:"Migrate", st:"GA" }],
+              long:"AI coding agent built for data engineering and ML workflows, trained on Databricks platform context. A Genie Code for ML variant integrates with MLflow, Model Serving and Unity Catalog. Genie Migrate, built on Genie Code, converts SQL from T-SQL, Snowflake, Redshift, Oracle, BigQuery and Teradata into Databricks SQL queries or notebooks.",
+              caps:["Data engineering","Genie Code for ML","Genie Migrate"], rel:["Lakeflow","Genie"] },
           ]},
-        { kind:"panel", flex:"1.05 1 0", stack:true, bare:true,
-          head:{ n:"Agent Bricks", s:"Agent Developer Platform", ic:"bricks", st:"GA",
+        { kind:"panel", flex:"1.1 1 0", stack:true, verbs:["Build","Deploy","Optimize","Govern"],
+          head:{ n:"Agent Bricks", s:"Open agent developer platform", ic:"bricks", st:"GA",
             fold:["Document Intelligence","Foundation Model APIs","Agent Runtime and Memory","Databricks Sandbox","Agentic Dev"],
             long:"The Databricks agent developer platform for teams that write agent code. Bring any framework or harness and any model: Foundation Model APIs and Unity Gateway give governed model access, Document Intelligence turns documents into governed data with AI Functions, Agent Runtime hosts the agent on Databricks Apps with durable runs, managed memory and sessions live in Lakebase, Databricks Sandbox runs agent-written code in isolation, and MLflow traces and evaluates every step. The Agent Bricks CLI scaffolds, runs and deploys a project in a few commands, and Declarative Automation Bundles, notebooks and IDE integrations take agents, apps and models to production. No-code agents are built with Genie Agents.",
             caps:["Document Intelligence","Foundation Model APIs","Agent Runtime and Memory","Databricks Sandbox","Agent Bricks CLI","MLflow tracing","Automation Bundles","Any framework or harness"], rel:["Unity Gateway","MLflow","Genie Agents"] },
           cols:[] },
-        { kind:"panel", flex:"1 1 0", stack:true, bare:true,
-          head:{ n:"Any Agent / Client / App", ic:"agents",
-            long:"External AI agents, assistants, coding tools and applications connect to Databricks over MCP and reach Genie and its governed business context through the Genie MCP server, so they answer from the same definitions and permissions as Genie.",
-            caps:["Genie MCP","Managed MCP servers","Unity Catalog permissions"], rel:["Genie MCP","Unity Gateway"] },
-          logos:["OpenAI","Claude","Copilot","Codex","Cursor","Claude Code"], cols:[] },
-      ]} ],
-      mcp:{ n:"Genie MCP", ic:"gmcp",
-        long:"An MCP server that connects external agents and applications to Genie and to the governed business context in Genie Ontology, so any MCP client can ask questions of your data with Unity Catalog permissions applied.",
-        caps:["MCP server","Genie One","Unity Catalog permissions"], rel:["Genie Ontology","Genie One"] },
-      foot:{ n:"Genie Ontology", ic:"ontology", st:"GA", tag:"The agentic ontology for enterprise AI",
-        long:"The agentic ontology for enterprise AI: a shared business understanding beneath every Genie and agent. Learned knowledge is extracted from tables, queries, dashboards, pipelines and connected apps into a living graph of ontology snippets, modeled knowledge is curated and certified in Unity Catalog, and OntoRank ranks every snippet by relevance and authority while respecting each user's permissions. Lifted agent answer accuracy from ~50% to 84.5% on the Summit benchmark.",
-        caps:["OntoRank","Living knowledge graph","Genie Search","Unity Catalog Semantics"],
-        rel:["Unity Catalog","Genie One","Genie Agents"],
-        parts:{
-          learned:{ n:"Learned knowledge", s:"Automatically discovered context", ic:"ontology",
-            long:"Genie extracts definitions, concepts and relationships from your existing assets, such as tables, queries, dashboards, pipelines and connected apps, and organizes them as a dynamic graph of reusable ontology snippets you can review and edit.",
-            caps:["Ontology snippets","Connected sources","Organizational directories"], rel:["Genie Ontology","OntoRank"] },
-          modeled:{ n:"Modeled knowledge", s:"Explicitly defined business semantics", ic:"ucat",
-            long:"Unity Catalog Semantics lets your teams curate and certify key metrics, domains and business concepts, so agents work from authoritative definitions. When modeled and learned knowledge conflict, the modeled definition wins. Pages give each business term, entity or acronym one governed definition, organized by domain, and Genie One cites the Page when it answers.",
-            caps:["Metric Views","Domains","Pages","Certified assets"], rel:["Unity Catalog","Genie Ontology"] },
-          rank:{ n:"OntoRank", ic:"ontorank", words:["Authority","Relevance","Permissions"],
-            long:"Ranks ontology snippets by relevance and authority, and delivers context that respects each user's permissions, so every Genie and agent answer draws on the most trusted definition the user is allowed to see.",
-            caps:["Authority","Relevance","Permissions"], rel:["Genie Ontology","Unity Catalog"] },
-          search:{ n:"Genie Search", ic:"gsearch", tag:"AI Enterprise Search",
-            long:"Ask in plain language and get cited answers drawn from every connected source, with each source's own permissions applied.",
-            caps:["Cited answers","Connected sources","Source permissions"], rel:["Genie Ontology","Genie One"] } } }},
+      ]} ]},
 
     /* ------------------------- Unified Governance ------------------------- */
-    { id:"gov", name:"Unified Governance", ic:"zshield", sub:"Data + AI control and cost management", tone:"green", inline:true, blk:"bot",
+    { id:"gov", name:"AI Context + Control", ic:"zshield", sub:"Unified context, retrieval, and governance of data + AI", tone:"green", inline:true, blk:"bot",
       rows:[ { kind:"cards", items:[
-        { n:"Unity Catalog", ic:"ucat", st:"GA", caps:["Access","Semantics","Lineage","Observability"],
+        { n:"Unity Ontology", s:"Enterprise-wide Context", ic:"ontology", st:"GA", caps:["OntoRank","Living knowledge graph","Genie Search","Unity Catalog Semantics"],
+          long:"The agentic ontology for enterprise AI: a shared business understanding beneath every Genie and agent. Learned knowledge is extracted from tables, queries, dashboards, pipelines and connected apps into a living graph of ontology snippets, modeled knowledge is curated and certified in Unity Catalog, and OntoRank ranks every snippet by relevance and authority while respecting each user's permissions. Lifted agent answer accuracy from ~50% to 84.5% on the Summit benchmark.",
+          rel:["Unity Catalog","Genie One","Genie Agents"] },
+        { n:"Unity Catalog", s:"Data + AI Governance", ic:"ucat", st:"GA", caps:["Access","Semantics","Lineage","Observability"],
           long:"One governance model for data and AI: permissions and ABAC, column-level lineage, quality, discovery and classification. Anyone blocked from a table can request access where they work, and the request goes to its owner or your own approval tool. Catalog commits make Unity Catalog the record of every Delta and Iceberg table's state, so external engines read and write managed tables under the same policies. DAIS 2026 added three business-semantics capabilities for defining and governing shared business knowledge.",
           caps2:["Business Glossary","Domains","Metrics"],
-          rel:["Genie Ontology","Unity Gateway","OpenSharing"] },
-        { n:"Unity Gateway", ic:"gateway", st:"GA", caps:["Models","Security","Cost Optimization"],
+          rel:["Unity Ontology","Unity Gateway","OpenSharing"] },
+        { n:"Unity Gateway", s:"Multi-AI Access & Cost Control", ic:"gateway", st:"GA", caps:["Models","Security","Cost Optimization"],
           long:"Runtime governance for all AI, including agents running on other vendors' platforms and third-party coding tools: spend caps per employee and per agent, smart routing with fallback, contextual security policies, an MCP server registry and agent tracing via MLflow.",
           rel:["Agent Bricks","Omnigent OSS","Unity Catalog"] },
       ]} ]},
@@ -3497,14 +3513,14 @@ const ARCH = {
        stays a single row. */
     { id:"data", name:"Agentic Data", ic:"lakehouse", sub:"Unified, real-time data foundation", tone:"blue", inline:true, blk:"bot",
       rows:[ { kind:"cards", grid:3, items:[
-        { n:"Lakehouse", col:1, row:1, ic:"lakehouse", st:"GA", caps:["SQL Data Warehousing"],
+        { n:"Lakehouse", col:1, row:1, ic:"lakehouse", st:"GA", s:"SQL Data Warehousing",
           long:"Data warehousing on open formats with the medallion architecture. DAIS 2026 added Lakehouse//RT, a new warehouse type for millisecond-latency analytics directly on Delta and Iceberg, powered by the new Reyden engine.",
           caps2:["Medallion: bronze / silver / gold"],
           rel:["Unity Catalog","Lakehouse//RT","AI/BI","Delta Lake","Apache Iceberg"] },
-        { n:"Lakebase", col:2, row:1, ic:"lakebase", st:"GA", stByCloud:{gcp:"Beta"}, caps:["Serverless Postgres"],
+        { n:"Lakebase", col:2, row:1, ic:"lakebase", st:"GA", stByCloud:{gcp:"Beta"}, s:"Serverless Postgres",
           long:"Serverless Postgres fused to the lakehouse for operational workloads. DAIS 2026 added cross-cloud and cross-region disaster recovery, git-style sub-second branching, autonomous operations, and Lakebase Search: hybrid vector plus full-text retrieval in Postgres with 32x compression and 1B+ vector indexes.",
           rel:["Apps","LTAP"] },
-        { n:"Lakeflow", col:3, row:1, ic:"flow", st:"GA", caps:["Ingest • Transform • Orchestrate"],
+        { n:"Lakeflow", col:3, row:1, ic:"flow", st:"GA", s:"Ingest | Streaming | ETL",
           long:"Unified data engineering in one product: Lakeflow Connect for managed ingestion, Declarative Pipelines for transformation with built-in expectations, and Jobs for orchestration, so Bronze-to-Gold runs on governed, observable pipelines instead of stitched-together tools.",
           caps2:["Lakeflow Connect","Declarative Pipelines","Jobs"],
           rel:["Lakehouse","Lakeflow Designer","Unity Catalog"] },
@@ -3581,12 +3597,12 @@ const ARCH = {
         { n:"Audio & Speech", ic:"audio", long:"Call recordings, voice notes and meeting audio transcribed and indexed for retrieval.", what:"Call recordings, voice notes and meeting audio transcribed and indexed so speech becomes searchable, analyzable text.", users:"Contact-center, compliance and customer-experience analytics teams.", dataOut:{ batch:{ types:["unstructured"], vol:"1000s of hours of audio", interval:"After each call / session" } } },
         { n:"Other Binary Files", ic:"file", long:"Any other binary payload the business keeps: archives, logs, CAD and design files, firmware dumps, scientific and proprietary formats. Landed as Unity Catalog volumes so the files carry the same permissions, lineage and audit as tables, and are parsed on demand.", what:"Any other binary payload the business keeps (archives, CAD and design files, firmware dumps, scientific and proprietary formats), landed as Unity Catalog volumes and parsed on demand.", users:"Engineering, R&D and specialist domain teams.", dataOut:{ batch:{ types:["unstructured"], vol:"varies by payload", interval:"On ingest" } } },
       ]},
-      { box:"Streaming & IoT", ic:"stream", tiles:[
+      { box:"Streaming & IoT", ic:"stream", simple:3, tiles:[
         { n:"Event Streams", ic:"stream", long:"Kafka, Event Hubs, Kinesis and Pub/Sub topics consumed by Lakeflow streaming pipelines.", what:"Kafka, Event Hubs, Kinesis and Pub/Sub topics consumed directly by Lakeflow streaming pipelines for real-time processing.", users:"Streaming-platform and real-time analytics teams.", dataOut:{ stream:{ types:["semi-structured"], vol:"1000s-100k events/sec", interval:"Continuous" } } },
         { n:"Device & Sensor Data", core:true, ic:"iot", long:"Machine, vehicle and sensor telemetry arriving through an IoT gateway or pushed directly with Zerobus.", what:"Machine, vehicle and sensor telemetry arriving through an IoT gateway or pushed straight to the lakehouse with Zerobus.", users:"IoT, manufacturing and connected-product teams.", dataOut:{ stream:{ types:["semi-structured"], vol:"high-frequency sensor readings", interval:"Continuous (sub-second to seconds)" } } },
         { n:"Change Data Capture", ic:"cdc", long:"Row-level change streams from operational databases, applied continuously to lakehouse tables.", what:"Row-level insert/update/delete streams from operational databases, applied continuously so lakehouse tables track the source.", users:"Data-engineering teams keeping the lakehouse in sync with production.", dataOut:{ stream:{ types:["structured"], vol:"100s-1000s of changes/sec", interval:"Continuous" } } },
       ]},
-      { box:"External & Partner", ic:"partner", tiles:[
+      { box:"External & Partner", ic:"partner", simple:3, tiles:[
         { n:"Market & Reference Data", ic:"market", long:"Pricing, benchmark and reference feeds from external providers.", what:"Pricing, benchmark and reference feeds bought from external data providers to enrich internal analytics.", users:"Trading, risk, finance and analytics teams.", dataOut:{ batch:{ types:["structured"], vol:"MBs-GBs/day", interval:"Scheduled (intraday to daily)" } } },
         { n:"Partner Feeds", core:true, ic:"partner", long:"Partner and supplier data received over Delta Sharing or OpenSharing.", what:"Partner and supplier datasets received over Delta Sharing or OpenSharing, with no copy for Delta recipients.", users:"Supply-chain, partnerships and B2B analytics teams.", dataOut:{ batch:{ types:["structured", "semi-structured"], vol:"varies by partner", interval:"Shared / scheduled" } } },
         { n:"Public & Open Data", ic:"globe", long:"Open government, geospatial and demographic datasets.", what:"Open government, geospatial and demographic datasets blended with internal data for context.", users:"Data-science, policy and market-analytics teams.", dataOut:{ batch:{ types:["structured", "semi-structured"], vol:"MBs-GBs per dataset", interval:"Periodic refresh" } } },
@@ -3612,7 +3628,7 @@ const ARCH = {
        Databricks product. The Databricks ingest tools sit inside the arm above. */
     ing: { id:"ing", name:"External Ingestion", groups:[
       { box:"Cloud ETL", ic:"etl", from:"ingest", tiles:[] },
-      { box:"3rd Party", ic:"zplug", simple:2, tiles:[
+      { box:"3rd Party", ic:"zplug", simple:3, tiles:[
         { n:"Managed ELT", ic:"etl", long:"Third-party managed connectors (Fivetran, Airbyte and similar) landing SaaS and database sources into the lakehouse, used where a source is not yet covered by Lakeflow Connect.", what:"Third-party managed connectors (Fivetran, Airbyte and similar) that land SaaS and database sources into the lakehouse where a source is not yet covered by Lakeflow Connect.", users:"Data engineers and analytics teams onboarding long-tail SaaS and database sources.", dataOut:{ batch:{ types:["structured","semi-structured"], vol:"GBs/day of connector syncs", interval:"Scheduled syncs (15 min to daily)" } } },
         { n:"Custom ETL Tool", ic:"etl", long:"Incumbent ETL estates (Informatica, Talend, DataStage and similar) that keep writing to the lakehouse during a migration, typically assessed and converted with Lakebridge or Genie Migrate.", what:"Incumbent ETL estates (Informatica, Talend, DataStage and similar) that keep writing to the lakehouse during a migration, typically assessed and converted with Lakebridge or Genie Migrate.", users:"Migration and platform teams retiring legacy ETL.", dataOut:{ batch:{ types:["structured"], vol:"existing pipeline outputs", interval:"Existing job schedules during migration" } } },
         { n:"Streaming Brokers", ic:"stream", conn:"kafka", long:"Kafka, Confluent, MSK and equivalent brokers already in place, consumed by Lakeflow streaming pipelines or replaced by Zerobus for new producers.", what:"Kafka, Confluent, MSK and equivalent brokers already in place, consumed by Lakeflow streaming pipelines or replaced by Zerobus for new producers.", users:"Streaming and platform engineers.", dataOut:{ stream:{ types:["semi-structured"], vol:"event streams", interval:"Continuous" } } },
@@ -3800,7 +3816,7 @@ const ARCH = {
          top band, where Genie Agents now lead: an app is another client of the
          platform, arriving and leaving through the same governed door. An
          industry view specialises these four. */
-      { box:"Databricks Apps", ic:"apps", tiles:[
+      { box:"Databricks Apps", ic:"apps", simple:2, tiles:[
 {"n":"Store Command Centre","s":"Retail","ic":"gauge","long":"Traffic, conversion and labor against plan on Databricks Apps over Lakebase."},
 {"n":"NOC War Room","s":"Telecommunication","ic":"gauge","long":"Live alarms, subscriber impact and restoration progress on Databricks Apps over Lakebase."},
 {"n":"Claims Command Center","s":"Insurance","ic":"gauge","long":"The screen the claims desk runs the day from: severity, fraud and subrogation scores on every open claim, next-best-action and reserve guidance, on Databricks Apps over Lakebase."},
@@ -3808,7 +3824,7 @@ const ARCH = {
 ]},
       /* Certified AI/BI dashboards the business reads, built on governed Metric
          Views rather than a private query. An industry view specialises these. */
-      { box:"AI/BI Dashboards", ic:"aibi", tiles:[
+      { box:"AI/BI Dashboards", ic:"aibi", simple:2, tiles:[
 {"n":"Comp Sales & Margin","s":"Retail","ic":"aibi","long":"Comparable sales, gross margin after markdowns and category performance on certified Metric Views.","kpis":["Comparable sales","Gross margin","Markdown rate","Sell-through","Basket size"],"teams":["Merchant Leadership","Merchandising","Planning & Allocation"]},
 {"n":"Network Performance","s":"Telecommunication","ic":"aibi","long":"Cell and transport KPIs, alarms and restoration times on certified views.","kpis":["Dropped-call rate","Alarm-to-restoration","Cell availability","Transport utilisation","Outage impact"],"teams":["Network Operations","CEO & CTO Office","Data Engineers"]},
 {"n":"Plant OEE & Downtime","s":"Manufacturing","ic":"aibi","long":"Line and shift OEE, downtime pareto and throughput on certified Metric Views.","kpis":["OEE","Availability","Performance","Quality rate","Downtime by reason"],"teams":["Plant Leadership","Production & Scheduling","Continuous Improvement"]},
@@ -3821,7 +3837,7 @@ const ARCH = {
          say one thing: what the platform is used for. Last group on the rail, in
          this board and in every industry board, so the rail reads the same way
          whichever industry is selected. */
-      { box:"Agent Harnesses", ic:"agents", tiles:[
+      { box:"Agent Harnesses", ic:"agents", simple:4, tiles:[
         { n:"Omnigent OSS", s:"Databricks, open source", ic:"omni",
           long:"Open-source meta-harness that sits above existing agent frameworks (LangGraph, CrewAI and others), enabling agent composition, collaboration and centralised governance from one interface.",
           caps:["Build","Deploy","Optimize","Govern"], rel:["Agent Bricks","Unity Gateway"] },
@@ -4226,6 +4242,7 @@ async function applyIndustry(id, remember){
      that no longer exists and is captioned for the previous industry. */
   refreshDrawer();
   fitBoard();
+  motionWake();
   if(remember) playIntro("short");
 }
 
@@ -4714,7 +4731,7 @@ function productCard(t, arr, section, grow){
     `<span class="pico">${titleIcon(t,"")}</span>` +
     `<span class="ptxt">` +
       `<span class="p-name">${esc(t.n)}</span>` +
-      (full && t.s ? `<span class="p-sub">${esc(T(t.s))}</span>` : "") +
+      (t.s ? `<span class="p-sub">${esc(T(t.s))}</span>` : "") +
       (full ? capsHtml(t.caps) : "") +
     `</span>`;
   reg(b, t, arr, section);
@@ -4723,7 +4740,6 @@ function productCard(t, arr, section, grow){
 
 /* ---------- Genie / Agent Bricks inner panel ---------- */
 function panelEl(g, section){
-  const full = !simpleView();
   const p = document.createElement("div");
   p.className = "panel" + (g.stack ? " stack" : "");
   if(g.flex) p.style.flex = g.flex;
@@ -4737,7 +4753,7 @@ function panelEl(g, section){
     `<span class="ph-top">${g.logos ? "" : `<span class="pico">${titleIcon(g.head,"")}</span>`}` +
       `<span class="ph-name">${esc(T(g.head.n))}</span></span>` +
     (g.logos ? `<span class="ph-logos">${g.logos.map(agentLogo).join("")}</span>` : "") +
-    (full && g.head.s && !g.bare ? `<span class="ph-sub">${esc(T(g.head.s))}</span>` : "");
+    (g.head.s && !g.bare ? `<span class="ph-sub">${esc(T(g.head.s))}</span>` : "");
   reg(hb, g.head, null, section);
   head.appendChild(hb);
   p.appendChild(head);
@@ -4749,12 +4765,15 @@ function panelEl(g, section){
     col.className = "pcol";
     col.innerHTML =
       `<span class="pc-top"><span class="tagpill">${titleIcon(c,"")}${esc(T(c.tag || c.n))}</span></span>` +
-      (full && c.desc && !g.bare ? `<span class="pc-desc">${esc(T(c.desc))}</span>` : "");
+      (c.desc && !g.bare ? `<span class="pc-desc">${esc(T(c.desc))}</span>` : "") +
+      (c.subs ? `<span class="pc-subs">${c.subs.map(x=>`<span class="tagpill">${esc(T(x.label || x.n))}</span>`).join("")}</span>` : "");
     reg(col, c, g.cols, section);
+    col.querySelectorAll(".pc-subs > .tagpill").forEach((el,i)=> reg(el, c.subs[i], c.subs, section));
     cols.appendChild(col);
   });
   addBtn(g.cols, section, cols);
   p.appendChild(cols);
+  if(g.verbs) p.insertAdjacentHTML("beforeend", `<div class="ph-verbs">${g.verbs.map(v=>`<span>${esc(T(v))}</span>`).join("")}</div>`);
 
   if(g.side && g.side.length){
     const side = document.createElement("div");
@@ -4871,7 +4890,7 @@ function plainCol(item, arr, section){
   b.innerHTML =
     `<span class="pl-name">${item.ic ? titleIcon(item,"pl-ic") : ""}` +
       `<span>${esc(T(item.n))}</span></span>` +
-    (item.s && !simpleView() ? `<span class="pl-sub">${esc(T(item.s))}</span>` : "");
+    (item.s ? `<span class="pl-sub">${esc(T(item.s))}</span>` : "");
   reg(b, item, arr, section);
   return b;
 }
@@ -4948,11 +4967,10 @@ function renderBand(band, target){
   const lbl = document.createElement("div");
   lbl.className = "band-lbl";
   lbl.dataset.en = band.name;
-  const full = !simpleView();
   lbl.innerHTML = `<div class="bl-name">${band.ic ? svg(band.ic,"bl-ic") : ""}` +
       `<span>${esc(T(band.name))}</span></div>` +
-    (full && band.sub ? `<div class="bl-sub">${esc(T(band.sub))}</div>` : "");
-  if(!genie) el.appendChild(lbl);
+    (band.sub ? `<div class="bl-sub">${esc(T(band.sub))}</div>` : "");
+  if(!genie || band.lbl) el.appendChild(lbl);
 
   const body = document.createElement("div");
   body.className = "band-body";
@@ -4986,7 +5004,7 @@ function renderBand(band, target){
     }
     body.appendChild(r);
   });
-  if(genie) body.appendChild(genieArrows(band, body.querySelector(":scope > .band-row.mixed")));
+  if(genie && band.foot) body.appendChild(genieArrows(band, body.querySelector(":scope > .band-row.mixed")));
 
   if(band.foot) body.appendChild(ontoBox(band.foot, band.name));
 
@@ -5172,7 +5190,7 @@ function renderTop(target){
 
 /* ---------- full build ---------- */
 const CUSTOM_LS = "dbxarch.dais2026.custom";
-const SCHEMA = 58;  /* bump whenever the shape OR the baked-in content of a persisted branch changes */
+const SCHEMA = 62;  /* bump whenever the shape OR the baked-in content of a persisted branch changes */
 /* Keys inside a provider dataset that hold tile arrays. Every surface that shows
    provider-specific content reads from this list, so adding a surface later means
    adding one key here rather than hunting for loops. */
@@ -5341,9 +5359,9 @@ const TITLE_TILES = {
     long:"The whole platform in one box: a unified, open platform for building, deploying, sharing and maintaining enterprise data, analytics and AI. It uses AI to understand the semantics of your data, optimises performance and infrastructure automatically, and keeps your data in your own cloud storage." },
   "Agentic Apps": { n:"Agentic Apps", ic:"apps", s:"Deploy agents at scale to transform work",
     long:"The delivery layer of the platform: the surfaces that put agents and data in front of end users, Databricks Apps for governed custom apps and the agents deployed on Agent Runtime, AI/BI dashboards, and served model endpoints. Each is billed and governed as its own product; 'Agentic Apps' is the architecture role they share, not a single SKU." },
-  "Agentic Work": { n:"Agentic Work", ic:"agents", s:"Data-smart coworkers for every employee",
-    long:"The business-facing half of the platform and its two agent surfaces. Genie turns Databricks into a data-smart coworker for every employee, with no-code Genie Agents anyone can build; Agent Bricks is the developer platform for custom agents written in code. Both are grounded in governed data and Genie Ontology." },
-  "Unified Governance": { n:"Unified Governance", ic:"zshield", s:"Data + AI control and cost management",
+  "Agentic Dev & Work": { n:"Agentic Dev & Work", ic:"agents", s:"Data-smart coworkers for business users & builders",
+    long:"The business-facing half of the platform and its two agent surfaces. Genie turns Databricks into a data-smart coworker for every employee, with no-code Genie Agents anyone can build; Agent Bricks is the developer platform for custom agents written in code. Both are grounded in governed data and Unity Ontology." },
+  "AI Context + Control": { n:"AI Context + Control", ic:"zshield", s:"Unified context, retrieval, and governance of data + AI",
     long:"Unity Catalog is the single governance layer over data and AI. Tables, models, MCP servers, functions and connections are all securables under the same grants and attribute-based policies, with lineage, discovery and cost controls on top." },
   "Agentic Data": { n:"Agentic Data", ic:"lakehouse", s:"Unified, real-time data foundation",
     long:"The data foundation: Lakeflow ingests and transforms data, open Delta and Iceberg tables store one copy, and Lakebase adds a managed Postgres OLTP path, so analytical and operational workloads run side by side on the same governed data." },
@@ -5802,13 +5820,12 @@ function citeLinks(t){
 const CHIP_ALIAS = {
   "AI/BI Dashboards":"AI/BI", "AI/BI Genie":"Genie",
   "Declarative Pipelines":"Lakeflow", "Spark Declarative Pipelines":"Lakeflow",
-  "Jobs":"Lakeflow", "Data engineering":"Lakeflow", "Ingest • Transform • Orchestrate":"Lakeflow",
+  "Jobs":"Lakeflow", "Data engineering":"Lakeflow",
   "Spark Connect":"Apache Spark",
   "100+ connectors":"Lakeflow Connect", "CDC":"Lakeflow Connect",
   "Schema evolution":"Delta Lake", "Managed tables":"Delta Lake",
   "Iceberg v3":"Apache Iceberg", "Reyden engine":"Lakehouse//RT",
   "Kafka / Kinesis / Event Hubs":"Streaming", "Real-Time Mode":"Streaming", "Exactly-once":"Streaming",
-  "Serverless Postgres":"Lakebase", "SQL Data Warehousing":"SQL Warehouses",
   "Model registry":"MLflow", "Tracking":"MLflow", "Evaluation":"MLflow", "Tracing":"MLflow",
   "Models":"Model Serving",
   "Business Glossary":"Unity Catalog", "Domains":"Unity Catalog", "Access":"Unity Catalog",
@@ -5824,7 +5841,7 @@ const CHIP_ALIAS = {
   "MCP assistants":"Any MCP Harness",
   "MLflow tracing":"MLflow",
   "Any framework or harness":"Agent Runtime",
-  "Living knowledge graph":"Genie Ontology",
+  "Living knowledge graph":"Unity Ontology",
   "Unified profiles":"CustomerLake", "Segmentation":"CustomerLake", "Campaign activation":"CustomerLake",
 };
 /* Real features with a stable databricks.com product page but no LINKS entry. */
@@ -7192,9 +7209,10 @@ function wordRoom(b, k){
   const p = b.parentElement;
   if(!p || !/flex$/.test(getComputedStyle(p).display) || /^(absolute|fixed)$/.test(getComputedStyle(b).position)) return Infinity;
   const cs = getComputedStyle(p), pr = p.getBoundingClientRect(), br = b.getBoundingClientRect();
+  const padL = parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), padR = parseFloat(cs.paddingRight) + parseFloat(cs.borderRightWidth);
   return getComputedStyle(b).direction === "rtl"
-    ? (br.right - pr.left) / k - parseFloat(cs.paddingLeft) - parseFloat(cs.borderLeftWidth)
-    : (pr.right - br.left) / k - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
+    ? (Math.min(br.right, pr.right - padR * k) - pr.left) / k - padL
+    : (pr.right - Math.max(br.left, pr.left + padL * k)) / k - padR;
 }
 function besideText(b, k){
   const cs = getComputedStyle(b);
@@ -9340,7 +9358,7 @@ function exportType(kind, on){
   b.style.removeProperty("--deck-chip");
   for(let i = 0, px = 0; ; i++){
     fitBoard();
-    if(!on || i === 6) break;
+    if(!on || i === 10) break;
     const next = DECK_CHIP_PT / EXPORT_PT[kind](board.offsetWidth, board.offsetHeight);
     if(Math.abs(next - px) < 0.005) break;
     b.style.setProperty("--deck-chip", (px = next) + "px");
@@ -12459,7 +12477,9 @@ function balanceHalves(){
     .getPropertyValue("--headgap")) || 0;
   /* the head sits above the upper block and inside the same outline, so it
      counts towards that half's height and not towards the lower one's */
+  [top, low].forEach(el=> el.style.alignSelf = "start");
   padToTaller(top, low, head.offsetHeight + gap);
+  [top, low].forEach(el=> el.style.alignSelf = "");
 }
 function balanceBands(){
   const top = document.getElementById("topband"), bot = document.getElementById("cloud");
@@ -12684,28 +12704,17 @@ window.addEventListener("resize", scheduleFit);
 new ResizeObserver(scheduleFit).observe(document.querySelector(".board"));
 
 const MOTION_REST_MS = 5000;
-(function motionRest(){
+const motionWake = (function(){
   const body = document.body;
-  let last = 0, timer = 0;
-  function rest(){
-    const left = MOTION_REST_MS - (performance.now() - last);
-    if(left > 0){ timer = setTimeout(rest, left); return; }
-    timer = 0;
-    body.classList.add("motion-rest");
-  }
+  let timer = 0;
+  function rest(){ clearTimeout(timer); timer = 0; body.classList.add("motion-rest"); }
   function wake(){
-    last = performance.now();
     if(body.classList.contains("motion-rest")){ body.classList.remove("motion-rest"); syncFlows(); }
-    if(!timer) timer = setTimeout(rest, MOTION_REST_MS);
+    clearTimeout(timer); timer = setTimeout(rest, MOTION_REST_MS);
   }
-  ["pointermove", "pointerdown", "keydown", "wheel"].forEach(t=>
-    window.addEventListener(t, wake, { capture:true, passive:true }));
-  document.addEventListener("visibilitychange", ()=>{
-    if(!document.hidden){ wake(); return; }
-    clearTimeout(timer); timer = 0;
-    body.classList.add("motion-rest");
-  });
+  document.addEventListener("visibilitychange", ()=>{ if(document.hidden) rest(); });
   wake();
+  return wake;
 })();
 
 /* The other half of liveUrl(): a link written into an exported PDF or deck has
@@ -12795,7 +12804,7 @@ function paintBrandLogo(){
    query so no CDN edge can answer it): when its build differs from this build,
    reload once onto a cache-busting URL so the browser must pull the new HTML.
    BUILD here and app/version.json MUST be bumped together on every deploy. */
-const BUILD = "0.7.1";
+const BUILD = "0.7.2";
 async function staleReload(){
   try {
     const r = await fetch(APP_BASE + "version.json?_=" + Date.now(), { cache:"no-store" });

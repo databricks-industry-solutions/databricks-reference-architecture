@@ -80,6 +80,7 @@ sources:
             interval: Continuous (sub-second)
   - name: Records & Jail
     icon: erp
+    simplified: 2
     tiles:
       - name: Mark43 RMS
         icon: db
@@ -136,6 +137,7 @@ sources:
             interval: Continuous
   - name: Digital Evidence
     icon: media
+    simplified: 2
     tiles:
       - name: Axon Evidence
         icon: media
@@ -340,6 +342,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: RapidSOS API
         icon: api
@@ -543,6 +546,7 @@ consumers:
         summary: Analyst notebooks, VS Code and JetBrains against governed incident, call and evidence data.
   - name: Public & Partners
     icon: partner
+    simplified: 3
     tiles:
       - name: Community Portal
         icon: globe
@@ -622,6 +626,7 @@ consumers:
         summary: Predicted calls for service by hour and location so ambulances are staged where the next call will fall instead of chasing it across town.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Response Performance
         icon: aibi

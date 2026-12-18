@@ -143,6 +143,7 @@ sources:
             interval: Daily refresh + intraday updates
   - name: Risk & Pricing
     icon: gauge
+    simplified: 2
     tiles:
       - name: Murex MX.3
         icon: gauge
@@ -382,6 +383,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Market Data Bus
         icon: stream
@@ -590,7 +592,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -629,6 +631,7 @@ consumers:
         summary: Surveillance alerts and cases pushed to the investigation queue analysts already work.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: MiFID II / CAT Filings
         icon: gavel
@@ -671,6 +674,7 @@ consumers:
         summary: Where quants build, backtest and promote signals from notebook to monitored pipeline against governed tick and factor data.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Revenue & Inventory
         icon: aibi
@@ -726,6 +730,7 @@ consumers:
           - Regulatory reporting
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

@@ -73,7 +73,7 @@ sources:
             interval: Daily / on rate change
   - name: Claims Systems
     icon: opdb
-    simplified: 2
+    simplified: 4
     tiles:
       - name: Guidewire ClaimCenter
         icon: erp
@@ -218,6 +218,7 @@ sources:
             interval: Daily agency downloads
   - name: Risk & External Data
     icon: market
+    simplified: 3
     tiles:
       - name: Verisk ISO
         icon: market
@@ -339,6 +340,7 @@ sources:
             interval: Queried on demand (federated)
   - name: Data Formats
     icon: zbraces
+    simplified: 2
     tiles:
       - name: 'ACORD P&C XML'
         icon: zbraces
@@ -555,6 +557,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
+    simplified: 2
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -567,6 +570,7 @@ consumers:
         summary: Actuarial and data-science notebooks and IDEs against governed policy, claim and exposure data.
   - name: Distribution & Partners
     icon: partner
+    simplified: 3
     tiles:
       - name: Agent & Broker Portal
         icon: api
@@ -621,6 +625,7 @@ consumers:
         summary: Reinsurers, MGAs and audit partners reading governed live tables that reduce routine file duplication.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Claims Command Center
         icon: gauge
@@ -695,7 +700,6 @@ consumers:
           - Chief Distribution Officer
   - name: Agent Harnesses
     icon: agents
-    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

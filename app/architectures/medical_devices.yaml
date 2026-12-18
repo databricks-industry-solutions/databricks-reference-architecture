@@ -327,6 +327,7 @@ sources:
             interval: Queried on demand (federated)
   - name: Data Formats
     icon: zbraces
+    simplified: 4
     tiles:
       - name: 'ISO/IEEE 11073'
         icon: zbraces
@@ -572,6 +573,7 @@ consumers:
         summary: Engineering and data-science notebooks against governed device and quality data.
   - name: Providers & Partners
     icon: partner
+    simplified: 2
     tiles:
       - name: Provider FHIR Exchange
         icon: api
@@ -629,6 +631,7 @@ consumers:
         summary: Suppliers, CMOs and registries reading live tables with no copy and no egress duplication.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: CAPA Command Center
         icon: gavel
@@ -648,6 +651,7 @@ consumers:
         summary: Where regulatory affairs assembles UDI, 510(k) and MDR submissions from governed device, design-history and complaint tables.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Complaint & CAPA
         icon: aibi
@@ -703,6 +707,7 @@ consumers:
           - Regulatory affairs
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

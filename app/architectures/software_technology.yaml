@@ -74,7 +74,7 @@ sources:
             interval: Hourly
   - name: Billing & Metering
     icon: market
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Stripe Billing
         icon: market
@@ -255,6 +255,7 @@ sources:
             interval: Continuous (webhook)
   - name: Support & Back Office
     icon: chat
+    simplified: 2
     tiles:
       - name: Zendesk Support
         icon: chat
@@ -362,6 +363,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Kafka Event Streams
         icon: eventbus
@@ -620,6 +622,7 @@ consumers:
         summary: Plan limits and feature flags pushed back to the app so entitlements match the contract.
   - name: Partners & Sharing
     icon: share
+    simplified: 2
     tiles:
       - name: Customer Data Products
         icon: product
@@ -642,6 +645,7 @@ consumers:
         summary: GDPR and CCPA subject access and deletion requests anchored on one governed customer record that coordinates discovery across source, derived and downstream systems, with fulfillment through the applicable system workflows.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Growth Command Center
         icon: zfunnel
@@ -717,6 +721,7 @@ consumers:
           - Applied ML Scientists
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

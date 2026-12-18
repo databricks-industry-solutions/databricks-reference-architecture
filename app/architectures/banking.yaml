@@ -165,6 +165,7 @@ sources:
             interval: Hourly
   - name: Risk & Finance
     icon: chart
+    simplified: 3
     tiles:
       - name: Moody's RiskCalc
         icon: chart
@@ -211,6 +212,7 @@ sources:
             interval: Daily / monthly / quarterly cycles
   - name: Open Banking
     icon: api
+    simplified: 2
     tiles:
       - name: Plaid Aggregation
         icon: api
@@ -513,7 +515,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -526,6 +528,7 @@ consumers:
         summary: Model development notebooks on governed customer data.
   - name: Partners & Networks
     icon: partner
+    simplified: 2
     tiles:
       - name: Card Network Files
         icon: api
@@ -661,6 +664,7 @@ consumers:
           - Chief Credit Officer & CFO
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

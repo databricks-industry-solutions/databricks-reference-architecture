@@ -3,7 +3,7 @@ description: 'Health systems and hospitals: EHR clinical data, revenue cycle, ca
 sources:
   - name: EHR & Clinical
     icon: erp
-    simplified: 3
+    simplified: 4
     tiles:
       - name: Epic Caboodle
         icon: db
@@ -174,6 +174,7 @@ sources:
             interval: Continuous sensor stream
   - name: Operations & Staffing
     icon: people
+    simplified: 3
     tiles:
       - name: TeleTracking Capacity
         icon: gauge
@@ -239,6 +240,7 @@ sources:
             interval: Queried on demand (federated)
   - name: Data Formats
     icon: zbraces
+    simplified: 3
     tiles:
       - name: 'HL7 v2'
         icon: zbraces
@@ -282,6 +284,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: HL7 FHIR Bulk Data
         icon: api
@@ -555,6 +558,7 @@ consumers:
         summary: Occupational health and direct-contract outcomes reported to self-insured employers.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: CMS Quality Programs
         icon: gavel
@@ -576,6 +580,7 @@ consumers:
         summary: Researchers, payers and affiliates reading governed live tables that reduce routine file exports.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Capacity Command Centre
         icon: gauge
@@ -595,6 +600,7 @@ consumers:
         summary: Clinician-reviewed early warning from vitals, labs and nursing assessments to support timely bedside assessment.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Volume, LOS & Margin
         icon: aibi

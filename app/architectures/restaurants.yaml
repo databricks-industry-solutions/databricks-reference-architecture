@@ -230,6 +230,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Weather & Events API
         icon: globe
@@ -273,6 +274,7 @@ cloud_integrations:
 pipelines:
   - name: Business
     icon: zbrief
+    simplified: 3
     tiles:
       - name: Brand Leadership
         mark: Genie One
@@ -481,6 +483,7 @@ consumers:
           - crunchtime
   - name: Franchise & Delivery
     icon: partner
+    simplified: 3
     tiles:
       - name: Franchisee Portal
         icon: share
@@ -498,6 +501,7 @@ consumers:
         summary: Distributor case fills exchanged without emailed order spreadsheets.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: Food Safety Audits
         icon: gavel
@@ -519,6 +523,7 @@ consumers:
         summary: Franchisees, auditors and partners reading live tables with no copy.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Store Performance
         icon: gauge
@@ -538,6 +543,7 @@ consumers:
         summary: P&L, audit scores and compliance by franchisee on one surface.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Comp Sales & Operations
         icon: aibi
@@ -593,6 +599,7 @@ consumers:
           - Brand Leadership
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

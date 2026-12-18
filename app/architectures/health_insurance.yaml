@@ -463,6 +463,7 @@ consumers:
           - symplr
   - name: Provider & Members
     icon: partner
+    simplified: 2
     tiles:
       - name: Provider Portal Data
         icon: share
@@ -498,6 +499,7 @@ consumers:
         summary: Employers, providers and regulators reading live tables with no copy and no egress duplication.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Care Manager Console
         icon: people
@@ -572,6 +574,7 @@ consumers:
           - Pharmacy Integrity
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni

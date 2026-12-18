@@ -54,7 +54,7 @@ sources:
             interval: Continuous equipment telemetry
   - name: Design & IP
     icon: sheet
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Synopsys Fusion Design
         icon: sheet
@@ -287,6 +287,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: SEMI E134 Data Collection
         icon: stream
@@ -511,6 +512,7 @@ consumers:
         summary: Engineering notebooks against governed MES, test and equipment data.
   - name: Distribution & Partners
     icon: partner
+    simplified: 3
     tiles:
       - name: Foundry Partner Portal
         icon: api
@@ -541,6 +543,7 @@ consumers:
         summary: Predicted tool removals raised as maintenance work orders on technician devices.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: Export & Trade Compliance
         icon: gavel
@@ -560,7 +563,6 @@ consumers:
         summary: Fabless customers and OSAT partners reading live tables via Delta Sharing.
   - name: Databricks Apps
     icon: apps
-    simplified: 2
     tiles:
       - name: Fab Control Tower
         icon: gauge

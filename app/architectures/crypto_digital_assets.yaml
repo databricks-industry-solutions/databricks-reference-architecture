@@ -139,6 +139,7 @@ sources:
             interval: Continuous fixings, batch load
   - name: Custody & Wallets
     icon: key
+    simplified: 2
     tiles:
       - name: Fireblocks Custody
         icon: key
@@ -214,6 +215,7 @@ sources:
             interval: Continuous (events)
   - name: Compliance & Analytics
     icon: zshield
+    simplified: 2
     tiles:
       - name: Chainalysis KYT
         icon: zshield
@@ -390,6 +392,7 @@ cloud_integrations:
     tiles: []
   - name: 3rd Party
     icon: zplug
+    simplified: 2
     tiles:
       - name: Kafka Trade Events
         icon: eventbus
@@ -577,7 +580,7 @@ consumers:
   - name: BI & Productivity
     icon: chart
     from: bi
-    simplified: 2
+    simplified: 3
     tiles:
       - name: Tableau / Power BI
         icon: chart
@@ -618,6 +621,7 @@ consumers:
         summary: Reconciled settlement and fee postings written to the core ledger in the system finance already closes the books in.
   - name: Regulatory & Reporting
     icon: gavel
+    simplified: 2
     tiles:
       - name: SAR & Regulatory
         icon: gavel
@@ -645,6 +649,7 @@ consumers:
         summary: Decoded, enriched on-chain datasets monetised to the wider ecosystem as governed, contracted products.
   - name: Databricks Apps
     icon: apps
+    simplified: 2
     tiles:
       - name: Surveillance Desk
         icon: gauge
@@ -664,6 +669,7 @@ consumers:
         summary: Fiat and crypto liquidity, stablecoin reserves and settlement exposure across venues, banks and custodians in near real time, so treasury moves funds before a shortfall.
   - name: AI/BI Dashboards
     icon: aibi
+    simplified: 2
     tiles:
       - name: Trading & Liquidity
         icon: aibi
@@ -719,6 +725,7 @@ consumers:
           - Chief Risk Officer
   - name: Agent Harnesses
     icon: agents
+    simplified: 4
     tiles:
       - name: Omnigent OSS
         icon: omni
