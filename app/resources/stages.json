@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-18",
  "missing": {},
  "products": {
   "AI Search": {
@@ -57,11 +57,6 @@
    "azure": "GA",
    "gcp": "GA"
   },
-  "Genie Ontology": {
-   "aws": "GA",
-   "azure": "GA",
-   "gcp": "GA"
-  },
   "LTAP": {
    "aws": "Beta",
    "azure": "Beta",
@@ -88,6 +83,11 @@
    "gcp": "GA"
   },
   "Lakehouse//RT": {
+   "aws": "Public Preview",
+   "azure": "Public Preview",
+   "gcp": "Public Preview"
+  },
+  "Lakewatch": {
    "aws": "Beta",
    "azure": "Beta",
    "gcp": "Beta"
@@ -127,6 +127,11 @@
    "azure": "GA",
    "gcp": "GA"
   },
+  "Unity Ontology": {
+   "aws": "GA",
+   "azure": "GA",
+   "gcp": "GA"
+  },
   "Zerobus": {
    "aws": "GA",
    "azure": "GA",
@@ -136,7 +141,6 @@
  "source": "https://docs.databricks.com/aws/en/release-notes/release-types",
  "undocumented": [
   "CustomerLake",
-  "Lakewatch",
   "Unity Catalog OSS"
  ]
 }
