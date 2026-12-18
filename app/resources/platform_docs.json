@@ -6,6 +6,11 @@
 "st": "Beta"
 },
 {
+"n": "Adobe Analytics",
+"p": "ingestion/lakeflow-connect/adobe-analytics",
+"st": "Beta"
+},
+{
 "n": "Adobe Commerce",
 "p": "ingestion/lakeflow-connect/adobe-commerce",
 "st": "Beta"
@@ -48,6 +53,11 @@
 {
 "n": "Apache Kafka",
 "p": "ingestion/lakeflow-connect/kafka",
+"st": "Beta"
+},
+{
+"n": "Appfigures",
+"p": "ingestion/lakeflow-connect/appfigures",
 "st": "Beta"
 },
 {
@@ -316,6 +326,11 @@
 "st": "Beta"
 },
 {
+"n": "SentinelOne Activity Logs",
+"p": "ingestion/lakeflow-connect/sentinel-one-activity-logs",
+"st": "Private Preview"
+},
+{
 "n": "ServiceNow",
 "p": "ingestion/lakeflow-connect/servicenow",
 "st": "GA"
@@ -328,6 +343,11 @@
 {
 "n": "Smartsheet",
 "p": "ingestion/lakeflow-connect/smartsheet-overview",
+"st": "Beta"
+},
+{
+"n": "Snyk Audit Logs",
+"p": "ingestion/lakeflow-connect/snyk-audit-logs",
 "st": "Beta"
 },
 {
@@ -353,6 +373,11 @@
 {
 "n": "TikTok Ads",
 "p": "ingestion/lakeflow-connect/tiktok-ads",
+"st": "Beta"
+},
+{
+"n": "Twilio",
+"p": "ingestion/lakeflow-connect/twilio",
 "st": "Beta"
 },
 {
@@ -398,6 +423,11 @@
 {
 "n": "Xero",
 "p": "ingestion/lakeflow-connect/xero",
+"st": "Beta"
+},
+{
+"n": "YouTube Analytics",
+"p": "ingestion/lakeflow-connect/youtube-analytics",
 "st": "Beta"
 },
 {
