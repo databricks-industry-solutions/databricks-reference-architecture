@@ -914,7 +914,7 @@ agent_usecases:
           - title: Democratizing big data and ML at McGraw-Hill
             url: https://www.databricks.com/blog/2017/10/18/using-databricks-democratize-big-data-machine-learning-mcgraw-hill-education.html
           - title: Data analytics and AI in education
-            url: https://www.databricks.com/solutions/industries/education
+            url: https://www.databricks.com/solutions/industries/higher-education-industry-solutions
       - name: At-Risk & Retention
         short: Retention
         icon: people
@@ -932,7 +932,7 @@ agent_usecases:
           - title: GoGuardian improves learning outcomes with Databricks
             url: https://www.databricks.com/customers/goguardian
           - title: Data analytics and AI in education
-            url: https://www.databricks.com/solutions/industries/education
+            url: https://www.databricks.com/solutions/industries/higher-education-industry-solutions
       - name: Automated Scoring
         short: Assessment
         icon: gauge
@@ -979,7 +979,7 @@ agent_usecases:
           - title: 'AI applications: tools, use cases and platforms'
             url: https://www.databricks.com/blog/ai-applications
           - title: Data analytics and AI in education
-            url: https://www.databricks.com/solutions/industries/education
+            url: https://www.databricks.com/solutions/industries/higher-education-industry-solutions
       - name: Subscription Churn
         short: Retention
         icon: market
