@@ -181,6 +181,8 @@ app/
   ai/                      the AI Architecture Assistant: app.py serves the shared board and injects
                            ai.css and ai.js (see app/ai/README.md)
   mcp/                     MCP server exposing the reference architectures as tools (see app/mcp/README.md)
+.github/workflows/         the weekly refresh: every Monday it runs the refreshes below and opens a pull request
+                           with what changed
 docs/                      the GIFs in this README, recorded by tools/readme_gifs.js
 tools/                     generators and gates: palettes (palgen.py), product marks and cloud logos (markgen.py),
                            the installer (build_installer.py), region data (scrape_regions.py),
@@ -188,7 +190,8 @@ tools/                     generators and gates: palettes (palgen.py), product m
                            certification and demo catalogs (build_academy.py,
                            build_certifications.py, build_demos.py), the platform and content
                            refreshes (refresh_public_data.py, refresh_content.py with
-                           refresh_videos.py), the outcome-map use-case list (outcome_map.json),
+                           refresh_videos.py), the link refresh (refresh_links.py), the outcome-map
+                           use-case list (outcome_map.json),
                            the README GIFs (readme_gifs.js), and the region, stage, height,
                            layout, link, highlight, label-fit, i18n, export, performance, share
                            and YAML checks run before a board ships

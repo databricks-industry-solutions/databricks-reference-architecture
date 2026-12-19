@@ -3477,7 +3477,13 @@ const ARCH = {
               long:"Turn any Genie One conversation into a reusable, shareable agent. The evolution of Genie Spaces into curated, domain-scoped agents that reason over governed tables and, in Agent mode, over files in Unity Catalog volumes and external tools connected through MCP. The low-code replacement for Knowledge Assistant and Supervisor Agent.",
               caps:["From Genie Spaces","Files in volumes","MCP connectors","Takes action"], rel:["Unity Ontology","Agent Bricks"] },
             { n:"Genie Code", tag:"CODE", ic:"code", st:"GA",
-              desc:"Automate building and maintaining data infrastructure", subs:[{ n:"Genie ZeroOps", label:"ZeroOps", st:"Beta" },{ n:"Genie App Builder", label:"App Builder" },{ n:"Genie Migrate", label:"Migrate", st:"GA" }],
+              desc:"Automate building and maintaining data infrastructure", subs:[
+                { n:"Genie ZeroOps", label:"ZeroOps", st:"Beta",
+                  long:"A background agent that monitors the jobs, pipelines and tables you choose. It detects failed runs, stale or incomplete tables and data quality issues, traces each one to its root cause, such as a code change, a schema change or an upstream failure, and proposes a fix with a link to the source. Unlike Genie Code, it works without a prompt, and its findings arrive in an inbox and as notifications in Slack, Microsoft Teams or PagerDuty. It changes no code or data until you approve the fix." },
+                { n:"Genie App Builder", label:"App Builder",
+                  long:"Describe the data or AI app you want in plain language, and Genie App Builder generates it with Databricks AppKit, no code required. You refine a working preview with follow-up prompts, then deploy it as a Databricks app on serverless compute. Each app lives in an App Space, where admins set who can build and use apps, what those apps can access and which spend policies apply. With user authorization, an app sees only the data each signed-in user can already access." },
+                { n:"Genie Migrate", label:"Migrate", st:"GA",
+                  long:"Brings workloads from an existing data warehouse or ETL tool onto Databricks. Built on Genie Code, it assesses your source system in a migration project, analyzing code complexity and the dependencies between files, then converts SQL from T-SQL, Snowflake, Redshift, Oracle, BigQuery and Teradata, and ETL from Informatica PowerCenter, into Databricks SQL queries or notebooks. It checks its own output and shows each converted file beside the original for your team to approve. Lakeflow Connect moves the data itself." }],
               long:"AI coding agent built for data engineering and ML workflows, trained on Databricks platform context. A Genie Code for ML variant integrates with MLflow, Model Serving and Unity Catalog. Genie Migrate, built on Genie Code, converts SQL from T-SQL, Snowflake, Redshift, Oracle, BigQuery and Teradata into Databricks SQL queries or notebooks.",
               caps:["Data engineering","Genie Code for ML","Genie Migrate"], rel:["Lakeflow","Genie"] },
           ]},
@@ -5190,7 +5196,7 @@ function renderTop(target){
 
 /* ---------- full build ---------- */
 const CUSTOM_LS = "dbxarch.dais2026.custom";
-const SCHEMA = 62;  /* bump whenever the shape OR the baked-in content of a persisted branch changes */
+const SCHEMA = 63;  /* bump whenever the shape OR the baked-in content of a persisted branch changes */
 /* Keys inside a provider dataset that hold tile arrays. Every surface that shows
    provider-specific content reads from this list, so adding a surface later means
    adding one key here rather than hunting for loops. */
@@ -12804,7 +12810,7 @@ function paintBrandLogo(){
    query so no CDN edge can answer it): when its build differs from this build,
    reload once onto a cache-busting URL so the browser must pull the new HTML.
    BUILD here and app/version.json MUST be bumped together on every deploy. */
-const BUILD = "0.7.2";
+const BUILD = "0.7.3";
 async function staleReload(){
   try {
     const r = await fetch(APP_BASE + "version.json?_=" + Date.now(), { cache:"no-store" });

@@ -42,6 +42,11 @@ function overridesFor(code) {
   return Object.assign({}, J(path.join(OVR, code + '.json'), {}), J(path.join(OVR, 'labels', code + '.json'), {}), J(path.join(OVR, 'full', code + '.json'), {}));
 }
 
+if (!fs.existsSync(path.join(__dirname, 'build_i18n.js'))) {
+  console.log('skipped: tools/build_i18n.js is not in this checkout, so translation coverage is not checked');
+  process.exit(0);
+}
+
 // 1. Rebuild the corpus + routing metadata from the live data (fails non-zero if
 //    the build-time routing invariant is violated).
 console.log('Rebuilding corpus + routing metadata (build_i18n.js --dump)...');

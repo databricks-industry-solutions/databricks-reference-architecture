@@ -248,7 +248,8 @@ the rules and reads the dots the board actually draws:
   a video entry with an alias `a` taken from its title. The feeds hold only each channel's latest 15
   uploads, so an older video is added by hand the same way.
 - `tools/build_demos.py` owns every demo list through its path → tile `MAP`; never add a demo to
-  `links.json` by hand. A tour that should not show maps to an empty list.
+  `links.json` by hand. A tour that should not show maps to an empty list, and a page it cannot
+  read keeps the title it had.
 
 `tools/outcome_map.json` marks every use case that comes from a Databricks industry outcome map.
 The board never shows the mark. Such a use case needs no customer story, and `linkgate` fails if
@@ -263,7 +264,7 @@ python3 tools/refresh_public_data.py --check # Platform: regions, release stages
 python3 tools/refresh_content.py --check --if-older 72 # Content: demos and videos current, every tile shows its highlights, labels fit and are translated in every language, highlight links live; skipped within 72 hours of the last full refresh unless you are asked to run it
 python3 tools/regiongate.py --live          # region data consistent, every limited column owned by a board product or explained, every region-table row linked to its cloud's docs with a stage and its markers explained, the same rows on every cloud, every region in a Geo and with a flag, alias parity, source docs live
 node   tools/verify_all_sections.js         # 70 industries + the generic board, uc/genie/dash/app = 10/4/4/4, the deck's editable board slide builds, 0 page errors
-node   tools/verify_i18n_coverage.js        # translation coverage over the DATA corpus
+node   tools/verify_i18n_coverage.js        # translation coverage over the DATA corpus; skipped, and says so, in a checkout without tools/build_i18n.js
 node   tools/verify_ui_i18n.js                # every string a reader sees is translated with the right sense in all fifteen languages: wrong-sense terms, names that stay as written, leftover tokens and the tour offline; the board, the panels, the tour, tooltips and the Excel headers on screen
 node   tools/verify_highlights.js           # every tile on every board and cloud draws the dots of the highlights that match it: one connector list for dot and callout, aliases, no orphaned resources
 node   tools/verify_label_fit.js            # every panel, card, heading and band label fits its box, and no heading runs under its zoom button, in all sixteen languages and every board shape; on every board, cloud and language in both views and in the PowerPoint and PDF layouts of Simplified no word breaks across lines, sticks out of its box or is cut off, and every Genie chip of those layouts reaches the slide and the page at 7pt inside its rectangle, under a panel name that keeps the screen's proportion to its chips
@@ -278,7 +279,7 @@ node   tools/smoke_yaml.js                   # YAML descriptor round trip; edite
 node   tools/smoke_share.js                  # share links and the address bar: every option in the URL, a copied link reopens the same board
 python3 tools/test_certifications.py         # certification builder + gate, offline: catalog drift, exam-guide evidence, mapping integrity
 python3 tools/test_linkgate.py               # linkgate file checks, offline: retired name, archived repo, owner-pending exemptions, tile aliases, chip aliases, outcome map, story rule
-python3 tools/test_content.py                # content refresh, offline: feed parsing, box matching, cap and skip, title follow-up, highlight link scope
+python3 tools/test_content.py                # content refresh, offline: feed parsing, box matching, cap and skip, title follow-up, highlight link scope, a demo's title kept when its page cannot be read
 python3 tools/test_heightgate.py             # heightgate, offline: reference budget, held heights, tighten, coverage
 python3 tools/test_regions.py                # region scraper + gate, offline: product-page lists, source pages, mapping integrity, region-table parsing (sections, links, markers, Designated Services, Geos, partner-powered AI features, rows another cloud lists, flags)
 node   tools/smoke_regions.js                # no box panel shows an availability line; picking a region closes the menu, dims what it cannot run and opens the region panel: the same rows everywhere, every row linked to that cloud's docs, partner-powered notes, cells as the docs read them, spreadsheet filters and sorting kept in the address bar, an .xlsx equal to the table, flags and the globe; the Simplified compute tile stays bright where only serverless is missing and its panel lists that plane last, faded
@@ -341,3 +342,18 @@ gates, open the PR, and tag `vX.Y.Z` after merge. The release notes go on that t
 release and cover a summary, highlights, per-change detail, regressions, validation, and upgrade
 notes. GitHub Pages redeploys
 automatically from `main`.
+
+Every Monday `.github/workflows/weekly-refresh.yml` does the refresh half of this on `main`, on a
+macOS runner so labels measure as they do on a Mac: the Platform refresh, `tools/refresh_links.py`
+(which rewrites the links whose site has moved for good), the Content refresh, the offline tests
+and the linkgate, region and stage smokes that read the refreshed data, `regiongate.py --live` and
+`verify_ui_i18n.js`. When data changed beyond the dates, it bumps BUILD (and SCHEMA when a link
+rewrite changed board content) and opens or updates one PR from `auto/weekly-refresh` that lists
+each step's outcome, the links it rewrote, the videos it changed and how many links need a person;
+the run's summary page lists those links and the recent uploads that name no box. Review it like
+any PR, run `node tools/verify_i18n_coverage.js` before you merge it, since the runner has no
+`tools/build_i18n.js`, and tag the release after. Each run rebuilds the branch from `main`, so do
+not push to it, and run the workflow again (Actions, Weekly refresh, Run workflow) before you merge
+when `main` has moved. The run fails when a refresh or check fails; links that need a person do not
+fail it. It needs the repository to let Actions open PRs (Settings, Actions, General, Workflow
+permissions).

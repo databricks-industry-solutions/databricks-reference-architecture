@@ -190,6 +190,12 @@ with tempfile.TemporaryDirectory() as root:
           and (after["Excel Add-in"]["dbx"], after["Excel Add-in"]["site"]) == (NEW, LAKE)
           and all(open(f, encoding="utf-8").read() == before[f] for f in rl.sources(root)[1:]), (changed, lost))
 
+import build_demos as bd
+TOUR = "https://www.databricks.com/resources/demos/tours/platform/serverless-egress-control"
+check("a demo takes the title its page gives, keeps the one it had when the page cannot be read, and only then reads its path",
+      [bd.title_of(TOUR, {TOUR: "Read"}, {TOUR: "Had"}), bd.title_of(TOUR, {TOUR: ""}, {TOUR: "Had"}), bd.title_of(TOUR, {}, {})]
+      == ["Read", "Had", "Serverless Egress Control"])
+
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:
     if not ok:

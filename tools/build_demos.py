@@ -154,6 +154,10 @@ def kind_of(u):
     return "tour" if "/tours/" in u else "tutorial"
 
 
+def title_of(u, titles, kept):
+    return titles.get(u) or kept.get(u) or path_of(u).rsplit("/", 1)[-1].replace("-", " ").title()
+
+
 def path_of(u):
     return u.split("/resources/demos/", 1)[1]
 
@@ -184,17 +188,15 @@ def main():
     unmapped = sorted(p for p in live_paths if p not in MAP)
 
     # build tile -> [ {t,u,kind} ], tours first then tutorials, then by title
+    links = json.load(open(LINKS, encoding="utf-8"))
+    kept = {r["u"]: r["t"] for L in links.values() if isinstance(L, dict) for r in L.get("demos") or []}
     per_tile = {}
     for u in urls:
-        p = path_of(u)
-        for tile in MAP.get(p, []):
-            per_tile.setdefault(tile, []).append(
-                {"t": titles.get(u) or p.rsplit("/", 1)[-1].replace("-", " ").title(),
-                 "u": u, "kind": kind_of(u)})
+        for tile in MAP.get(path_of(u), []):
+            per_tile.setdefault(tile, []).append({"t": title_of(u, titles, kept), "u": u, "kind": kind_of(u)})
     for tile, rows in per_tile.items():
         rows.sort(key=lambda r: (r["kind"] != "tour", r["t"].lower()))
 
-    links = json.load(open(LINKS, encoding="utf-8"))
     known = set(links)
     missing_tiles = sorted(t for t in per_tile if t not in known)
 
@@ -207,6 +209,9 @@ def main():
         sys.stderr.write("UNMAPPED live paths (add to MAP or they are dropped):\n  " + "\n  ".join(unmapped) + "\n")
     if missing_tiles:
         sys.stderr.write("MAP tiles absent from links.json:\n  " + "\n  ".join(missing_tiles) + "\n")
+    unread = sorted(path_of(u) for u in urls if not titles.get(u) and MAP.get(path_of(u)))
+    if unread:
+        sys.stderr.write("pages not read, so their titles stay as they were:\n  " + "\n  ".join(unread) + "\n")
 
     if args.check:
         drift = sorted(t for t in known if (per_tile.get(t) or None) != (links[t].get("demos") or None))
