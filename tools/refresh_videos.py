@@ -20,6 +20,7 @@ SKIP = {
     "-Bzyf7nyZsY": "Superseded Mosaic AI Gateway material",
     "7KcMyZWWhTs": "35-second holiday teaser for mdh206KrUkA, which has the same title",
     "pQ5e5Z7eOmA": "44-second holiday teaser for bjIykKnYyhk",
+    "b2Mq3TgxW8g": "51-second holiday teaser for pNcwtjTQe0U",
 }
 
 
